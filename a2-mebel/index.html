@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Студия мебели «А2 Мебель» — кухни и корпусная мебель на заказ в Тамбове</title>
+  <meta name="description" content="Кухни, шкафы-купе, гардеробные и прихожие на заказ в Тамбове. Бесплатный замер, подробный 3D-дизайн-проект и аккуратная сборка под ключ. Ул. Советская, 190 корп. 3.">
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --bg-soft: #EFE9DF;
+      --surface: #FFFFFF;
+      --walnut: #231D19;
+      --walnut-mid: #3A302A;
+      --ink: #231D19;
+      --ink-muted: #655D56;
+      --accent: #B85D3B;
+      --accent-hover: #9E4A2B;
+      --brass: #B48A5A;
+      --brass-soft: #E8DCCB;
+      --line: #E2DAD0;
+      --line-strong: #CEC3B5;
+      --success: #2E6F4E;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 16px rgba(35, 29, 25, 0.05);
+      --shadow-md: 0 14px 36px rgba(35, 29, 25, 0.08);
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+      padding-bottom: 78px;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn--dark {
+      background-color: var(--walnut);
+      color: #FFFFFF;
+    }
+
+    .btn--dark:hover {
+      background-color: var(--walnut-mid);
+    }
+
+    .btn--outline {
+      background-color: var(--surface);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--walnut);
+      background-color: var(--bg-soft);
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background-color: var(--walnut);
+      color: #F7F4EE;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      border: 1px solid var(--brass);
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand__name {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand__sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .header__nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .header__nav a:hover {
+      color: var(--ink);
+    }
+
+    .header__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header__rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .header__rating-star {
+      color: var(--brass);
+    }
+
+    .header__cta,
+    .btn.header__cta {
+      display: none;
+    }
+
+    /* Section spacing */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background-color: var(--brass);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      margin: 10px 0 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 640px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 40px;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .pill--accent {
+      background-color: #FDF7F3;
+      border-color: #EBCFC3;
+      font-weight: 600;
+    }
+
+    .hero__title {
+      font-size: 32px;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero__lead {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 560px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero__actions .btn {
+      width: 100%;
+    }
+
+    .hero__sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .hero__sub-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+    }
+
+    .hero__sub-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Architectural Hero Visual */
+    .hero-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card__frame {
+      background: linear-gradient(180deg, #FBF9F5 0%, #EFE9DF 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      position: relative;
+    }
+
+    .hero-card__caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .hero-card__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 10px;
+    }
+
+    .stat-box__val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .stat-box__lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* Interactive Configurator */
+    .calc-section {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .calc-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .calc-group {
+      margin-bottom: 20px;
+    }
+
+    .calc-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .calc-label__value {
+      font-size: 15px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--walnut);
+    }
+
+    .chip.is-active {
+      background-color: var(--walnut);
+      border-color: var(--walnut);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .range-wrap {
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      outline: none;
+      margin: 8px 0 10px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(35, 29, 25, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(35, 29, 25, 0.25);
+      cursor: pointer;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-summary {
+      background-color: var(--walnut);
+      color: #F7F4EE;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .calc-blueprint {
+      background-color: #2E2621;
+      border: 1px solid rgba(180, 138, 90, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .calc-blueprint__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--brass-soft);
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .calc-summary__rows {
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 0;
+      font-size: 14px;
+    }
+
+    .calc-summary__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .calc-summary__row span:first-child {
+      color: #C9BEB3;
+    }
+
+    .calc-summary__row strong {
+      text-align: right;
+      color: #FFFFFF;
+    }
+
+    .calc-summary__note {
+      font-size: 13px;
+      color: #D7CEC5;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .calc-summary .btn--primary {
+      width: 100%;
+    }
+
+    .calc-summary__tel {
+      text-align: center;
+      font-size: 13px;
+      color: #D7CEC5;
+    }
+
+    .calc-summary__tel a {
+      color: #FFFFFF;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Services / Directions */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .service-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .service-card__icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .service-card__title {
+      font-size: 18px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .service-card__desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .service-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .price-tag {
+      font-weight: 600;
+      color: var(--walnut);
+      background-color: var(--bg-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .service-card__link {
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Stages */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .stage-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      position: relative;
+    }
+
+    .stage-card__num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+
+    .stage-card__title {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .stage-card__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Reviews */
+    .reviews-section {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reviews-head {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      align-self: flex-start;
+    }
+
+    .rating-badge__score {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--walnut);
+    }
+
+    .rating-badge__meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .rating-badge__meta strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .review-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .review-card__stars {
+      color: var(--brass);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .review-card__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .review-card__author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .review-card__author strong {
+      color: var(--ink);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .contact-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .contact-item__val {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contact-item__val a:hover {
+      color: var(--accent);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-actions .btn {
+      width: 100%;
+    }
+
+    .map-card {
+      background-color: var(--walnut);
+      color: #F7F4EE;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--walnut-mid);
+    }
+
+    .map-card__svg {
+      background-color: #2E2621;
+      border: 1px solid rgba(180, 138, 90, 0.3);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .map-card__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .map-card__addr {
+      font-size: 14px;
+      color: #E6DDD3;
+    }
+
+    .map-card__addr strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(35, 29, 25, 0.08);
+    }
+
+    .mobile-bar .btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    /* Desktop & Tablet Breakpoints */
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .container {
+        padding: 0 24px;
+      }
+
+      .mobile-bar {
+        display: none;
+      }
+
+      .header__nav {
+        display: flex;
+      }
+
+      .header__cta,
+      .btn.header__cta {
+        display: inline-flex;
+        min-height: 40px;
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .hero {
+        padding: 48px 0 68px;
+      }
+
+      .hero__title {
+        font-size: 44px;
+      }
+
+      .hero__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .hero__actions .btn {
+        width: auto;
+      }
+
+      .calc-card {
+        padding: 32px;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+      }
+
+      .chip-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .stages-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .reviews-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .contacts-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 24px;
+      }
+
+      .contact-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .contact-actions .btn {
+        width: auto;
+      }
+
+      .footer__inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero__grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 44px;
+      }
+
+      .hero__title {
+        font-size: 48px;
+      }
+
+      .stages-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Студия мебели А2 Мебель">
+        <span class="brand__mark" aria-hidden="true">А2</span>
+        <span class="brand__text">
+          <span class="brand__name">А2 Мебель</span>
+          <span class="brand__sub">Тамбов · Советская, 190 к.3</span>
+        </span>
+      </a>
+
+      <nav class="header__nav" aria-label="Навигация">
+        <a href="#calc">Расчёт</a>
+        <a href="#directions">Направления</a>
+        <a href="#stages">Этапы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__meta">
+        <span class="header__rating" title="Рейтинг на Яндекс Картах и 2ГИС">
+          <span class="header__rating-star" aria-hidden="true">★</span>
+          <span>4.7</span>
+        </span>
+        <a class="btn btn--primary header__cta" href="#calc">Рассчитать проект</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__badges">
+            <span class="pill pill--accent">★ ~4.7 Яндекс Карты и 2ГИС</span>
+            <span class="pill">г. Тамбов, ул. Советская, д. 190, корп. 3</span>
+            <span class="pill">пн–сб 10:00–19:00</span>
+          </div>
+
+          <h1 class="hero__title">Кухни и корпусная мебель на заказ в Тамбове</h1>
+          <p class="hero__lead">
+            Проектируем и изготавливаем кухни, шкафы-купе, гардеробные и прихожие строго по размерам вашего помещения. Бесплатный замер, подробный 3D-дизайн-проект и аккуратная сборка под ключ.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#calc">Рассчитать проект</a>
+            <a class="btn btn--dark" href="https://wa.me/79531221436" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+            <a class="btn btn--outline" href="https://vk.com/mebel68" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+          </div>
+
+          <div class="hero__sub-links">
+            <span>Телефон студии: <a href="tel:+79531221436">+7 (953) 122-14-36</a></span>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Архитектурная схема кухни и корпусной мебели">
+          <div class="hero-card__frame">
+            <div class="hero-card__caption">
+              <span>ПРОЕКТ // КУХНЯ + ПЕНАЛЫ</span>
+              <span>ТОЧНО ПО ЗАМЕРУ</span>
+            </div>
+
+            <svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Чертеж-иллюстрация современной кухни в теплых оттенках ореха и льна">
+              <rect x="0" y="0" width="520" height="300" rx="10" fill="#FBF9F5"/>
+              <!-- Grid background -->
+              <g stroke="#EAE2D7" stroke-width="1">
+                <line x1="40" y1="24" x2="40" y2="276"/>
+                <line x1="120" y1="24" x2="120" y2="276"/>
+                <line x1="200" y1="24" x2="200" y2="276"/>
+                <line x1="280" y1="24" x2="280" y2="276"/>
+                <line x1="360" y1="24" x2="360" y2="276"/>
+                <line x1="440" y1="24" x2="440" y2="276"/>
+                <line x1="24" y1="70" x2="496" y2="70"/>
+                <line x1="24" y1="145" x2="496" y2="145"/>
+                <line x1="24" y1="220" x2="496" y2="220"/>
+              </g>
+
+              <!-- Dimension lines -->
+              <g stroke="#B48A5A" stroke-width="1.2" fill="#8C673D" font-family="monospace" font-size="10">
+                <line x1="56" y1="28" x2="464" y2="28"/>
+                <line x1="56" y1="23" x2="56" y2="33"/>
+                <line x1="464" y1="23" x2="464" y2="33"/>
+                <text x="235" y="23">3200 мм</text>
+
+                <line x1="34" y1="46" x2="34" y2="254"/>
+                <line x1="29" y1="46" x2="39" y2="46"/>
+                <line x1="29" y1="254" x2="39" y2="254"/>
+                <text x="10" y="154" transform="rotate(-90 14 154)">2600</text>
+              </g>
+
+              <!-- Tall walnut pantry & oven column (left) -->
+              <rect x="56" y="46" width="96" height="208" rx="3" fill="#3A302A" stroke="#231D19" stroke-width="1.5"/>
+              <line x1="56" y1="108" x2="152" y2="108" stroke="#231D19" stroke-width="1.5"/>
+              <line x1="56" y1="194" x2="152" y2="194" stroke="#231D19" stroke-width="1.5"/>
+              <!-- Built-in oven -->
+              <rect x="66" y="118" width="76" height="64" rx="4" fill="#231D19" stroke="#B48A5A" stroke-width="1"/>
+              <rect x="74" y="132" width="60" height="38" rx="2" fill="#312924"/>
+              <line x1="78" y1="125" x2="130" y2="125" stroke="#B48A5A" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Upper linen cabinets -->
+              <rect x="156" y="46" width="308" height="72" rx="3" fill="#EFE9DF" stroke="#CEC3B5" stroke-width="1.5"/>
+              <line x1="233" y1="46" x2="233" y2="118" stroke="#CEC3B5" stroke-width="1.3"/>
+              <line x1="310" y1="46" x2="310" y2="118" stroke="#CEC3B5" stroke-width="1.3"/>
+              <line x1="387" y1="46" x2="387" y2="118" stroke="#CEC3B5" stroke-width="1.3"/>
+              <!-- Brass handles upper -->
+              <line x1="224" y1="98" x2="224" y2="110" stroke="#B48A5A" stroke-width="2" stroke-linecap="round"/>
+              <line x1="242" y1="98" x2="242" y2="110" stroke="#B48A5A" stroke-width="2" stroke-linecap="round"/>
+              <line x1="378" y1="98" x2="378" y2="110" stroke="#B48A5A" stroke-width="2" stroke-linecap="round"/>
+              <line x1="396" y1="98" x2="396" y2="110" stroke="#B48A5A" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Backsplash with warm terracotta accent shelf -->
+              <rect x="156" y="118" width="308" height="52" fill="#FAF6F0" stroke="#E2DAD0" stroke-width="1"/>
+              <rect x="174" y="142" width="110" height="6" rx="2" fill="#B85D3B"/>
+              <!-- Minimalist faucet -->
+              <path d="M352 170 L352 146 Q352 136 364 136 Q374 136 374 146" fill="none" stroke="#655D56" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Countertop -->
+              <rect x="154" y="168" width="312" height="8" rx="2" fill="#231D19"/>
+
+              <!-- Lower cabinets -->
+              <rect x="156" y="176" width="308" height="72" rx="3" fill="#E6DDD0" stroke="#C5B9A8" stroke-width="1.5"/>
+              <line x1="258" y1="176" x2="258" y2="248" stroke="#C5B9A8" stroke-width="1.3"/>
+              <line x1="360" y1="176" x2="360" y2="248" stroke="#C5B9A8" stroke-width="1.3"/>
+              <!-- Drawers lines -->
+              <line x1="156" y1="200" x2="258" y2="200" stroke="#C5B9A8" stroke-width="1.2"/>
+              <line x1="156" y1="224" x2="258" y2="224" stroke="#C5B9A8" stroke-width="1.2"/>
+              <!-- Brass handles lower -->
+              <line x1="196" y1="186" x2="218" y2="186" stroke="#B48A5A" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="196" y1="210" x2="218" y2="210" stroke="#B48A5A" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="196" y1="234" x2="218" y2="234" stroke="#B48A5A" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="298" y1="186" x2="320" y2="186" stroke="#B48A5A" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="400" y1="186" x2="422" y2="186" stroke="#B48A5A" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Plinth / base -->
+              <rect x="56" y="248" width="408" height="8" fill="#231D19"/>
+            </svg>
+          </div>
+
+          <div class="hero-card__stats">
+            <div class="stat-box">
+              <div class="stat-box__val">Бесплатно</div>
+              <div class="stat-box__lbl">замер и 3D-проект</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box__val">Под ключ</div>
+              <div class="stat-box__lbl">аккуратная сборка</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box__val">В миллиметр</div>
+              <div class="stat-box__lbl">строго по помещению</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quote & Free Measurement Block -->
+    <section class="calc-section" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Предварительный подбор</span>
+          <h2>Заявка на расчёт и бесплатный замер</h2>
+          <p class="section-sub">
+            Укажите тип мебели, форму и ориентировочную длину — параметры автоматически передадутся в WhatsApp, чтобы мастер сориентировал по материалам и времени замера.
+          </p>
+        </div>
+
+        <div class="calc-card">
+          <div>
+            <div class="calc-group">
+              <div class="calc-label">
+                <span>1. Тип мебели</span>
+                <span class="calc-label__value" id="lblType">Кухня</span>
+              </div>
+              <div class="chip-grid" role="group" aria-label="Выбор типа мебели">
+                <button type="button" class="chip is-active" data-group="type" data-value="Кухня">Кухня</button>
+                <button type="button" class="chip" data-group="type" data-value="Шкаф-купе">Шкаф-купе</button>
+                <button type="button" class="chip" data-group="type" data-value="Гардеробная">Гардеробная</button>
+                <button type="button" class="chip" data-group="type" data-value="Прихожая">Прихожая</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label">
+                <span>2. Планировка / форма</span>
+                <span class="calc-label__value" id="lblShape">Прямая</span>
+              </div>
+              <div class="chip-grid" role="group" aria-label="Выбор планировки">
+                <button type="button" class="chip is-active" data-group="shape" data-value="Прямая">Прямая</button>
+                <button type="button" class="chip" data-group="shape" data-value="Угловая">Угловая</button>
+                <button type="button" class="chip" data-group="shape" data-value="П-образная">П-образная</button>
+                <button type="button" class="chip" data-group="shape" data-value="Встроенная">Встроенная</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label">
+                <label for="lengthSlider">3. Ориентировочная длина</label>
+                <span class="calc-label__value" id="lblLength">3.0 м</span>
+              </div>
+              <div class="range-wrap">
+                <input id="lengthSlider" type="range" min="1.5" max="6" step="0.5" value="3">
+                <div class="range-scale">
+                  <span>1.5 м</span>
+                  <span>3.0 м</span>
+                  <span>4.5 м</span>
+                  <span>6.0 м</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div>
+              <div class="calc-blueprint">
+                <div class="calc-blueprint__head">
+                  <span id="bpTitle">СХЕМА // ПРЯМАЯ</span>
+                  <span id="bpDim">~3.0 М</span>
+                </div>
+                <svg id="bpSvg" viewBox="0 0 300 110" width="100%" height="96" role="img" aria-label="Схема планировки выбранной мебели">
+                  <!-- Dynamic schematic filled by JS -->
+                </svg>
+              </div>
+
+              <div class="calc-summary__rows">
+                <div class="calc-summary__row">
+                  <span>Изделие</span>
+                  <strong id="sumType">Кухня</strong>
+                </div>
+                <div class="calc-summary__row">
+                  <span>Планировка</span>
+                  <strong id="sumShape">Прямая</strong>
+                </div>
+                <div class="calc-summary__row">
+                  <span>Длина по стене</span>
+                  <strong id="sumLength">3.0 м</strong>
+                </div>
+                <div class="calc-summary__row">
+                  <span>Стоимость</span>
+                  <strong>расчёт по проекту [уточнить]</strong>
+                </div>
+                <div class="calc-summary__row">
+                  <span>Замер и 3D-проект</span>
+                  <strong>бесплатно</strong>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="calc-summary__note">
+                Точная стоимость зависит от фасадов, столешницы и фурнитуры — назовём смету после замера и 3D-проекта.
+              </p>
+            </div>
+
+            <div>
+              <a id="waCalcBtn" class="btn btn--primary" href="https://wa.me/79531221436" target="_blank" rel="noopener noreferrer">
+                Получить расчёт в WhatsApp
+              </a>
+              <div class="calc-summary__tel" style="margin-top: 10px;">
+                Или позвоните: <a href="tel:+79531221436">+7 (953) 122-14-36</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Directions -->
+    <section id="directions">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Что изготавливаем</span>
+          <h2>Направления студии «А2 Мебель»</h2>
+          <p class="section-sub">
+            Работаем без шаблонных коробок: каждый миллиметр ширины и высоты просчитывается под вашу квартиру или дом.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="7" rx="1"/>
+                  <rect x="3" y="14" width="18" height="7" rx="1"/>
+                  <line x1="9" y1="3" x2="9" y2="10"/>
+                  <line x1="15" y1="14" x2="15" y2="21"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Кухни на заказ по индивидуальным размерам</h3>
+                <p class="service-card__desc">
+                  Прямые, угловые и П-образные гарнитуры под встраиваемую технику, газовые трубы и высоту потолка. Аккуратная сборка кухни под ключ.
+                </p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">расчёт по проекту [уточнить]</span>
+              <a class="service-card__link" href="#calc" data-preset="Кухня">Подобрать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="1.5"/>
+                  <line x1="12" y1="3" x2="12" y2="21"/>
+                  <line x1="9.5" y1="11" x2="9.5" y2="13"/>
+                  <line x1="14.5" y1="11" x2="14.5" y2="13"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Шкафы-купе и распашные шкафы</h3>
+                <p class="service-card__desc">
+                  Встроенные и корпусные шкафы до потолка без зазоров. Продуманные секции под верхнюю одежду, полки и выдвижные ящики.
+                </p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">расчёт по проекту [уточнить]</span>
+              <a class="service-card__link" href="#calc" data-preset="Шкаф-купе">Подобрать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v15"/>
+                  <line x1="4" y1="10" x2="20" y2="10"/>
+                  <line x1="10" y1="10" x2="10" y2="20"/>
+                  <line x1="15" y1="14" x2="20" y2="14"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Гардеробные и прихожие</h3>
+                <p class="service-card__desc">
+                  Системы хранения для ниш, отдельных комнат и узких коридоров. Мягкие сиденья, антресоли, зеркала и скрытые полки под обувь.
+                </p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">расчёт по проекту [уточнить]</span>
+              <a class="service-card__link" href="#calc" data-preset="Гардеробная">Подобрать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 17l6-6 4 4 8-8"/>
+                  <path d="M17 7h4v4"/>
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Бесплатный замер и 3D-дизайн-проект</h3>
+                <p class="service-card__desc">
+                  Выезжаем по Тамбову с образцами фасадов и столешниц. Строим подробный 3D-проект, чтобы вы заранее увидели эргономику и вид мебели.
+                </p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">бесплатно · расчёт по проекту [уточнить]</span>
+              <a class="service-card__link" href="https://wa.me/79531221436?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%BC%D0%B5%D1%80%20%D0%B8%203D-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." target="_blank" rel="noopener noreferrer">Записаться →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stages -->
+    <section id="stages" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Порядок работы</span>
+          <h2>От замера до сборки под ключ</h2>
+          <p class="section-sub">
+            Прозрачный процесс без сюрпризов по срокам: мастера приезжают вовремя и сдают готовую мебель с отрегулированной фурнитурой.
+          </p>
+        </div>
+
+        <div class="stages-grid">
+          <div class="stage-card">
+            <div class="stage-card__num">01 / ЗАМЕР</div>
+            <h3 class="stage-card__title">Выезд замерщика</h3>
+            <p class="stage-card__text">
+              Фиксируем точные размеры стен, углов, выводы электрики, воды и вентиляции в вашем помещении.
+            </p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-card__num">02 / ПРОЕКТ</div>
+            <h3 class="stage-card__title">Подробный 3D-дизайн</h3>
+            <p class="stage-card__text">
+              Прорисовываем каждый шкаф и ящик, подбираем оттенки фасадов и фурнитуру, фиксируем смету.
+            </p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-card__num">03 / ПРОИЗВОДСТВО</div>
+            <h3 class="stage-card__title">Изготовление по размерам</h3>
+            <p class="stage-card__text">
+              Производим детали строго по утверждённому проекту — мебель встанет без щелей и перекосов.
+            </p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-card__num">04 / МОНТАЖ</div>
+            <h3 class="stage-card__title">Сборка под ключ</h3>
+            <p class="stage-card__text">
+              Доставляем, аккуратно монтируем кухню или шкаф, выставляем зазоры и убираем за собой упаковку.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-head">
+          <div>
+            <span class="eyebrow">Репутация в Тамбове</span>
+            <h2>Что отмечают клиенты</h2>
+          </div>
+
+          <div class="rating-badge">
+            <span class="rating-badge__score">4.7</span>
+            <div class="rating-badge__meta">
+              <strong>Яндекс Карты и 2ГИС</strong>
+              <span>по оценкам заказчиков</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+              <p class="review-card__text">
+                «Заказывали угловую кухню с пеналом под духовку. Очень понравился подробный дизайн-проект: подсказали, как спрятать газовый счётчик и удобно расположить розетки. Сборку сделали аккуратно под ключ, всё ровно до миллиметра».
+              </p>
+            </div>
+            <div class="review-card__author">
+              <strong>Елена К.</strong>
+              <span>Кухня на заказ</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+              <p class="review-card__text">
+                «Ценим пунктуальность: и на замер, и на установку ребята приехали ровно в оговорённое время. Встроенный шкаф-купе в нишу сделали строго по размерам стен — никаких зазоров, двери ходят тихо».
+              </p>
+            </div>
+            <div class="review-card__author">
+              <strong>Андрей М.</strong>
+              <span>Встроенный шкаф-купе</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+              <p class="review-card__text">
+                «Обратились за прихожей и гардеробной в новую квартиру. Предложили несколько вариантов компоновки, учли все наши пожелания по полкам. Собрали быстро и чисто, фурнитура работает мягко».
+              </p>
+            </div>
+            <div class="review-card__author">
+              <strong>Ольга С.</strong>
+              <span>Гардеробная и прихожая</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Студия в Тамбове</span>
+          <h2>Контакты и график работы</h2>
+          <p class="section-sub">
+            Приходите посмотреть образцы фасадов и фурнитуры или напишите в WhatsApp, чтобы договориться о бесплатном замере.
+          </p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-panel">
+            <div class="contact-list">
+              <div>
+                <div class="contact-item__label">Адрес студии</div>
+                <div class="contact-item__val">г. Тамбов, ул. Советская, д. 190, корп. 3</div>
+              </div>
+
+              <div>
+                <div class="contact-item__label">График работы</div>
+                <div class="contact-item__val">пн–сб 10:00–19:00</div>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Телефон и WhatsApp</div>
+                <div class="contact-item__val">
+                  <a href="tel:+79531221436">+7 (953) 122-14-36</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Сообщество ВКонтакте</div>
+                <div class="contact-item__val">
+                  <a href="https://vk.com/mebel68" target="_blank" rel="noopener noreferrer">vk.com/mebel68</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn--primary" href="https://wa.me/79531221436" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+              <a class="btn btn--outline" href="tel:+79531221436">Позвонить</a>
+              <a class="btn btn--outline" href="https://vk.com/mebel68" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <a class="map-card__svg" href="https://yandex.ru/maps/?text=%D0%A2%D0%B0%D0%BC%D0%B1%D0%BE%D0%B2%2C%20%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%20190%20%D0%BA%D0%BE%D1%80%D0%BF%203" target="_blank" rel="noopener noreferrer" aria-label="Открыть адрес ул. Советская, 190 корп. 3 на Яндекс Картах">
+              <svg viewBox="0 0 460 220" width="100%" role="img" aria-label="Схема расположения А2 Мебель в Тамбове">
+                <rect x="0" y="0" width="460" height="220" rx="8" fill="#29221D"/>
+                <!-- Schematic city blocks & streets -->
+                <g stroke="#4A3F37" stroke-width="1.2" fill="#322A24">
+                  <rect x="24" y="24" width="110" height="62" rx="4"/>
+                  <rect x="166" y="24" width="120" height="62" rx="4"/>
+                  <rect x="318" y="24" width="118" height="62" rx="4"/>
+                  <rect x="24" y="132" width="110" height="64" rx="4"/>
+                  <rect x="166" y="132" width="120" height="64" rx="4"/>
+                  <rect x="318" y="132" width="118" height="64" rx="4"/>
+                </g>
+                <!-- Sovetskaya main street -->
+                <line x1="12" y1="109" x2="448" y2="109" stroke="#B48A5A" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+                <line x1="150" y1="16" x2="150" y2="204" stroke="#5A4D43" stroke-width="3"/>
+                <line x1="302" y1="16" x2="302" y2="204" stroke="#5A4D43" stroke-width="3"/>
+                <text x="26" y="102" fill="#E8DCCB" font-family="sans-serif" font-size="11" font-weight="600">ул. Советская</text>
+
+                <!-- Location marker -->
+                <circle cx="226" cy="109" r="24" fill="#B85D3B" opacity="0.22"/>
+                <circle cx="226" cy="109" r="9" fill="#B85D3B" stroke="#F7F4EE" stroke-width="2.5"/>
+                <rect x="162" y="128" width="128" height="26" rx="6" fill="#F7F4EE"/>
+                <text x="226" y="145" text-anchor="middle" fill="#231D19" font-family="sans-serif" font-size="11" font-weight="700">А2 Мебель · 190 к.3</text>
+              </svg>
+            </a>
+
+            <div class="map-card__foot">
+              <div class="map-card__addr">
+                <strong>Тамбов, ул. Советская, 190 корп. 3</strong>
+                пн–сб 10:00–19:00 · ~4.7 на картах
+              </div>
+              <a class="btn btn--primary" href="https://yandex.ru/maps/?text=%D0%A2%D0%B0%D0%BC%D0%B1%D0%BE%D0%B2%2C%20%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%20190%20%D0%BA%D0%BE%D1%80%D0%BF%203" target="_blank" rel="noopener noreferrer">
+                Открыть на Яндекс Картах
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>демо-версия, сделано для «А2 Мебель»</span>
+      <span>г. Тамбов, ул. Советская, д. 190, корп. 3 · +7 (953) 122-14-36</span>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile action bar -->
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a class="btn btn--dark" href="tel:+79531221436">Позвонить</a>
+    <a class="btn btn--primary" href="https://wa.me/79531221436" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        type: 'Кухня',
+        shape: 'Прямая',
+        length: 3.0
+      };
+
+      const lblType = document.getElementById('lblType');
+      const lblShape = document.getElementById('lblShape');
+      const lblLength = document.getElementById('lblLength');
+      const sumType = document.getElementById('sumType');
+      const sumShape = document.getElementById('sumShape');
+      const sumLength = document.getElementById('sumLength');
+      const bpTitle = document.getElementById('bpTitle');
+      const bpDim = document.getElementById('bpDim');
+      const bpSvg = document.getElementById('bpSvg');
+      const waCalcBtn = document.getElementById('waCalcBtn');
+      const lengthSlider = document.getElementById('lengthSlider');
+
+      function renderBlueprint() {
+        const lenStr = state.length.toFixed(1) + ' м';
+        bpTitle.textContent = 'СХЕМА // ' + state.shape.toUpperCase();
+        bpDim.textContent = '~' + lenStr.toUpperCase();
+
+        // Scale visual width mildly with length (1.5..6.0)
+        const ratio = (state.length - 1.5) / 4.5;
+        const w = Math.round(130 + ratio * 110);
+        const xStart = Math.round((300 - w) / 2);
+
+        let shapeSvg = '';
+        if (state.shape === 'Прямая') {
+          shapeSvg = `
+            <line x1="${xStart - 10}" y1="22" x2="${xStart + w + 10}" y2="22" stroke="#6E6054" stroke-width="2"/>
+            <rect x="${xStart}" y="24" width="${w}" height="32" rx="3" fill="#B85D3B" fill-opacity="0.25" stroke="#B48A5A" stroke-width="2"/>
+            <line x1="${xStart}" y1="72" x2="${xStart + w}" y2="72" stroke="#B48A5A" stroke-width="1.2"/>
+            <text x="150" y="90" text-anchor="middle" fill="#E8DCCB" font-family="monospace" font-size="11">${state.type} · ${lenStr}</text>
+          `;
+        } else if (state.shape === 'Угловая') {
+          shapeSvg = `
+            <polyline points="${xStart - 8},76 ${xStart - 8},20 ${xStart + w + 8},20" fill="none" stroke="#6E6054" stroke-width="2"/>
+            <path d="M${xStart},22 H${xStart + w} V50 H${xStart + 30} V80 H${xStart} Z" fill="#B85D3B" fill-opacity="0.28" stroke="#B48A5A" stroke-width="2" stroke-linejoin="round"/>
+            <text x="${xStart + 42 + (w - 42) / 2}" y="76" text-anchor="middle" fill="#E8DCCB" font-family="monospace" font-size="11">${state.type} · ${lenStr}</text>
+          `;
+        } else if (state.shape === 'П-образная') {
+          shapeSvg = `
+            <polyline points="${xStart - 8},76 ${xStart - 8},20 ${xStart + w + 8},20 ${xStart + w + 8},76" fill="none" stroke="#6E6054" stroke-width="2"/>
+            <path d="M${xStart},22 H${xStart + w} V76 H${xStart + w - 28} V48 H${xStart + 28} V76 H${xStart} Z" fill="#B85D3B" fill-opacity="0.28" stroke="#B48A5A" stroke-width="2" stroke-linejoin="round"/>
+            <text x="150" y="96" text-anchor="middle" fill="#E8DCCB" font-family="monospace" font-size="11">${state.type} · ${lenStr}</text>
+          `;
+        } else {
+          // Встроенная (ниша)
+          shapeSvg = `
+            <polyline points="${xStart - 12},66 ${xStart - 12},20 ${xStart + w + 12},20 ${xStart + w + 12},66" fill="none" stroke="#8C7B6B" stroke-width="3"/>
+            <rect x="${xStart - 8}" y="24" width="${w + 16}" height="34" rx="2" fill="#B85D3B" fill-opacity="0.28" stroke="#B48A5A" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="150" y="90" text-anchor="middle" fill="#E8DCCB" font-family="monospace" font-size="11">В нишу · ${lenStr}</text>
+          `;
+        }
+
+        bpSvg.innerHTML = shapeSvg;
+      }
+
+      function updateUI() {
+        const lenText = state.length.toFixed(1) + ' м';
+        lblType.textContent = state.type;
+        lblShape.textContent = state.shape;
+        lblLength.textContent = lenText;
+
+        sumType.textContent = state.type;
+        sumShape.textContent = state.shape;
+        sumLength.textContent = lenText;
+
+        const msg =
+          'Здравствуйте! Хочу получить расчёт и записаться на бесплатный замер в «А2 Мебель».\n' +
+          'Тип: ' + state.type + '\n' +
+          'Планировка: ' + state.shape + '\n' +
+          'Ориентировочная длина: ' + lenText;
+
+        waCalcBtn.href = 'https://wa.me/79531221436?text=' + encodeURIComponent(msg);
+        renderBlueprint();
+      }
+
+      document.querySelectorAll('.chip[data-group]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const group = btn.getAttribute('data-group');
+          const value = btn.getAttribute('data-value');
+          state[group] = value;
+
+          document.querySelectorAll('.chip[data-group="' + group + '"]').forEach(function (item) {
+            item.classList.toggle('is-active', item === btn);
+          });
+
+          updateUI();
+        });
+      });
+
+      lengthSlider.addEventListener('input', function () {
+        state.length = parseFloat(lengthSlider.value);
+        updateUI();
+      });
+
+      document.querySelectorAll('[data-preset]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const preset = link.getAttribute('data-preset');
+          state.type = preset;
+          document.querySelectorAll('.chip[data-group="type"]').forEach(function (item) {
+            item.classList.toggle('is-active', item.getAttribute('data-value') === preset);
+          });
+          updateUI();
+        });
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
