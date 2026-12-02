@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Правильный Детейлинг № 1 — Тамбов, ул. Киквидзе, 39/1</title>
+  <meta name="description" content="Детейлинг-центр в Тамбове: правильная мойка, полировка кузова, защита полиуретановой плёнкой, керамика, химчистка и реставрация кожи. Рейтинг 5.0 в 2ГИС.">
+  <meta name="theme-color" content="#0d0e11">
+  <style>
+    :root {
+      --bg: #0d0e11;
+      --bg-elev: #15171c;
+      --bg-card: #1b1e25;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(240, 180, 76, 0.35);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f0b44c;
+      --accent-hover: #f8c76b;
+      --accent-ink: #121212;
+      --green: #25d366;
+      --tg: #29a9eb;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --container: 1140px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 78px;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 14, 17, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand__badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #c9861f);
+      color: var(--accent-ink);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      min-width: 0;
+    }
+    .brand__title {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav a:hover { color: var(--text); }
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .header__phone {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .header__cta {
+      display: none !important;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn--primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn--primary:hover { background: var(--accent-hover); }
+    .btn--wa {
+      background: var(--green);
+      color: #082012;
+    }
+    .btn--wa:hover { filter: brightness(1.06); }
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .btn--sm {
+      padding: 9px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 0 42px;
+      background: radial-gradient(90% 70% at 80% 0%, rgba(240, 180, 76, 0.14), transparent 65%), var(--bg);
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .pill--gold {
+      background: rgba(240, 180, 76, 0.13);
+      border-color: var(--border-strong);
+      color: #fbd38d;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 6.8vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .hero__lead {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+    .hero__cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero__meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero__media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--bg-card);
+      aspect-ratio: 16 / 10;
+    }
+    .hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero__caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(13, 14, 17, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .hero__caption strong { color: var(--accent); font-weight: 700; }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section--alt {
+      background: var(--bg-elev);
+    }
+    .section__head {
+      margin-bottom: 22px;
+    }
+    .section__eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section__title {
+      margin: 0 0 8px;
+      font-size: clamp(23px, 5vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section__desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 620px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex-shrink: 0;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .service-card:hover { border-color: var(--border-strong); }
+    .service-card[hidden] { display: none; }
+    .service-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .service-card__tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .service-card__title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .service-card__price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .service-card__desc {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .service-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .service-card__link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .service-card__link:hover { text-decoration: underline; }
+
+    /* Calculator */
+    .calc {
+      background: linear-gradient(180deg, #1d2028 0%, #15171d 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .calc__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .calc__label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .choice-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .choice-btn.is-active {
+      background: rgba(240, 180, 76, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      font-size: 14px;
+      user-select: none;
+    }
+    .check-item input {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .check-item__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check-item__price {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .calc__summary {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .calc__total-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .calc__total {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin: 4px 0 8px;
+    }
+    .calc__note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .feature {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .feature__num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .feature h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .work-card__img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #101216;
+    }
+    .work-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .work-card__body {
+      padding: 14px 16px;
+    }
+    .work-card__title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .work-card__sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .demo-hint {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .review {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review__stars {
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    .review__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .review__meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .contact-row__label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .contact-row__val {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .contact-row__val a:hover { color: var(--accent); }
+    .contact-btns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .map-box {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 300px;
+      background: var(--bg-card);
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border: 0;
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 30px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer__demo {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(240, 180, 76, 0.1);
+      border: 1px solid var(--border-strong);
+      color: #fbd38d;
+      font-size: 12px;
+      width: fit-content;
+    }
+
+    /* Sticky mobile bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(13, 14, 17, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Desktop */
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none; }
+      .nav { display: flex; }
+      .header__cta { display: inline-flex !important; }
+      .hero { padding: 52px 0 64px; }
+      .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 36px; }
+      .hero__cta { flex-direction: row; flex-wrap: wrap; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .calc { padding: 28px; }
+      .calc__grid { grid-template-columns: 1.35fr 0.85fr; gap: 28px; }
+      .check-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .contacts-grid { grid-template-columns: 0.9fr 1.1fr; gap: 22px; }
+      .contact-btns { grid-template-columns: repeat(2, 1fr); }
+      .footer__inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__badge">№1</span>
+        <span class="brand__text">
+          <span class="brand__title">Правильный Детейлинг № 1</span>
+          <span class="brand__sub">Тамбов · Киквидзе, 39/1</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги и цены</a>
+        <a href="#calc">Расчёт</a>
+        <a href="#works">Примеры</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+79156666569">+7 (915) 666-65-69</a>
+        <a class="btn btn--primary btn--sm header__cta" href="https://wa.me/79156666569?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D0%B8%D0%BD%D0%B3%20%E2%84%961" target="_blank" rel="noopener">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill--gold">★ 5.0 в 2ГИС</span>
+            <span class="pill">★ 4.8 Яндекс · Хорошее место</span>
+          </div>
+          <h1>Правильный детейлинг и защита авто в Тамбове</h1>
+          <p class="hero__lead">
+            Бережная мойка без подтёков, полировка кузова, оклейка полиуретановой плёнкой, керамика и глубокая химчистка на Киквидзе, 39/1. Работаем по записи — без спешки и очередей.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--wa" href="https://wa.me/79156666569?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F." target="_blank" rel="noopener">Записаться в WhatsApp</a>
+            <a class="btn btn--ghost" href="tel:+79156666569">Позвонить: +7 (915) 666-65-69</a>
+          </div>
+          <div class="hero__meta">
+            <span>📍 ул. Киквидзе, 39/1</span>
+            <span>🕒 Пн–Сб 09:00–19:00</span>
+            <span>☕ Зона ожидания с кофе</span>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img src="./img/hero.jpg" alt="Автомобиль в студии детейлинга после полировки и нанесения керамики" width="1200" height="750" loading="eager">
+          <div class="hero__caption">
+            <span>Свой магазин автохимии <strong>DtlMarket</strong> на месте</span>
+            <span>По записи</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Прайс-лист</div>
+          <h2 class="section__title">Услуги и ориентировочные цены</h2>
+          <p class="section__desc">Точную стоимость назовём до начала работ — она зависит от класса автомобиля и состояния ЛКП или салона.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Категории услуг">
+          <button class="tab is-active" type="button" data-filter="all">Все услуги</button>
+          <button class="tab" type="button" data-filter="wash">Мойка и двигатель</button>
+          <button class="tab" type="button" data-filter="polish">Полировка и керамика</button>
+          <button class="tab" type="button" data-filter="ppf">Плёнка и стёкла</button>
+          <button class="tab" type="button" data-filter="salon">Химчистка и кожа</button>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-cat="wash">
+            <div>
+              <div class="service-card__tag">Мойка</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Правильная детейлинг-мойка</h3>
+                <span class="service-card__price">от 1 900 ₽</span>
+              </div>
+              <p class="service-card__desc">Двух- и трёхфазная мойка деликатной химией, прочистка проёмов и тщательная продувка всех щелей без подтёков.</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Трёхфазная — ~3 000 ₽</span>
+              <a class="service-card__link" href="#calc" data-pick="Правильная мойка">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="wash">
+            <div>
+              <div class="service-card__tag">Подкапотное пространство</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Безопасная мойка двигателя</h3>
+                <span class="service-card__price">3 000 ₽</span>
+              </div>
+              <p class="service-card__desc">Изоляция электрики, диэлектрический состав, бережное удаление масла и консервация пластика с полной сушкой.</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Безопасно для электрики</span>
+              <a class="service-card__link" href="#calc" data-pick="Мойка двигателя">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="polish">
+            <div>
+              <div class="service-card__tag">Кузов</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Полировка кузова</h3>
+                <span class="service-card__price">от 10 000 ₽</span>
+              </div>
+              <p class="service-card__desc">Убираем паутинку, потёртости и матовость, возвращаем глубокий зеркальный блеск без лишнего снятия лака.</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Полировка стёкол — 4 000 ₽</span>
+              <a class="service-card__link" href="#calc" data-pick="Полировка кузова">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="polish">
+            <div>
+              <div class="service-card__tag">Защита</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Керамика и антидождь</h3>
+                <span class="service-card__price">от 2 000 ₽</span>
+              </div>
+              <p class="service-card__desc">Керамические составы для кузова и салона, гидрофобный «Антидождь» на стёкла и аккуратный антихром (от 2 500 ₽).</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Антидождь — от 2 000 ₽</span>
+              <a class="service-card__link" href="#calc" data-pick="Керамика / антидождь">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="ppf">
+            <div>
+              <div class="service-card__tag">Антигравийная защита</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Защита зон риска плёнкой</h3>
+                <span class="service-card__price">от 5 000 ₽</span>
+              </div>
+              <p class="service-card__desc">Оклейка фар, бампера, капота, стоек и порогов прозрачной полиуретановой плёнкой от сколов, пескоструя и реагентов.</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Полиуретан с подворотом</span>
+              <a class="service-card__link" href="#calc" data-pick="Защита зон риска плёнкой">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="ppf">
+            <div>
+              <div class="service-card__tag">Стёкла и колёса</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Ремонт сколов и шиномонтаж</h3>
+                <span class="service-card__price">от 1 500 ₽</span>
+              </div>
+              <p class="service-card__desc">Останавливаем трещины и убираем сколы на лобовом. Также делаем шиномонтаж, правку дисков и ошиповку [уточнить цены].</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Осмотр перед работой</span>
+              <a class="service-card__link" href="tel:+79156666569">Уточнить →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="salon">
+            <div>
+              <div class="service-card__tag">Интерьер</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Химчистка салона</h3>
+                <span class="service-card__price">от 5 000 ₽</span>
+              </div>
+              <p class="service-card__desc">Глубокая чистка сидений, ковров, потолка и пластика безопасными составами без резкого запаха и разводов.</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Чистка без «мокрого» эффекта</span>
+              <a class="service-card__link" href="#calc" data-pick="Химчистка салона">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="salon">
+            <div>
+              <div class="service-card__tag">Кожа</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Реставрация кожи салона</h3>
+                <span class="service-card__price">от 2 500 ₽</span>
+              </div>
+              <p class="service-card__desc">Восстановление потёртостей на боковинах сидений, руле и подлокотниках с точным подбором цвета и матовым финишем.</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Подбор оттенка в тон</span>
+              <a class="service-card__link" href="#calc" data-pick="Реставрация кожи">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="polish">
+            <div>
+              <div class="service-card__tag">Детали и стёкла</div>
+              <div class="service-card__top">
+                <h3 class="service-card__title">Антихром и полировка стёкол</h3>
+                <span class="service-card__price">от 2 500 ₽</span>
+              </div>
+              <p class="service-card__desc">Убираем потёртости от дворников на стёклах (4 000 ₽) и делаем аккуратный антихром молдингов, решётки и шильдиков.</p>
+            </div>
+            <div class="service-card__foot">
+              <span>Полировка стёкол — 4 000 ₽</span>
+              <a class="service-card__link" href="#calc" data-pick="Керамика / антидождь">Рассчитать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">За 30 секунд</div>
+          <h2 class="section__title">Быстрый расчёт под ваш автомобиль</h2>
+          <p class="section__desc">Выберите класс авто и нужные работы — сразу сформируем готовое сообщение в WhatsApp, чтобы не объяснять всё с нуля.</p>
+        </div>
+
+        <div class="calc">
+          <div class="calc__grid">
+            <div>
+              <span class="calc__label">1. Класс автомобиля</span>
+              <div class="choice-row" id="carClassGroup">
+                <button type="button" class="choice-btn is-active" data-class="Седан / хэтчбек" data-mult="1">Седан</button>
+                <button type="button" class="choice-btn" data-class="Кроссовер" data-mult="1.15">Кроссовер</button>
+                <button type="button" class="choice-btn" data-class="Внедорожник / минивэн" data-mult="1.3">Внедорожник</button>
+              </div>
+
+              <span class="calc__label">2. Что нужно сделать</span>
+              <div class="check-grid" id="serviceChecks">
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Правильная мойка" data-price="1900" checked>
+                    <span>Правильная мойка</span>
+                  </span>
+                  <span class="check-item__price">от 1 900 ₽</span>
+                </label>
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Химчистка салона" data-price="5000">
+                    <span>Химчистка салона</span>
+                  </span>
+                  <span class="check-item__price">от 5 000 ₽</span>
+                </label>
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Полировка кузова" data-price="10000">
+                    <span>Полировка кузова</span>
+                  </span>
+                  <span class="check-item__price">от 10 000 ₽</span>
+                </label>
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Защита зон риска плёнкой" data-price="5000">
+                    <span>Защита зон риска плёнкой</span>
+                  </span>
+                  <span class="check-item__price">от 5 000 ₽</span>
+                </label>
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Керамика / антидождь" data-price="2000">
+                    <span>Керамика / антидождь</span>
+                  </span>
+                  <span class="check-item__price">от 2 000 ₽</span>
+                </label>
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Мойка двигателя" data-price="3000">
+                    <span>Мойка двигателя</span>
+                  </span>
+                  <span class="check-item__price">3 000 ₽</span>
+                </label>
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Реставрация кожи" data-price="2500">
+                    <span>Реставрация кожи</span>
+                  </span>
+                  <span class="check-item__price">от 2 500 ₽</span>
+                </label>
+                <label class="check-item">
+                  <span class="check-item__left">
+                    <input type="checkbox" value="Ремонт скола на стекле" data-price="1500">
+                    <span>Ремонт скола на стекле</span>
+                  </span>
+                  <span class="check-item__price">от 1 500 ₽</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc__summary">
+              <div>
+                <div class="calc__total-label">Ориентир по стоимости</div>
+                <div class="calc__total" id="calcTotal">от 1 900 ₽</div>
+                <p class="calc__note" id="calcSelected">Выбрано: Седан / хэтчбек · Правильная мойка</p>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <a class="btn btn--wa" id="calcWaBtn" href="https://wa.me/79156666569" target="_blank" rel="noopener">Узнать точную цену в WhatsApp</a>
+                <a class="btn btn--ghost" href="tel:+79156666569">Или позвонить мастеру</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Подход</div>
+          <h2 class="section__title">Почему автовладельцы возвращаются</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature">
+            <div class="feature__num">01 · БЕЗ ПОДТЁКОВ</div>
+            <h3>Продувка до сухого</h3>
+            <p>После мойки тщательно сушим зеркала, ручки, молдинги и лючок — на чистом кузове не появляются грязные дорожки.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__num">02 · СВОЙ МАГАЗИН</div>
+            <h3>Профессиональная химия DtlMarket</h3>
+            <p>Работаем проверенными составами из собственного магазина автокосметики — при желании подберём уход и с собой.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__num">03 · КОМФОРТ</div>
+            <h3>Уютная зона ожидания</h3>
+            <p>Пока машина в работе, можно спокойно отдохнуть на диване с кофе и ТВ — всё по записи и в оговорённые сроки.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__num">04 · РЕПУТАЦИЯ</div>
+            <h3>5.0 в 2ГИС и 4.8 в Яндексе</h3>
+            <p>Статус «Хорошее место» на Яндекс Картах и десятки живых отзывов от постоянных клиентов в Тамбове.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Направления работ</div>
+          <h2 class="section__title">Как выглядит результат</h2>
+          <p class="section__desc">Наглядные примеры основных услуг — полировка, антигравийная плёнка и чистый матовый салон.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="work-card">
+            <div class="work-card__img">
+              <img src="./img/polish.jpg" alt="Полировка капота и восстановление блеска ЛКП" width="800" height="600" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <h3 class="work-card__title">Полировка кузова и керамика</h3>
+              <p class="work-card__sub">Убираем сетку царапин и закрепляем глубокий глянец защитным составом.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-card__img">
+              <img src="./img/ppf.jpg" alt="Оклейка передней части автомобиля полиуретановой плёнкой" width="800" height="600" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <h3 class="work-card__title">Полиуретановая бронеплёнка</h3>
+              <p class="work-card__sub">Невидимая защита фар, бампера и капота от сколов на трассе и в городе.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-card__img">
+              <img src="./img/interior.jpg" alt="Чистый кожаный салон автомобиля после химчистки и реставрации" width="800" height="600" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <h3 class="work-card__title">Химчистка и реставрация кожи</h3>
+              <p class="work-card__sub">Возвращаем заводскую матовость коже, убираем загрязнения и запахи.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="demo-hint">Примечание для демо: здесь стоят демонстрационные фото — в боевой версии заменим на реальные работы из вашей группы VK.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Отзывы с карт</div>
+          <h2 class="section__title">Что отмечают клиенты в 2ГИС и Яндексе</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review">
+            <div class="review__stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review__text">«Отличная двухфазная мойка — после выезда из бокса ни одного подтёка из зеркал и щелей. Мастера спокойно объяснили, чем лучше защитить кузов, без навязывания лишнего.»</p>
+            <div class="review__meta">По мотивам отзывов в 2ГИС · Рейтинг 5.0</div>
+          </article>
+
+          <article class="review">
+            <div class="review__stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review__text">«Делал химчистку и мойку двигателя — всё аккуратно, пластик чистый, электрика закрыта, машина завелась без вопросов. Удобно, что есть диван, ТВ и кофе на время ожидания.»</p>
+            <div class="review__meta">По мотивам отзывов в Яндекс Картах · 4.8</div>
+          </article>
+
+          <article class="review">
+            <div class="review__stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review__text">«Сроки соблюдают чётко, отношение к машине как к своей. Единственный момент — лучше записываться заранее, день в день попасть бывает сложно.»</p>
+            <div class="review__meta">По мотивам отзывов в 2ГИС · Тамбов</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Контакты</div>
+          <h2 class="section__title">Как добраться и записаться</h2>
+          <p class="section__desc">Работаем по предварительной записи — напишите в WhatsApp или позвоните, подберём удобное окно.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <div class="contact-row">
+              <span class="contact-row__label">Адрес</span>
+              <span class="contact-row__val">г. Тамбов, ул. Киквидзе, 39/1 (1 этаж, Советский р-н)</span>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-row__label">Телефоны для записи</span>
+              <span class="contact-row__val">
+                <a href="tel:+79156666569">+7 (915) 666-65-69</a><br>
+                <a href="tel:+79606639666">+7 (960) 663-96-66</a>
+              </span>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-row__label">График работы</span>
+              <span class="contact-row__val">Пн–Сб: 09:00–19:00 · Вс: по записи [уточнить]</span>
+            </div>
+
+            <div class="contact-btns">
+              <a class="btn btn--wa" href="https://wa.me/79156666569?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D0%B8%D0%BD%D0%B3%20%E2%84%961" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn--ghost" href="https://t.me/+79156666569" target="_blank" rel="noopener">Telegram</a>
+              <a class="btn btn--ghost" href="https://vk.com/dtlcarwash" target="_blank" rel="noopener">Группа VK</a>
+              <a class="btn btn--primary" href="https://yandex.ru/maps/?text=%D0%A2%D0%B0%D0%BC%D0%B1%D0%BE%D0%B2%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%B8%D0%BA%D0%B2%D0%B8%D0%B4%D0%B7%D0%B5%2C%2039%2F1" target="_blank" rel="noopener">Маршрут в Яндексе</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <iframe
+              title="Карта проезда — Правильный Детейлинг № 1, Тамбов, ул. Киквидзе, 39/1"
+              src="https://yandex.ru/map-widget/v1/?text=%D0%A2%D0%B0%D0%BC%D0%B1%D0%BE%D0%B2%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%B8%D0%BA%D0%B2%D0%B8%D0%B4%D0%B7%D0%B5%2C%2039%2F1&z=16"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© «Правильный Детейлинг № 1» · Тамбов, ул. Киквидзе, 39/1</div>
+      <div class="footer__demo">демо-версия, сделано для «Правильный Детейлинг № 1»</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Быстрая связь">
+    <a class="btn btn--ghost btn--sm" href="tel:+79156666569">Позвонить</a>
+    <a class="btn btn--wa btn--sm" href="https://wa.me/79156666569?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D0%B8%D0%BD%D0%B3%20%E2%84%961" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.tab');
+      const cards = document.querySelectorAll('.service-card');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          const filter = tab.dataset.filter;
+          cards.forEach((card) => {
+            card.hidden = filter !== 'all' && card.dataset.cat !== filter;
+          });
+        });
+      });
+
+      const classBtns = document.querySelectorAll('#carClassGroup .choice-btn');
+      const checks = document.querySelectorAll('#serviceChecks input[type="checkbox"]');
+      const totalEl = document.getElementById('calcTotal');
+      const selectedEl = document.getElementById('calcSelected');
+      const waBtn = document.getElementById('calcWaBtn');
+
+      let carClass = 'Седан / хэтчбек';
+      let mult = 1;
+
+      function formatRub(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      }
+
+      function updateCalc() {
+        const picked = [];
+        let sum = 0;
+        checks.forEach((ch) => {
+          if (ch.checked) {
+            picked.push(ch.value);
+            sum += Number(ch.dataset.price || 0);
+          }
+        });
+
+        const est = Math.round((sum * mult) / 100) * 100;
+        if (picked.length === 0) {
+          totalEl.textContent = 'от 1 500 ₽';
+          selectedEl.textContent = 'Выберите хотя бы одну услугу или напишите, что нужно сделать';
+        } else {
+          totalEl.textContent = 'от ' + formatRub(est);
+          selectedEl.textContent = 'Выбрано: ' + carClass + ' · ' + picked.join(', ');
+        }
+
+        const msg = picked.length
+          ? `Здравствуйте! Интересует расчёт для авто (${carClass}): ${picked.join(', ')}. Подскажите точную цену и ближайшие окна?`
+          : `Здравствуйте! Подскажите стоимость услуг и свободные окна на запись (${carClass}).`;
+        waBtn.href = 'https://wa.me/79156666569?text=' + encodeURIComponent(msg);
+      }
+
+      classBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          classBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          carClass = btn.dataset.class;
+          mult = Number(btn.dataset.mult || 1);
+          updateCalc();
+        });
+      });
+
+      checks.forEach((ch) => ch.addEventListener('change', updateCalc));
+
+      document.querySelectorAll('[data-pick]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const target = link.dataset.pick;
+          checks.forEach((ch) => {
+            if (ch.value === target) ch.checked = true;
+          });
+          updateCalc();
+        });
+      });
+
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
