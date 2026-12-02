@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ремонт квартир в Тамбове · Отделка под ключ</title>
+  <meta name="description" content="Комплексный ремонт квартир в Тамбове и пригороде: отделка под ключ, электрика, сантехника, установка кухонь. Замер и расчёт по смете.">
+  <style>
+    :root {
+      --bg: #f4f2ed;
+      --bg-card: #ffffff;
+      --bg-muted: #eae6dd;
+      --ink: #1e2226;
+      --ink-muted: #57606a;
+      --border: #d5cfc4;
+      --accent: #1d4e6b;
+      --accent-dark: #153a50;
+      --ochre: #b8742a;
+      --ochre-soft: #f5eadb;
+      --blueprint-bg: #172736;
+      --blueprint-line: rgba(155, 198, 232, 0.35);
+      --blueprint-strong: #8ec5ee;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(30, 34, 38, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 78px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(29, 78, 107, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 78, 107, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 242, 237, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand__text {
+      min-width: 0;
+    }
+
+    .brand__title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__sub {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header__phone {
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 520px) {
+      .header__phone {
+        display: inline-block;
+      }
+    }
+
+    .header__cta,
+    .btn.header__cta {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn--ochre {
+      background: var(--ochre);
+      color: #fff;
+    }
+
+    .btn--ochre:hover {
+      background: #9f6221;
+    }
+
+    .btn--outline {
+      background: var(--bg-card);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn--sm {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--ochre);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      color: var(--ink-muted);
+      max-width: 640px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(184, 116, 42, 0.28);
+      color: #824f17;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero__lead {
+      margin: 14px 0 20px;
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 560px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero__sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero__sub-links .btn {
+      flex: 1 1 140px;
+    }
+
+    .hero__facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .fact {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .fact__label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .fact__val {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Blueprint card */
+    .blueprint {
+      background: var(--blueprint-bg);
+      border: 1px solid #2b455e;
+      border-radius: 12px;
+      padding: 16px;
+      color: #e4eef7;
+      box-shadow: var(--shadow);
+    }
+
+    .blueprint__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--blueprint-strong);
+      border-bottom: 1px solid rgba(142, 197, 238, 0.22);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .blueprint__svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .blueprint__meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(142, 197, 238, 0.22);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #bfd7ea;
+    }
+
+    .blueprint__meta span {
+      display: block;
+      color: rgba(191, 215, 234, 0.65);
+      font-size: 10px;
+    }
+
+    /* Interactive estimate form */
+    .calc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .area-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #edf3f7;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .seg-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .range-wrap {
+      padding: 4px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .check-item:has(input:checked) {
+      border-color: var(--accent);
+      background: #f0f5f8;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .summary-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .summary-box__title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .summary-list li span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .summary-list li strong {
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .summary-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .summary-box .btn {
+      width: 100%;
+    }
+
+    /* Services */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(30, 34, 38, 0.03);
+    }
+
+    .card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #edf3f7;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .price-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #824f17;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(184, 116, 42, 0.25);
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step__num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .step p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Contacts */
+    .contacts-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bg-muted);
+    }
+
+    .contact-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .contact-row__label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-row__val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .contact-row__val a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 28px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Mobile sticky bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(30, 34, 38, 0.08);
+    }
+
+    .mobile-bar .btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .container {
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      h2 {
+        font-size: 30px;
+      }
+
+      .header__cta,
+      .btn.header__cta {
+        display: inline-flex;
+      }
+
+      .mobile-bar {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 40px;
+        padding-bottom: 44px;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 36px;
+      }
+
+      .hero__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .hero__sub-links .btn {
+        flex: 0 0 auto;
+      }
+
+      .calc-card {
+        padding: 28px;
+      }
+
+      .calc-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 28px;
+      }
+
+      .segmented {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .checks {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .cards-grid .card--wide {
+        grid-column: span 2;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .step {
+        flex-direction: column;
+      }
+
+      .contacts-card {
+        grid-template-columns: 1.2fr 0.8fr;
+        padding: 28px;
+        align-items: center;
+      }
+
+      .footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cards-grid .card--wide {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="#top" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/>
+              <path d="M9 21V12h6v9"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__title">Ремонт квартир · Тамбов</span>
+            <span class="brand__sub">Отделка под ключ · Тамбов и пригород</span>
+          </span>
+        </a>
+        <div class="header__actions">
+          <a class="header__phone" href="tel:+79806756548">+7 (980) 675-65-48</a>
+          <a class="btn btn--primary btn--sm header__cta" href="#estimate">Рассчитать смету</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <div class="hero__badge">г. Тамбов и пригород · Отделка под ключ</div>
+            <h1>Ремонт квартир в Тамбове без лишних посредников</h1>
+            <p class="hero__lead">
+              Комплексный ремонт новостроек и вторичного жилья, отделка стен, полов и потолков, электромонтаж, сантехника и установка кухонь. Работаем по понятной смете после замера.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#estimate">Рассчитать смету</a>
+              <div class="hero__sub-links">
+                <a class="btn btn--ochre" href="https://wa.me/79806756548" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn btn--outline" href="https://vk.com/remont_kvartiri_tambov_otdelka" target="_blank" rel="noopener">Группа ВК</a>
+              </div>
+            </div>
+            <div class="hero__facts">
+              <div class="fact">
+                <span class="fact__label">География выезда</span>
+                <span class="fact__val">Тамбов и пригород</span>
+              </div>
+              <div class="fact">
+                <span class="fact__label">Формат оценки</span>
+                <span class="fact__val">По смете [уточнить]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="blueprint" aria-label="Схема планировки квартиры">
+            <div class="blueprint__top">
+              <span>ПЛАН ОБЪЕКТА // ТАМБОВ</span>
+              <span>М 1:100</span>
+            </div>
+            <svg class="blueprint__svg" viewBox="0 0 420 260" role="img" aria-label="Чертёжная планировка квартиры">
+              <defs>
+                <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(142,197,238,0.12)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="420" height="260" fill="url(#bp-grid)"/>
+              <!-- Outer walls -->
+              <rect x="28" y="28" width="364" height="204" fill="none" stroke="#8ec5ee" stroke-width="3"/>
+              <!-- Interior walls -->
+              <line x1="205" y1="28" x2="205" y2="232" stroke="#8ec5ee" stroke-width="2"/>
+              <line x1="205" y1="138" x2="392" y2="138" stroke="#8ec5ee" stroke-width="2"/>
+              <line x1="28" y1="158" x2="145" y2="158" stroke="#8ec5ee" stroke-width="2"/>
+              <line x1="145" y1="158" x2="145" y2="232" stroke="#8ec5ee" stroke-width="2"/>
+              <!-- Doors / arcs -->
+              <path d="M 145 178 A 22 22 0 0 1 167 156" fill="none" stroke="#e09f56" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <path d="M 205 92 A 24 24 0 0 1 229 116" fill="none" stroke="#e09f56" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <path d="M 248 138 A 22 22 0 0 0 270 160" fill="none" stroke="#e09f56" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <!-- Kitchen counter -->
+              <rect x="215" y="38" width="166" height="26" fill="rgba(142,197,238,0.12)" stroke="#8ec5ee" stroke-width="1.2"/>
+              <circle cx="242" cy="51" r="7" fill="none" stroke="#e09f56" stroke-width="1.2"/>
+              <rect x="330" y="42" width="36" height="18" fill="none" stroke="#8ec5ee" stroke-width="1.2"/>
+              <!-- Bathroom fixtures -->
+              <rect x="36" y="166" width="54" height="24" rx="4" fill="rgba(142,197,238,0.12)" stroke="#8ec5ee" stroke-width="1.2"/>
+              <circle cx="118" cy="180" r="9" fill="none" stroke="#8ec5ee" stroke-width="1.2"/>
+              <!-- Electrical & plumbing markers -->
+              <circle cx="52" cy="48" r="4" fill="#e09f56"/>
+              <circle cx="182" cy="48" r="4" fill="#e09f56"/>
+              <circle cx="298" cy="212" r="4" fill="#e09f56"/>
+              <!-- Dimension lines -->
+              <line x1="28" y1="14" x2="392" y2="14" stroke="rgba(142,197,238,0.5)" stroke-width="1"/>
+              <line x1="28" y1="10" x2="28" y2="18" stroke="rgba(142,197,238,0.5)" stroke-width="1"/>
+              <line x1="392" y1="10" x2="392" y2="18" stroke="rgba(142,197,238,0.5)" stroke-width="1"/>
+              <!-- Room labels -->
+              <text x="115" y="95" text-anchor="middle" fill="#dcebf7" font-family="monospace" font-size="11">КОМНАТА</text>
+              <text x="115" y="110" text-anchor="middle" fill="#8ec5ee" font-family="monospace" font-size="10">ОТДЕЛКА / ПОЛ</text>
+              <text x="300" y="98" text-anchor="middle" fill="#dcebf7" font-family="monospace" font-size="11">КУХНЯ</text>
+              <text x="300" y="113" text-anchor="middle" fill="#e09f56" font-family="monospace" font-size="10">СБОРКА + ПОДКЛ.</text>
+              <text x="86" y="212" text-anchor="middle" fill="#dcebf7" font-family="monospace" font-size="10">САНУЗЕЛ</text>
+              <text x="300" y="185" text-anchor="middle" fill="#dcebf7" font-family="monospace" font-size="11">СПАЛЬНЯ</text>
+              <text x="300" y="200" text-anchor="middle" fill="#8ec5ee" font-family="monospace" font-size="10">ЭЛЕКТРИКА</text>
+            </svg>
+            <div class="blueprint__meta">
+              <div><span>ТИП</span>Новостройка / Вторичка</div>
+              <div><span>КОНТРОЛЬ</span>Замер → Смета</div>
+              <div><span>ЗАДАЧИ</span>Отделка · Инженерия</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimate">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Предварительная заявка</div>
+          <h2>Заявка на замер и смету</h2>
+          <p class="section-desc">
+            Укажите параметры объекта и нужные работы — сформируем готовое сообщение для отправки в WhatsApp без лишних звонков.
+          </p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-grid">
+            <div>
+              <div class="field-group">
+                <div class="field-label">
+                  <span>1. Тип объекта</span>
+                </div>
+                <div class="segmented" role="group" aria-label="Тип объекта">
+                  <button type="button" class="seg-btn is-active" data-object="Новостройка">Новостройка</button>
+                  <button type="button" class="seg-btn" data-object="Вторичка">Вторичка</button>
+                  <button type="button" class="seg-btn" data-object="Комната">Комната</button>
+                  <button type="button" class="seg-btn" data-object="Санузел">Санузел</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">
+                  <label for="area-range">2. Площадь помещения</label>
+                  <span class="area-badge" id="area-value">45 м²</span>
+                </div>
+                <div class="range-wrap">
+                  <input id="area-range" type="range" min="15" max="120" step="1" value="45">
+                  <div class="range-scale">
+                    <span>15 м²</span>
+                    <span>65 м²</span>
+                    <span>120 м²</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">
+                  <span>3. Необходимые виды работ</span>
+                </div>
+                <div class="checks">
+                  <label class="check-item">
+                    <input type="checkbox" name="work" value="Отделочные работы" checked>
+                    <span>Отделка (стены, пол, потолок, плитка)</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" name="work" value="Электромонтажные работы">
+                    <span>Электрика</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" name="work" value="Сантехнические работы">
+                    <span>Сантехника</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" name="work" value="Установка кухни">
+                    <span>Установка кухни</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <div>
+                <div class="summary-box__title">Параметры для сметы</div>
+                <ul class="summary-list">
+                  <li>
+                    <span>Объект</span>
+                    <strong id="summary-object">Новостройка</strong>
+                  </li>
+                  <li>
+                    <span>Площадь</span>
+                    <strong id="summary-area">45 м²</strong>
+                  </li>
+                  <li>
+                    <span>Работы</span>
+                    <strong id="summary-works">Отделочные работы</strong>
+                  </li>
+                  <li>
+                    <span>Стоимость</span>
+                    <strong>по смете [уточнить]</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="summary-note">
+                  Точный расчёт выполняется после замера на объекте в Тамбове или пригороде.
+                </p>
+              </div>
+
+              <a id="wa-submit" class="btn btn--ochre" href="https://wa.me/79806756548" target="_blank" rel="noopener">
+                Отправить заявку в WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Специализация</div>
+          <h2>Направления работ</h2>
+          <p class="section-desc">
+            Берём на себя как полный цикл ремонта под ключ, так и отдельные технические этапы.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card card--wide">
+            <div class="card__top">
+              <div class="card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/>
+                  <path d="M9 21v-6h6v6"/>
+                </svg>
+              </div>
+              <span class="price-tag">по смете [уточнить]</span>
+            </div>
+            <h3>Комплексный ремонт квартир под ключ (новостройки и вторичка)</h3>
+            <p>Полная подготовка и реализация ремонта от черновых работ и выравнивания оснований до чистовой отделки и сдачи готовой квартиры.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__top">
+              <div class="card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 12h18M12 3v18"/>
+                </svg>
+              </div>
+              <span class="price-tag">по смете [уточнить]</span>
+            </div>
+            <h3>Отделочные работы</h3>
+            <p>Выравнивание, штукатурка и покраска стен, укладка напольных покрытий, монтаж потолков и укладка плитки.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__top">
+              <div class="card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <span class="price-tag">по смете [уточнить]</span>
+            </div>
+            <h3>Электромонтажные работы</h3>
+            <p>Разводка кабеля, сборка электрощита, перенос и установка розеток, выключателей и осветительных приборов.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__top">
+              <div class="card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 3v12M18 9v12M6 15a6 6 0 0 0 12 0"/>
+                </svg>
+              </div>
+              <span class="price-tag">по смете [уточнить]</span>
+            </div>
+            <h3>Сантехнические работы</h3>
+            <p>Разводка труб водоснабжения и канализации, установка сантехники, смесителей, инсталляций и подключение узлов.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__top">
+              <div class="card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <path d="M3 11h18M9 11v9"/>
+                </svg>
+              </div>
+              <span class="price-tag">по смете [уточнить]</span>
+            </div>
+            <h3>Установка и подключение кухонь</h3>
+            <p>Сборка кухонного гарнитура, точная подгонка, врезка мойки и варочной панели, подключение техники к коммуникациям.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stages">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Порядок работы</div>
+          <h2>Этапы ремонта</h2>
+          <p class="section-desc">
+            Прозрачная последовательность от первого выезда на объект до финальной приёмки.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step">
+            <div class="step__num">01</div>
+            <div>
+              <h3>Замер</h3>
+              <p>Выезжаем по Тамбову и пригороду, снимаем размеры, оцениваем состояние оснований и коммуникаций.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">02</div>
+            <div>
+              <h3>Смета</h3>
+              <p>Фиксируем перечень работ, последовательность этапов и расчёт стоимости по смете до старта.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">03</div>
+            <div>
+              <h3>Работы</h3>
+              <p>Выполняем черновые, инженерные и чистовые работы с поэтапным контролем качества.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">04</div>
+            <div>
+              <h3>Сдача</h3>
+              <p>Проверяем работу электрики, сантехники и отделки, приводим объект в порядок и сдаём заказчику.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Связь</div>
+          <h2>Контакты</h2>
+        </div>
+
+        <div class="contacts-card">
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-row__label">География</span>
+              <span class="contact-row__val">г. Тамбов и пригород</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">Телефон / WhatsApp</span>
+              <span class="contact-row__val">
+                <a href="tel:+79806756548">+7 (980) 675-65-48</a>
+              </span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">ВКонтакте</span>
+              <span class="contact-row__val">
+                <a href="https://vk.com/remont_kvartiri_tambov_otdelka" target="_blank" rel="noopener">vk.com/remont_kvartiri_tambov_otdelka</a>
+              </span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">График работы</span>
+              <span class="contact-row__val">[уточнить]</span>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn--primary" href="tel:+79806756548">Позвонить +7 (980) 675-65-48</a>
+            <a class="btn btn--ochre" href="https://wa.me/79806756548" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a class="btn btn--outline" href="https://vk.com/remont_kvartiri_tambov_otdelka" target="_blank" rel="noopener">Открыть группу ВК</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <span>демо-версия, сделано для «Ремонт квартир в Тамбове»</span>
+        <span>Тамбов и пригород · +7 (980) 675-65-48</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрая связь">
+    <a class="btn btn--primary" href="tel:+79806756548">Позвонить</a>
+    <a class="btn btn--ochre" href="https://wa.me/79806756548" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var selectedObject = 'Новостройка';
+      var areaInput = document.getElementById('area-range');
+      var areaBadge = document.getElementById('area-value');
+      var summaryObject = document.getElementById('summary-object');
+      var summaryArea = document.getElementById('summary-area');
+      var summaryWorks = document.getElementById('summary-works');
+      var waSubmit = document.getElementById('wa-submit');
+      var segButtons = document.querySelectorAll('.seg-btn');
+      var workCheckboxes = document.querySelectorAll('input[name="work"]');
+
+      function getSelectedWorks() {
+        var list = [];
+        for (var i = 0; i < workCheckboxes.length; i++) {
+          if (workCheckboxes[i].checked) {
+            list.push(workCheckboxes[i].value);
+          }
+        }
+        return list;
+      }
+
+      function updateEstimate() {
+        var area = areaInput.value;
+        var works = getSelectedWorks();
+        var worksText = works.length > 0 ? works.join(', ') : 'Не выбраны (нужна консультация)';
+
+        areaBadge.textContent = area + ' м²';
+        summaryObject.textContent = selectedObject;
+        summaryArea.textContent = area + ' м²';
+        summaryWorks.textContent = worksText;
+
+        var message =
+          'Здравствуйте! Нужен расчёт сметы и замер (Тамбов):\n' +
+          '• Объект: ' + selectedObject + '\n' +
+          '• Площадь: ' + area + ' м²\n' +
+          '• Работы: ' + worksText;
+
+        waSubmit.href = 'https://wa.me/79806756548?text=' + encodeURIComponent(message);
+      }
+
+      for (var i = 0; i < segButtons.length; i++) {
+        segButtons[i].addEventListener('click', function () {
+          for (var j = 0; j < segButtons.length; j++) {
+            segButtons[j].classList.remove('is-active');
+          }
+          this.classList.add('is-active');
+          selectedObject = this.getAttribute('data-object');
+          updateEstimate();
+        });
+      }
+
+      areaInput.addEventListener('input', updateEstimate);
+
+      for (var k = 0; k < workCheckboxes.length; k++) {
+        workCheckboxes[k].addEventListener('change', updateEstimate);
+      }
+
+      updateEstimate();
+    })();
+  </script>
+</body>
+</html>
