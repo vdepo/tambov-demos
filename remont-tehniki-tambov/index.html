@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ремонт бытовой техники в Тамбове — выезд на дом</title>
+  <meta name="description" content="Выездной ремонт стиральных и посудомоечных машин, холодильников, электроплит и электроники в Тамбове. Быстрая заявка мастеру.">
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --surface-alt: #EFF4FF;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: rgba(29, 78, 216, 0.08);
+      --cobalt-ring: rgba(29, 78, 216, 0.22);
+      --wa: #16A34A;
+      --wa-hover: #15803D;
+      --graphite: #1E293B;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: 84px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand__title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header__phone {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .header__phone:hover {
+      background: var(--bg);
+    }
+
+    .header__cta,
+    .btn.header__cta {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover {
+      background: var(--cobalt-hover);
+    }
+
+    .btn--wa {
+      background: var(--wa);
+      color: #FFFFFF;
+    }
+
+    .btn--wa:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn--outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .btn--sm {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 28px;
+      background:
+        radial-gradient(640px 260px at 88% -20%, rgba(29, 78, 216, 0.12), transparent 70%),
+        linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid rgba(29, 78, 216, 0.16);
+      color: var(--cobalt);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .badge__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cobalt);
+    }
+
+    .hero__title {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero__subtitle {
+      margin: 0 0 20px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 560px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero__facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .fact {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--graphite);
+    }
+
+    .fact svg {
+      flex-shrink: 0;
+      color: var(--cobalt);
+    }
+
+    .hero__visual {
+      background: var(--graphite);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero__visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .visual__head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .visual__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93C5FD;
+      font-weight: 700;
+    }
+
+    .visual__city {
+      font-size: 12px;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .visual__grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .visual__tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .visual__tile svg {
+      color: #60A5FA;
+    }
+
+    .visual__tile-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .visual__tile-meta {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.3;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section__head {
+      margin-bottom: 22px;
+    }
+
+    .section__eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      margin-bottom: 6px;
+    }
+
+    .section__title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section__desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    /* Quick Request Builder */
+    .builder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .builder__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .appliance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .appliance-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .appliance-btn svg {
+      color: var(--ink-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .appliance-btn__name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .appliance-btn:hover {
+      border-color: var(--cobalt);
+    }
+
+    .appliance-btn.is-active {
+      border-color: var(--cobalt);
+      background: var(--surface-alt);
+      box-shadow: 0 0 0 3px var(--cobalt-ring);
+    }
+
+    .appliance-btn.is-active svg {
+      color: var(--cobalt);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .chip.is-active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .text-input:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-ring);
+    }
+
+    .builder__summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .summary__title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+
+    .summary__preview {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .summary__hint {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .service-card__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--cobalt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-card__title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .service-card__desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .service-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--graphite);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .service-card__link {
+      font-weight: 600;
+      color: var(--cobalt);
+      font-size: 13px;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-card__num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--graphite);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-card__title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-card__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Contacts */
+    .contacts-box {
+      background: var(--graphite);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .contacts-box .section__eyebrow {
+      color: #93C5FD;
+    }
+
+    .contacts-box .section__title {
+      color: #FFFFFF;
+    }
+
+    .contacts-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .contact-item__label {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-bottom: 4px;
+    }
+
+    .contact-item__value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .contacts-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn--light {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .btn--light:hover {
+      background: #F1F5F9;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 24px 0 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Sticky mobile bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Desktop & tablet */
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .mobile-bar {
+        display: none;
+      }
+
+      .header__cta,
+      .btn.header__cta {
+        display: inline-flex;
+      }
+
+      .brand__title {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding: 48px 0 52px;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+
+      .hero__title {
+        font-size: 42px;
+      }
+
+      .hero__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .hero__facts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .section__title {
+        font-size: 30px;
+      }
+
+      .builder {
+        padding: 28px;
+      }
+
+      .builder__grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 28px;
+      }
+
+      .appliance-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .step-card {
+        flex-direction: column;
+      }
+
+      .contacts-box {
+        padding: 36px;
+        grid-template-columns: 1.3fr 0.7fr;
+        align-items: center;
+      }
+
+      .contacts-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="6" x2="10" y2="6"/>
+            <line x1="14" y1="6" x2="16" y2="6"/>
+            <circle cx="12" cy="14" r="4.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Ремонт бытовой техники</span>
+          <span class="brand__sub">г. Тамбов · выезд на дом</span>
+        </span>
+      </a>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+79156795547">+7 (915) 679-55-47</a>
+        <a class="btn btn--primary btn--sm header__cta" href="#request">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <div class="badge">
+              <span class="badge__dot" aria-hidden="true"></span>
+              Тамбов · Выезд мастера на дом
+            </div>
+            <h1 class="hero__title">Ремонт бытовой техники в Тамбове</h1>
+            <p class="hero__subtitle">
+              Выездной ремонт стиральных и посудомоечных машин, холодильников, электроплит и духовок. Замена ТЭНов, насосов, подшипников и ремонт электроники на месте.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#request">Описать поломку</a>
+              <a class="btn btn--wa" href="https://wa.me/79156795547" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+              <a class="btn btn--outline" href="tel:+79156795547">Позвонить</a>
+            </div>
+            <div class="hero__facts">
+              <div class="fact">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                </svg>
+                <span>Ремонт на дому</span>
+              </div>
+              <div class="fact">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+                <span>ТЭНы и насосы</span>
+              </div>
+              <div class="fact">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <rect x="9" y="9" width="6" height="6"/>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                </svg>
+                <span>Модули и платы</span>
+              </div>
+              <div class="fact">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Цена до ремонта</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual" aria-label="Основные виды техники">
+            <div class="visual__head">
+              <span class="visual__label">Выездная диагностика</span>
+              <span class="visual__city">Все районы Тамбова</span>
+            </div>
+            <div class="visual__grid">
+              <div class="visual__tile">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <line x1="7" y1="6" x2="9" y2="6"/>
+                  <line x1="15" y1="6" x2="17" y2="6"/>
+                  <circle cx="12" cy="14" r="4.5"/>
+                </svg>
+                <div class="visual__tile-title">Стиральные машины</div>
+                <div class="visual__tile-meta">ТЭН, насос, подшипники, модуль</div>
+              </div>
+              <div class="visual__tile">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2"/>
+                  <line x1="5" y1="9" x2="19" y2="9"/>
+                  <line x1="8" y1="5" x2="8" y2="7"/>
+                  <line x1="8" y1="12" x2="8" y2="16"/>
+                </svg>
+                <div class="visual__tile-title">Холодильники</div>
+                <div class="visual__tile-meta">Охлаждение, датчики, автоматика</div>
+              </div>
+              <div class="visual__tile">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="3" y1="8" x2="21" y2="8"/>
+                  <circle cx="12" cy="14" r="3"/>
+                  <path d="M8 17h8"/>
+                </svg>
+                <div class="visual__tile-title">Посудомойки</div>
+                <div class="visual__tile-meta">Слив, нагрев, протечки, подача воды</div>
+              </div>
+              <div class="visual__tile">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8" cy="7" r="1"/>
+                  <circle cx="12" cy="7" r="1"/>
+                  <circle cx="16" cy="7" r="1"/>
+                  <rect x="6" y="11" width="12" height="7" rx="1"/>
+                </svg>
+                <div class="visual__tile-title">Электроплиты и духовки</div>
+                <div class="visual__tile-meta">Конфорки, ТЭНы, проводка, блоки</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick Request -->
+    <section class="section" id="request">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Онлайн-заявка</div>
+          <h2 class="section__title">Быстрая заявка мастеру</h2>
+          <p class="section__desc">Выберите технику и симптом поломки — готовое сообщение сразу откроется в WhatsApp.</p>
+        </div>
+
+        <div class="builder">
+          <div class="builder__grid">
+            <div>
+              <div style="margin-bottom: 18px;">
+                <div class="field-label">
+                  <span class="step-num">1</span>
+                  <span>Какая техника сломалась?</span>
+                </div>
+                <div class="appliance-grid" role="group" aria-label="Выбор техники">
+                  <button type="button" class="appliance-btn is-active" data-appliance="Стиральная машина">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="4" y="2" width="16" height="20" rx="2"/>
+                      <line x1="7" y1="6" x2="9" y2="6"/>
+                      <circle cx="12" cy="14" r="4.5"/>
+                    </svg>
+                    <span class="appliance-btn__name">Стиральная машина</span>
+                  </button>
+                  <button type="button" class="appliance-btn" data-appliance="Холодильник">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="5" y="2" width="14" height="20" rx="2"/>
+                      <line x1="5" y1="9" x2="19" y2="9"/>
+                      <line x1="8" y1="12" x2="8" y2="16"/>
+                    </svg>
+                    <span class="appliance-btn__name">Холодильник</span>
+                  </button>
+                  <button type="button" class="appliance-btn" data-appliance="Посудомойка">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      <line x1="3" y1="8" x2="21" y2="8"/>
+                      <circle cx="12" cy="14" r="3"/>
+                    </svg>
+                    <span class="appliance-btn__name">Посудомойка</span>
+                  </button>
+                  <button type="button" class="appliance-btn" data-appliance="Электроплита">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      <circle cx="8" cy="7" r="1"/>
+                      <circle cx="16" cy="7" r="1"/>
+                      <rect x="6" y="11" width="12" height="7" rx="1"/>
+                    </svg>
+                    <span class="appliance-btn__name">Электроплита</span>
+                  </button>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 18px;">
+                <div class="field-label">
+                  <span class="step-num">2</span>
+                  <span>Что случилось?</span>
+                </div>
+                <div class="chips" role="group" aria-label="Симптом поломки">
+                  <button type="button" class="chip is-active" data-issue="не греет">не греет</button>
+                  <button type="button" class="chip" data-issue="не сливает">не сливает</button>
+                  <button type="button" class="chip" data-issue="не включается">не включается</button>
+                  <button type="button" class="chip" data-issue="течёт">течёт</button>
+                  <button type="button" class="chip" data-issue="шумит">шумит</button>
+                  <button type="button" class="chip" data-issue="другое">другое</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="brandInput">
+                  <span class="step-num">3</span>
+                  <span>Марка (если знаете)</span>
+                </label>
+                <input
+                  id="brandInput"
+                  class="text-input"
+                  type="text"
+                  placeholder="Марка (Bosch, LG, Indesit...)"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="builder__summary">
+              <div>
+                <p class="summary__title">Текст заявки в WhatsApp</p>
+                <p class="summary__preview" id="waPreview">Здравствуйте! Нужен ремонт в Тамбове: Стиральная машина, проблема — не греет.</p>
+                <p class="summary__hint">Стоимость работ мастер называет после диагностики на месте [уточнить].</p>
+              </div>
+              <div>
+                <a
+                  id="waSendBtn"
+                  class="btn btn--wa btn--full"
+                  href="https://wa.me/79156795547"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Отправить в WhatsApp
+                </a>
+                <a
+                  class="btn btn--outline btn--full"
+                  href="tel:+79156795547"
+                  style="margin-top: 8px;"
+                >
+                  Позвонить +7 (915) 679-55-47
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Услуги</div>
+          <h2 class="section__title">Направления ремонта</h2>
+          <p class="section__desc">Выезд по Тамбову на дом. Точная стоимость определяется после осмотра и диагностики.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <line x1="7" y1="6" x2="9" y2="6"/>
+                  <circle cx="12" cy="14" r="4.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Ремонт стиральных машин</h3>
+                <p class="service-card__desc">Замена ТЭНа, сливного насоса, подшипников, сальников, замка люка и ремонт модуля управления.</p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">по диагностике [уточнить]</span>
+              <a class="service-card__link" href="#request" data-pick="Стиральная машина">Вызвать мастера →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="3" y1="8" x2="21" y2="8"/>
+                  <circle cx="12" cy="14" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Ремонт посудомоечных машин</h3>
+                <p class="service-card__desc">Устранение протечек, восстановление слива и нагрева воды, замена циркуляционных и сливных насосов.</p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">по диагностике [уточнить]</span>
+              <a class="service-card__link" href="#request" data-pick="Посудомойка">Вызвать мастера →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2"/>
+                  <line x1="5" y1="9" x2="19" y2="9"/>
+                  <line x1="8" y1="12" x2="8" y2="16"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Ремонт холодильников</h3>
+                <p class="service-card__desc">Диагностика отсутствия холода, проверка датчиков, терморегуляторов, оттайки и пусковых элементов.</p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">по диагностике [уточнить]</span>
+              <a class="service-card__link" href="#request" data-pick="Холодильник">Вызвать мастера →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8" cy="7" r="1"/>
+                  <circle cx="16" cy="7" r="1"/>
+                  <rect x="6" y="11" width="12" height="7" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Ремонт электроплит и духовок</h3>
+                <p class="service-card__desc">Замена нагревательных элементов, конфорок, переключателей режимов, термостатов и силовых клемм.</p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">по диагностике [уточнить]</span>
+              <a class="service-card__link" href="#request" data-pick="Электроплита">Вызвать мастера →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <rect x="9" y="9" width="6" height="6"/>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Ремонт электроники и проводки</h3>
+                <p class="service-card__desc">Восстановление плат управления, цепей питания, жгутов проводки и контактных соединений.</p>
+              </div>
+            </div>
+            <div class="service-card__foot">
+              <span class="price-tag">по диагностике [уточнить]</span>
+              <a class="service-card__link" href="#request">Описать поломку →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__eyebrow">Порядок работы</div>
+          <h2 class="section__title">Как проходит выезд</h2>
+          <p class="section__desc">Простая схема без скрытых условий: сначала диагностика и сумма, потом ремонт.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-card__num">1</div>
+            <div>
+              <h3 class="step-card__title">Заявка</h3>
+              <p class="step-card__text">Пишете в WhatsApp или звоните, называете технику и что именно произошло.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-card__num">2</div>
+            <div>
+              <h3 class="step-card__title">Диагностика</h3>
+              <p class="step-card__text">Мастер приезжает по адресу в Тамбове, проверяет узлы и находит точную причину.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-card__num">3</div>
+            <div>
+              <h3 class="step-card__title">Согласование цены</h3>
+              <p class="step-card__text">Озвучивает стоимость работ и деталей до начала ремонта.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-card__num">4</div>
+            <div>
+              <h3 class="step-card__title">Ремонт</h3>
+              <p class="step-card__text">Выполняет замену или восстановление и проверяет технику в работе при вас.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contacts-box">
+          <div>
+            <div class="section__eyebrow">Контакты</div>
+            <h2 class="section__title" style="margin-bottom: 16px;">Вызов мастера в Тамбове</h2>
+            <div class="contacts-list">
+              <div class="contact-item">
+                <div class="contact-item__label">География</div>
+                <div class="contact-item__value">Тамбов (выезд во все районы)</div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__label">Телефон</div>
+                <div class="contact-item__value">
+                  <a href="tel:+79156795547">+7 (915) 679-55-47</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__label">График</div>
+                <div class="contact-item__value">[уточнить]</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacts-cta">
+            <a class="btn btn--wa btn--full" href="https://wa.me/79156795547" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+            <a class="btn btn--light btn--full" href="tel:+79156795547">Позвонить мастеру</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      демо-версия, сделано для «Ремонт бытовой техники в Тамбове»
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bar -->
+  <div class="mobile-bar" aria-label="Быстрая связь">
+    <a class="btn btn--primary" href="tel:+79156795547">Позвонить</a>
+    <a class="btn btn--wa" href="https://wa.me/79156795547" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      const phone = "79156795547";
+      const applianceBtns = document.querySelectorAll(".appliance-btn");
+      const issueChips = document.querySelectorAll(".chip");
+      const brandInput = document.getElementById("brandInput");
+      const previewEl = document.getElementById("waPreview");
+      const sendBtn = document.getElementById("waSendBtn");
+      const serviceLinks = document.querySelectorAll("[data-pick]");
+
+      let state = {
+        appliance: "Стиральная машина",
+        issues: ["не греет"],
+        brand: ""
+      };
+
+      function buildMessage() {
+        const issueText = state.issues.length ? state.issues.join(", ") : "требуется диагностика";
+        const brandPart = state.brand.trim() ? " (" + state.brand.trim() + ")" : "";
+        return "Здравствуйте! Нужен ремонт в Тамбове: " + state.appliance + brandPart + ", проблема — " + issueText + ".";
+      }
+
+      function updateView() {
+        const message = buildMessage();
+        previewEl.textContent = message;
+        sendBtn.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+      }
+
+      function selectAppliance(name) {
+        state.appliance = name;
+        applianceBtns.forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.dataset.appliance === name);
+        });
+        updateView();
+      }
+
+      applianceBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectAppliance(btn.dataset.appliance);
+        });
+      });
+
+      issueChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const val = chip.dataset.issue;
+          const idx = state.issues.indexOf(val);
+          if (idx === -1) {
+            state.issues.push(val);
+            chip.classList.add("is-active");
+          } else if (state.issues.length > 1) {
+            state.issues.splice(idx, 1);
+            chip.classList.remove("is-active");
+          }
+          updateView();
+        });
+      });
+
+      brandInput.addEventListener("input", function () {
+        state.brand = brandInput.value;
+        updateView();
+      });
+
+      serviceLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          const pick = link.dataset.pick;
+          if (pick) {
+            selectAppliance(pick);
+          }
+        });
+      });
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Домашний мастер · Тамбов — сантехника, электрика, мелкий ремонт</title>
+  <meta name="description" content="Домашний мастер в Тамбове: ремонт сантехники, установка счётчиков воды, устранение протечек, розетки и выключатели, мелкий бытовой ремонт. Выезд по городу.">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-alt: #F2ECE3;
+      --surface: #FFFFFF;
+      --slate: #1E293B;
+      --slate-soft: #334155;
+      --muted: #64748B;
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --accent-soft: #FFF1E8;
+      --border: #E5DDD2;
+      --wa: #16A34A;
+      --wa-hover: #15803D;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(30, 41, 59, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 82px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--slate);
+      background-color: var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn--wa {
+      background-color: var(--wa);
+      color: #FFFFFF;
+    }
+
+    .btn--wa:hover {
+      background-color: var(--wa-hover);
+    }
+
+    .btn--outline {
+      background-color: var(--surface);
+      color: var(--slate);
+      border-color: var(--border);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--slate-soft);
+      background-color: #FDFCFB;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand__icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--slate);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand__title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header__phone {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .header__phone:hover {
+      color: var(--accent);
+    }
+
+    .header__cta,
+    .btn.header__cta {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 36px;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero__title {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--slate);
+    }
+
+    .hero__lead {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--slate-soft);
+      max-width: 560px;
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero__cta .btn {
+      width: 100%;
+    }
+
+    .hero__facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--slate-soft);
+    }
+
+    .fact__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Hero visual card */
+    .hero-card {
+      background-color: var(--slate);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card__label {
+      font-size: 13px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .hero-card__tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(234, 88, 12, 0.22);
+      color: #FDBA74;
+    }
+
+    .hero-card__list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-card__item {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-card__item svg {
+      color: #FB923C;
+    }
+
+    .hero-card__item span {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #F8FAFC;
+    }
+
+    /* Section base */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section--alt {
+      background-color: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section__head {
+      margin-bottom: 22px;
+    }
+
+    .section__title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--slate);
+    }
+
+    .section__desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Interactive WhatsApp Form */
+    .builder {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .builder__group {
+      margin-bottom: 20px;
+    }
+
+    .builder__label {
+      display: block;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--slate);
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .chip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip__box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #94A3B8;
+      background-color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip__box svg {
+      opacity: 0;
+      color: #FFFFFF;
+      transition: opacity 0.12s ease;
+    }
+
+    .chip__title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    .chip.is-active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .chip.is-active .chip__box {
+      border-color: var(--accent);
+      background-color: var(--accent);
+    }
+
+    .chip.is-active .chip__box svg {
+      opacity: 1;
+    }
+
+    .time-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .time-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+
+    .time-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .time-pill.is-active {
+      border-color: var(--slate);
+      background-color: var(--slate);
+      color: #FFFFFF;
+    }
+
+    .builder__note {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      font: inherit;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    .builder__note:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+    }
+
+    .builder__footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .builder__preview {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--bg);
+      border: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--slate-soft);
+      line-height: 1.45;
+    }
+
+    .builder__footer .btn {
+      width: 100%;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .service-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(30, 41, 59, 0.03);
+    }
+
+    .service-card__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .service-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-card__title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.25;
+      color: var(--slate);
+    }
+
+    .service-card__desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate-soft);
+    }
+
+    .service-card__price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .service-card__price-label {
+      color: var(--muted);
+    }
+
+    .service-card__price-val {
+      font-weight: 700;
+      color: var(--slate);
+      background-color: var(--bg);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .step-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-card__num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--slate);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-card__title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: var(--slate);
+    }
+
+    .step-card__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate-soft);
+    }
+
+    /* Contacts */
+    .contacts-box {
+      background-color: var(--slate);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .contacts-box__title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #FFFFFF;
+    }
+
+    .contacts-box__sub {
+      margin: 0;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .contacts-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-item__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94A3B8;
+    }
+
+    .contact-item__value {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .contact-item__value:hover {
+      color: #FDBA74;
+    }
+
+    .contacts-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contacts-actions .btn {
+      width: 100%;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 20px 0 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sticky mobile bar (<768px) */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    /* Tablet & Desktop */
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .mobile-bar {
+        display: none;
+      }
+
+      .header__cta,
+      .btn.header__cta {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 48px 0 56px;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+
+      .hero__title {
+        font-size: 40px;
+      }
+
+      .hero__cta {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .hero__cta .btn {
+        width: auto;
+      }
+
+      .hero__facts {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .section__title {
+        font-size: 28px;
+      }
+
+      .builder {
+        padding: 28px;
+      }
+
+      .chips {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .builder__footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .builder__preview {
+        flex: 1;
+      }
+
+      .builder__footer .btn {
+        width: auto;
+        flex-shrink: 0;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .contacts-box {
+        padding: 32px;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+      }
+
+      .contacts-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .contacts-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+      }
+
+      .contacts-actions .btn {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Домашний мастер</span>
+          <span class="brand__sub">г. Тамбов</span>
+        </span>
+      </a>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+79537141278">+7 (953) 714-12-78</a>
+        <a class="btn btn--primary header__cta" href="#call-master">Вызвать мастера</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Выезд по г. Тамбову
+          </div>
+          <h1 class="hero__title">Домашний мастер в Тамбове</h1>
+          <p class="hero__lead">
+            Ремонт сантехники, установка счётчиков воды, устранение протечек, розетки, выключатели и мелкий бытовой ремонт. Без лишних звонков — опишите задачу и договоритесь о времени.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#call-master">Вызвать мастера</a>
+            <a class="btn btn--wa" href="https://wa.me/79537141278" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a class="btn btn--outline" href="tel:+79537141278">Позвонить</a>
+          </div>
+          <div class="hero__facts">
+            <div class="fact"><span class="fact__dot"></span>Выезд по всем районам Тамбова</div>
+            <div class="fact"><span class="fact__dot"></span>Сантехника, электрика, «муж на час»</div>
+            <div class="fact"><span class="fact__dot"></span>Оценка ориентира до выезда</div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Основные направления">
+          <div class="hero-card__top">
+            <span class="hero-card__label">Помогаем по дому</span>
+            <span class="hero-card__tag">Тамбов</span>
+          </div>
+          <ul class="hero-card__list">
+            <li class="hero-card__item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+              <span>Сантехника и протечки</span>
+            </li>
+            <li class="hero-card__item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+              <span>Счётчики воды</span>
+            </li>
+            <li class="hero-card__item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Розетки и свет</span>
+            </li>
+            <li class="hero-card__item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l8-4v18"/>
+                <path d="M19 21V11l-6-4"/>
+              </svg>
+              <span>Мелкий бытовой ремонт</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="call-master">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Вызов мастера в WhatsApp</h2>
+          <p class="section__desc">Отметьте нужные работы и удобное время — сообщение соберётся само.</p>
+        </div>
+
+        <form class="builder" id="wa-builder">
+          <div class="builder__group">
+            <span class="builder__label">Что нужно сделать?</span>
+            <div class="chips" id="task-chips">
+              <label class="chip is-active">
+                <input type="checkbox" name="task" value="сантехника / протечка" checked>
+                <span class="chip__box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <span class="chip__title">Сантехника / протечка</span>
+              </label>
+
+              <label class="chip">
+                <input type="checkbox" name="task" value="счётчики воды">
+                <span class="chip__box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <span class="chip__title">Счётчики воды</span>
+              </label>
+
+              <label class="chip">
+                <input type="checkbox" name="task" value="розетки / свет">
+                <span class="chip__box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <span class="chip__title">Розетки / свет</span>
+              </label>
+
+              <label class="chip">
+                <input type="checkbox" name="task" value="мелкий ремонт / навеска">
+                <span class="chip__box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <span class="chip__title">Мелкий ремонт / навеска</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="builder__group">
+            <span class="builder__label">Когда удобно принять мастера?</span>
+            <div class="time-pills" id="time-pills">
+              <label class="time-pill is-active">
+                <input type="radio" name="time" value="Срочно сегодня" checked>
+                Срочно сегодня
+              </label>
+              <label class="time-pill">
+                <input type="radio" name="time" value="Завтра">
+                Завтра
+              </label>
+              <label class="time-pill">
+                <input type="radio" name="time" value="Выходные">
+                Выходные
+              </label>
+            </div>
+          </div>
+
+          <div class="builder__group">
+            <label class="builder__label" for="wa-comment">Коротко о задаче или адрес (необязательно)</label>
+            <input class="builder__note" id="wa-comment" type="text" placeholder="Например: подтекает кран на кухне, север Тамбова">
+          </div>
+
+          <div class="builder__footer">
+            <p class="builder__preview" id="wa-preview"></p>
+            <a class="btn btn--wa" id="wa-submit" href="https://wa.me/79537141278" target="_blank" rel="noopener">
+              Написать мастеру в WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Услуги в Тамбове</h2>
+          <p class="section__desc">Точную стоимость называем после описания задачи или осмотра на месте.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Сантехника</h3>
+                <p class="service-card__desc">Устранение протечек, замена смесителей, унитазов, сифонов и гибкой подводки.</p>
+              </div>
+            </div>
+            <div class="service-card__price">
+              <span class="service-card__price-label">Стоимость</span>
+              <span class="service-card__price-val">по задаче [уточнить]</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Счётчики воды</h3>
+                <p class="service-card__desc">Установка и замена счётчиков холодной и горячей воды, проверка соединений.</p>
+              </div>
+            </div>
+            <div class="service-card__price">
+              <span class="service-card__price-label">Стоимость</span>
+              <span class="service-card__price-val">по задаче [уточнить]</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Электрика</h3>
+                <p class="service-card__desc">Установка и замена розеток, выключателей, люстр, бра и точечных светильников.</p>
+              </div>
+            </div>
+            <div class="service-card__price">
+              <span class="service-card__price-label">Стоимость</span>
+              <span class="service-card__price-val">по задаче [уточнить]</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="service-card__title">Мелкий бытовой ремонт</h3>
+                <p class="service-card__desc">Навеска полок, карнизов, кронштейнов ТВ, регулировка дверей и фурнитуры мебели.</p>
+              </div>
+            </div>
+            <div class="service-card__price">
+              <span class="service-card__price-label">Стоимость</span>
+              <span class="service-card__price-val">по задаче [уточнить]</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="how">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Как работаем</h2>
+          <p class="section__desc">Простой порядок без лишних согласований.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-card__num">1</div>
+            <div>
+              <h3 class="step-card__title">Описали задачу</h3>
+              <p class="step-card__text">Пишете в WhatsApp или звоните. Можно сразу приложить фото поломки.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__num">2</div>
+            <div>
+              <h3 class="step-card__title">Назвали ориентир</h3>
+              <p class="step-card__text">Оцениваем объём работ, подсказываем по деталям и договариваемся о времени.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__num">3</div>
+            <div>
+              <h3 class="step-card__title">Приехали и сделали</h3>
+              <p class="step-card__text">Мастер приезжает по Тамбову со своим инструментом и аккуратно выполняет работу.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contacts-box">
+          <div>
+            <h2 class="contacts-box__title">Контакты</h2>
+            <p class="contacts-box__sub">Оставьте заявку в WhatsApp или позвоните напрямую.</p>
+            <div class="contacts-list" style="margin-top: 18px;">
+              <div class="contact-item">
+                <span class="contact-item__label">Город</span>
+                <span class="contact-item__value">г. Тамбов (выезд по городу)</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-item__label">Телефон</span>
+                <a class="contact-item__value" href="tel:+79537141278">+7 (953) 714-12-78</a>
+              </div>
+              <div class="contact-item">
+                <span class="contact-item__label">График</span>
+                <span class="contact-item__value">[уточнить]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacts-actions">
+            <a class="btn btn--wa" href="https://wa.me/79537141278" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a class="btn btn--primary" href="tel:+79537141278">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      демо-версия, сделано для «Домашний мастер Тамбов»
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Быстрая связь">
+    <a class="btn btn--primary" href="tel:+79537141278">Позвонить</a>
+    <a class="btn btn--wa" href="https://wa.me/79537141278" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var PHONE = "79537141278";
+      var taskChips = document.querySelectorAll("#task-chips .chip");
+      var timePills = document.querySelectorAll("#time-pills .time-pill");
+      var commentInput = document.getElementById("wa-comment");
+      var previewEl = document.getElementById("wa-preview");
+      var submitEl = document.getElementById("wa-submit");
+
+      function updateState() {
+        var selectedTasks = [];
+        taskChips.forEach(function (chip) {
+          var input = chip.querySelector("input");
+          chip.classList.toggle("is-active", input.checked);
+          if (input.checked) {
+            selectedTasks.push(input.value);
+          }
+        });
+
+        var selectedTime = "Срочно сегодня";
+        timePills.forEach(function (pill) {
+          var input = pill.querySelector("input");
+          pill.classList.toggle("is-active", input.checked);
+          if (input.checked) {
+            selectedTime = input.value;
+          }
+        });
+
+        var tasksText = selectedTasks.length ? selectedTasks.join(", ") : "домашний ремонт";
+        var note = commentInput.value.trim();
+
+        var message = "Здравствуйте! Нужен домашний мастер в Тамбове.\nЗадача: " + tasksText + ".\nУдобное время: " + selectedTime + ".";
+        if (note) {
+          message += "\nДетали: " + note;
+        }
+
+        previewEl.textContent = "Текст в WhatsApp: " + message.replace(/\n/g, " ");
+        submitEl.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message);
+      }
+
+      taskChips.forEach(function (chip) {
+        chip.querySelector("input").addEventListener("change", updateState);
+      });
+
+      timePills.forEach(function (pill) {
+        pill.querySelector("input").addEventListener("change", updateState);
+      });
+
+      commentInput.addEventListener("input", updateState);
+
+      updateState();
+    })();
+  </script>
+</body>
+</html>
