@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Барбершоп «Свои» (SVOI) — мужские стрижки и борода в Тамбове</title>
+  <meta name="description" content="Барбершоп «Свои» в Тамбове: мужские и детские стрижки, оформление бороды. Рейтинг 5.0 на Яндекс Картах и в 2ГИС. Ул. Бориса Фёдорова, 1Б. Ежедневно 10:00–21:00." />
+  <style>
+    :root {
+      --bg: #12110f;
+      --bg-elevated: #1a1815;
+      --bg-card: #211e1a;
+      --bg-card-hover: #292520;
+      --border: rgba(212, 175, 106, 0.18);
+      --border-strong: rgba(212, 175, 106, 0.42);
+      --text: #f3ece1;
+      --text-muted: #b6ada0;
+      --text-dim: #8a8175;
+      --brass: #d4af6a;
+      --brass-bright: #e7c88a;
+      --brass-deep: #9c7a3c;
+      --cream: #f8f2e8;
+      --success: #79b473;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 106, 0.08), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(156, 122, 60, 0.07), transparent 42%);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 17, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand__mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(145deg, #27221b, #161411);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--brass);
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand__name {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 15px;
+      line-height: 1.15;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .header__nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .header__nav a:hover {
+      color: var(--brass-bright);
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header__phone {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brass-bright);
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 106, 0.06);
+      white-space: nowrap;
+    }
+
+    .header__cta,
+    .btn.header__cta {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .header__nav {
+        display: flex;
+      }
+      .header__cta,
+      .btn.header__cta {
+        display: inline-flex;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--brass-bright), var(--brass));
+      color: #16130f;
+      box-shadow: 0 8px 24px rgba(212, 175, 106, 0.22);
+    }
+
+    .btn--primary:hover {
+      background: linear-gradient(135deg, #f1d7a1, var(--brass-bright));
+    }
+
+    .btn--secondary {
+      background: var(--bg-card);
+      color: var(--cream);
+      border-color: var(--border-strong);
+    }
+
+    .btn--secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--brass);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--brass);
+      color: var(--brass-bright);
+    }
+
+    .btn--sm {
+      padding: 9px 15px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 42px;
+      position: relative;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 56px 0 64px;
+      }
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .hero__grid {
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 32px;
+      }
+    }
+
+    .hero__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 106, 0.1);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      color: var(--brass-bright);
+      font-weight: 500;
+    }
+
+    .pill--dark {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .hero__title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 6vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .hero__title span {
+      color: var(--brass);
+    }
+
+    .hero__lead {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 58ch;
+    }
+
+    @media (min-width: 768px) {
+      .hero__lead {
+        font-size: 17.5px;
+      }
+    }
+
+    .hero__meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(33, 30, 26, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 540px) {
+      .hero__meta {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .meta-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--brass);
+    }
+
+    .meta-item__label {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .hero__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Hero right visual card (pure CSS/SVG) */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 80% 15%, rgba(212, 175, 106, 0.16), transparent 50%),
+        linear-gradient(160deg, #23201b 0%, #151310 100%);
+      border: 1px solid var(--border-strong);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      min-height: 290px;
+    }
+
+    .hero-card__ornament {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 190px;
+      height: 190px;
+      opacity: 0.12;
+      color: var(--brass);
+      pointer-events: none;
+    }
+
+    .hero-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card__kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 600;
+    }
+
+    .hero-card__rating {
+      text-align: right;
+    }
+
+    .hero-card__score {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1;
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .hero-card__stars {
+      color: var(--brass);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-top: 3px;
+    }
+
+    .hero-card__mid {
+      margin: 22px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card__quote {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--cream);
+      margin: 0 0 10px;
+    }
+
+    .hero-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .hero-card__bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat__val {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--brass-bright);
+    }
+
+    .stat__lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section base */
+    .section {
+      padding: 38px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 56px 0;
+      }
+    }
+
+    .section__head {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 600;
+    }
+
+    .section__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 4.2vw, 36px);
+      line-height: 1.18;
+      color: var(--cream);
+    }
+
+    .section__desc {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 62ch;
+      font-size: 15px;
+    }
+
+    /* Booking & Calculator Block */
+    .booking-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .booking-box {
+        padding: 30px;
+      }
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .booking-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 28px;
+        align-items: start;
+      }
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(212, 175, 106, 0.16);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--brass-bright);
+    }
+
+    .service-select-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .service-select-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .service-option {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      user-select: none;
+    }
+
+    .service-option:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .service-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .service-option__check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--text-dim);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+      color: #16130f;
+    }
+
+    .service-option.is-selected {
+      background: rgba(212, 175, 106, 0.11);
+      border-color: var(--brass);
+    }
+
+    .service-option.is-selected .service-option__check {
+      background: var(--brass);
+      border-color: var(--brass);
+    }
+
+    .service-option__name {
+      display: block;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--cream);
+      line-height: 1.25;
+    }
+
+    .service-option__price {
+      display: block;
+      font-size: 13.5px;
+      color: var(--brass-bright);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--cream);
+    }
+
+    .chip.is-active {
+      background: rgba(212, 175, 106, 0.16);
+      border-color: var(--brass);
+      color: var(--brass-bright);
+      font-weight: 600;
+    }
+
+    .summary-card {
+      background: linear-gradient(180deg, #24201b 0%, #191613 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .summary-card__title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(212, 175, 106, 0.16);
+      padding-bottom: 6px;
+    }
+
+    .summary-meta {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-strong);
+      margin-bottom: 16px;
+    }
+
+    .summary-total__lbl {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .summary-total__val {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--brass-bright);
+    }
+
+    .summary-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    /* Price Table */
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .price-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .price-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .price-card--accent {
+      background: linear-gradient(135deg, rgba(212, 175, 106, 0.14), rgba(33, 30, 26, 0.95));
+      border-color: var(--border-strong);
+    }
+
+    .price-card__title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .price-card__sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .price-card__amount {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brass-bright);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Why us + Reviews */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .feature-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .feature-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(212, 175, 106, 0.1);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+
+    .feature-card__title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .feature-card__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .review-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-card__stars {
+      color: var(--brass);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .review-card__text {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .review-card__src {
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    /* Contacts & Interactive Map */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .contacts-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+    }
+
+    .contact-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-row__lbl {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .contact-row__val {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .contact-row__val a:hover {
+      color: var(--brass-bright);
+    }
+
+    .map-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: #171512;
+      overflow: hidden;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-card__toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(26, 24, 21, 0.95);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .map-card__canvas {
+      position: relative;
+      flex: 1;
+      min-height: 240px;
+      overflow: hidden;
+      background: #141210;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      display: block;
+      transition: transform 0.25s ease;
+      transform-origin: center center;
+    }
+
+    .map-controls {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .map-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(20, 18, 15, 0.92);
+      border: 1px solid var(--border-strong);
+      color: var(--cream);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .map-btn:hover {
+      border-color: var(--brass);
+      color: var(--brass-bright);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 28px;
+      color: var(--text-dim);
+      font-size: 13.5px;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .footer__inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* Mobile Sticky Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(18, 17, 15, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar .btn {
+      padding: 12px 10px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: #27231d;
+      border: 1px solid var(--brass);
+      color: var(--cream);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Барбершоп Свои">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">СВОИ · SVOI</span>
+          <span class="brand__sub">барбершоп · Тамбов</span>
+        </span>
+      </a>
+
+      <nav class="header__nav" aria-label="Навигация">
+        <a href="#booking">Запись и расчёт</a>
+        <a href="#prices">Прайс</a>
+        <a href="#why">О нас и отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__right">
+        <a class="header__phone" href="tel:+79935698008">+7 (993) 569-80-08</a>
+        <a class="btn btn--primary btn--sm header__cta" href="#booking">Онлайн-запись</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__badges">
+            <span class="pill">★ 5.0 на Яндекс Картах · 140+ отзывов</span>
+            <span class="pill">★ 5.0 в 2ГИС</span>
+            <span class="pill pill--dark">Октябрьский р-н</span>
+          </div>
+
+          <h1 class="hero__title">Барбершоп <span>«Свои»</span> в Тамбове</h1>
+          <p class="hero__lead">
+            Точные мужские и детские стрижки, оформление бороды и атмосфера, куда хочется возвращаться.
+            Угощаем чаем и кофе, работаем без суеты и по честному прайсу.
+          </p>
+
+          <div class="hero__meta">
+            <div class="meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <span class="meta-item__label">Адрес</span>
+                <strong>ул. Бориса Фёдорова, 1Б</strong>
+              </div>
+            </div>
+            <div class="meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <span class="meta-item__label">График работы</span>
+                <strong>Ежедневно, 10:00–21:00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <a href="#booking" class="btn btn--primary">Рассчитать и записаться</a>
+            <a href="https://wa.me/79935698008" target="_blank" rel="noopener" class="btn btn--secondary">Написать в WhatsApp</a>
+            <a href="tel:+79935698008" class="btn btn--ghost">Позвонить</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Карточка барбершопа">
+          <svg class="hero-card__ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke-dasharray="4 4"></circle>
+            <circle cx="60" cy="60" r="36"></circle>
+            <path d="M35 85 L85 35 M35 35 L85 85"></path>
+          </svg>
+
+          <div class="hero-card__top">
+            <div>
+              <div class="hero-card__kicker">SVOI BARBERSHOP · ТАМБОВ</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Мастера Оксана и Виктория</div>
+            </div>
+            <div class="hero-card__rating">
+              <div class="hero-card__score">5.0</div>
+              <div class="hero-card__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+          </div>
+
+          <div class="hero-card__mid">
+            <p class="hero-card__quote">«Стильный интерьер, вежливый сервис, вкусный кофе и уверенный результат в кресле»</p>
+            <div class="hero-card__tags">
+              <span class="tag">Мужская стрижка</span>
+              <span class="tag">Борода</span>
+              <span class="tag">Детская стрижка</span>
+              <span class="tag">Чай и кофе гостям</span>
+            </div>
+          </div>
+
+          <div class="hero-card__bottom">
+            <div>
+              <div class="stat__val">140+ отзывов</div>
+              <div class="stat__lbl">Оценка 5.0 на Картах</div>
+            </div>
+            <div>
+              <div class="stat__val">от 1 300 ₽</div>
+              <div class="stat__lbl">Мужская стрижка</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Booking & Price Calculator -->
+    <section id="booking" class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">Быстрая онлайн-запись</span>
+          <h2 class="section__title">Запись и расчёт стоимости</h2>
+          <p class="section__desc">
+            Отметьте нужные услуги и удобное время — мы сразу посчитаем ориентировочную сумму и сформируем готовое сообщение в WhatsApp.
+          </p>
+        </div>
+
+        <div class="booking-box">
+          <div class="booking-grid">
+            <div>
+              <div class="step-label">
+                <span class="step-num">1</span>
+                <span>Выберите услуги</span>
+              </div>
+
+              <div class="service-select-list" id="service-list">
+                <label class="service-option is-selected">
+                  <input type="checkbox" checked data-name="Мужская стрижка" data-min="1300" data-max="1600" />
+                  <span class="service-option__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="service-option__name">Мужская стрижка</span>
+                    <span class="service-option__price">1 300–1 600 ₽</span>
+                  </span>
+                </label>
+
+                <label class="service-option">
+                  <input type="checkbox" data-name="Оформление бороды" data-min="900" data-max="1200" />
+                  <span class="service-option__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="service-option__name">Оформление бороды</span>
+                    <span class="service-option__price">900–1 200 ₽</span>
+                  </span>
+                </label>
+
+                <label class="service-option">
+                  <input type="checkbox" data-name="Детская стрижка" data-min="1000" data-max="1200" />
+                  <span class="service-option__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="service-option__name">Детская стрижка</span>
+                    <span class="service-option__price">1 000–1 200 ₽</span>
+                  </span>
+                </label>
+
+                <label class="service-option">
+                  <input type="checkbox" data-name="Комплекс «Стрижка + борода»" data-min="2100" data-max="0" data-from="true" />
+                  <span class="service-option__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="service-option__name">Комплекс «Стрижка + борода»</span>
+                    <span class="service-option__price">от 2 100 ₽</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="step-label">
+                <span class="step-num">2</span>
+                <span>Мастер (по желанию)</span>
+              </div>
+              <div class="chips" id="master-chips" role="group" aria-label="Выбор мастера">
+                <button type="button" class="chip is-active" data-master="Любой мастер">Любой мастер</button>
+                <button type="button" class="chip" data-master="Оксана">Оксана</button>
+                <button type="button" class="chip" data-master="Виктория">Виктория</button>
+              </div>
+
+              <div class="step-label">
+                <span class="step-num">3</span>
+                <span>Удобное время (10:00–21:00)</span>
+              </div>
+              <div class="chips" id="day-chips" role="group" aria-label="День записи" style="margin-bottom: 10px;">
+                <button type="button" class="chip is-active" data-day="Сегодня">Сегодня</button>
+                <button type="button" class="chip" data-day="Завтра">Завтра</button>
+                <button type="button" class="chip" data-day="На неделе">На неделе</button>
+              </div>
+              <div class="chips" id="time-chips" role="group" aria-label="Время записи" style="margin-bottom: 0;">
+                <button type="button" class="chip" data-time="10:30">10:30</button>
+                <button type="button" class="chip" data-time="12:00">12:00</button>
+                <button type="button" class="chip is-active" data-time="14:00">14:00</button>
+                <button type="button" class="chip" data-time="16:30">16:30</button>
+                <button type="button" class="chip" data-time="18:30">18:30</button>
+                <button type="button" class="chip" data-time="20:00">20:00</button>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <h3 class="summary-card__title">Ваш расчёт</h3>
+              <ul class="summary-list" id="summary-list"></ul>
+
+              <div class="summary-meta">
+                <div>Мастер: <strong id="summary-master" style="color: var(--cream);">Любой мастер</strong></div>
+                <div>Когда: <strong id="summary-when" style="color: var(--cream);">Сегодня, около 14:00</strong></div>
+              </div>
+
+              <div class="summary-total">
+                <span class="summary-total__lbl">Ориентировочно</span>
+                <span class="summary-total__val" id="summary-total">1 300–1 600 ₽</span>
+              </div>
+
+              <a id="wa-booking-btn" href="https://wa.me/79935698008" target="_blank" rel="noopener" class="btn btn--primary" style="width: 100%;">
+                Записаться в WhatsApp
+              </a>
+
+              <p class="summary-note">
+                Точная цена зависит от сложности и категории мастера — уточним при подтверждении. Также можно подключить виджет YCLIENTS [уточнить].
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section id="prices" class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">Прайс-лист</span>
+          <h2 class="section__title">Услуги и цены</h2>
+          <p class="section__desc">Прозрачная стоимость основных услуг. Дополнительные уходы и укладки — [уточнить].</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card">
+            <div>
+              <h3 class="price-card__title">Мужская стрижка</h3>
+              <p class="price-card__sub">Подбор формы, мытьё головы, укладка</p>
+            </div>
+            <div class="price-card__amount">1 300–1 600 ₽</div>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3 class="price-card__title">Оформление бороды</h3>
+              <p class="price-card__sub">Чёткий контур, баланс формы, уход</p>
+            </div>
+            <div class="price-card__amount">900–1 200 ₽</div>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3 class="price-card__title">Детская стрижка</h3>
+              <p class="price-card__sub">Аккуратная работа без спешки</p>
+            </div>
+            <div class="price-card__amount">1 000–1 200 ₽</div>
+          </article>
+
+          <article class="price-card price-card--accent">
+            <div>
+              <h3 class="price-card__title">Комплекс «Стрижка + борода»</h3>
+              <p class="price-card__sub">Выгодный полный образ за один визит</p>
+            </div>
+            <div class="price-card__amount">от 2 100 ₽</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why SVOI & Reviews -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">Репутация и сервис</span>
+          <h2 class="section__title">Почему выбирают «Свои»</h2>
+          <p class="section__desc">Нас советуют друзьям за стабильное качество стрижек, уютный интерьер и живое отношение без пафоса.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Сильные мастера</h3>
+            <p class="feature-card__text">Гости регулярно отмечают работу Оксаны и Виктории — слушают пожелания и держат форму.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Чай и кофе гостям</h3>
+            <p class="feature-card__text">Пока ждёте своё время или отдыхаете после смены — угощаем горячим кофе или чаем.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Стильный интерьер</h3>
+            <p class="feature-card__text">Чистота, продуманный свет, комфортные кресла и спокойная мужская атмосфера.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Удобная запись</h3>
+            <p class="feature-card__text">Быстрая бронь окна через WhatsApp или звонок. Вежливый персонал всегда на связи.</p>
+          </article>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 звёзд">★★★★★</div>
+            <p class="review-card__text">
+              Отличный барбершоп, хожу к Оксане не первый раз — всегда аккуратно, с первого слова понимает, что нужно.
+            </p>
+            <div class="review-card__src">По отзывам на Яндекс Картах · 5.0 (140+ отзывов)</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 звёзд">★★★★★</div>
+            <p class="review-card__text">
+              Приятная атмосфера, стильный интерьер, вежливый персонал. Пока ждал записи, предложили вкусный кофе.
+            </p>
+            <div class="review-card__src">По отзывам в 2ГИС · 5.0</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 звёзд">★★★★★</div>
+            <p class="review-card__text">
+              Мастер Виктория делает всё чётко и без спешки, очень удобная онлайн-запись — легко подобрать окно вечером.
+            </p>
+            <div class="review-card__src">По отзывам гостей · Тамбов</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts & Map -->
+    <section id="contacts" class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">Как нас найти</span>
+          <h2 class="section__title">Контакты в Тамбове</h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-panel">
+            <div class="contact-list">
+              <div>
+                <span class="contact-row__lbl">Адрес</span>
+                <div class="contact-row__val">г. Тамбов, ул. Бориса Фёдорова, 1Б (Октябрьский р-н)</div>
+              </div>
+              <div>
+                <span class="contact-row__lbl">График работы</span>
+                <div class="contact-row__val">Ежедневно, 10:00–21:00</div>
+              </div>
+              <div>
+                <span class="contact-row__lbl">Телефон и WhatsApp</span>
+                <div class="contact-row__val">
+                  <a href="tel:+79935698008">+7 (993) 569-80-08</a>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="https://yandex.ru/maps/?text=%D0%A2%D0%B0%D0%BC%D0%B1%D0%BE%D0%B2%2C%20%D1%83%D0%BB.%20%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%B0%20%D0%A4%D1%91%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%B0%2C%201%D0%91" target="_blank" rel="noopener" class="btn btn--primary">
+                Открыть в Яндекс Картах
+              </a>
+              <button type="button" id="copy-address-btn" class="btn btn--secondary">
+                Скопировать адрес
+              </button>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-card__toolbar">
+              <span style="color: var(--cream); font-weight: 600;">Схема расположения · Бориса Фёдорова, 1Б</span>
+              <span style="color: var(--brass);">Октябрьский р-н</span>
+            </div>
+            <div class="map-card__canvas">
+              <svg id="map-svg" class="map-svg" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерактивная схема проезда: г. Тамбов, ул. Бориса Фёдорова, 1Б">
+                <defs>
+                  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(212,175,106,0.07)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="600" height="320" fill="#151310"/>
+                <rect width="600" height="320" fill="url(#grid)"/>
+
+                <!-- Stylized кварталы -->
+                <rect x="48" y="34" width="140" height="90" rx="10" fill="#1e1b17" stroke="rgba(212,175,106,0.14)"/>
+                <rect x="220" y="34" width="160" height="90" rx="10" fill="#1e1b17" stroke="rgba(212,175,106,0.14)"/>
+                <rect x="415" y="34" width="135" height="90" rx="10" fill="#1e1b17" stroke="rgba(212,175,106,0.14)"/>
+                <rect x="48" y="185" width="140" height="100" rx="10" fill="#1e1b17" stroke="rgba(212,175,106,0.14)"/>
+                <rect x="220" y="185" width="160" height="100" rx="10" fill="#231f1a" stroke="rgba(212,175,106,0.28)"/>
+                <rect x="415" y="185" width="135" height="100" rx="10" fill="#1e1b17" stroke="rgba(212,175,106,0.14)"/>
+
+                <!-- Streets -->
+                <line x1="0" y1="154" x2="600" y2="154" stroke="#2d2821" stroke-width="24"/>
+                <line x1="0" y1="154" x2="600" y2="154" stroke="rgba(212,175,106,0.28)" stroke-width="1.2" stroke-dasharray="8 8"/>
+                <line x1="204" y1="0" x2="204" y2="320" stroke="#2a251f" stroke-width="18"/>
+                <line x1="398" y1="0" x2="398" y2="320" stroke="#2a251f" stroke-width="18"/>
+
+                <text x="58" y="158" fill="#c7bcab" font-size="12" font-family="sans-serif" letter-spacing="1.2">УЛ. БОРИСА ФЁДОРОВА</text>
+                <text x="410" y="158" fill="#8d8476" font-size="11" font-family="sans-serif">ОКТЯБРЬСКИЙ Р-Н</text>
+
+                <!-- Building 1B highlight -->
+                <rect x="270" y="198" width="60" height="44" rx="7" fill="#322b21" stroke="#d4af6a" stroke-width="1.6"/>
+                <text x="300" y="224" text-anchor="middle" fill="#f8f2e8" font-size="12" font-weight="700" font-family="sans-serif">1Б</text>
+
+                <!-- Pin -->
+                <g transform="translate(300, 174)">
+                  <circle cx="0" cy="0" r="26" fill="rgba(212,175,106,0.16)"/>
+                  <circle cx="0" cy="0" r="14" fill="#d4af6a"/>
+                  <circle cx="0" cy="0" r="5" fill="#141210"/>
+                </g>
+
+                <!-- Label badge -->
+                <g transform="translate(324, 152)">
+                  <rect x="0" y="-22" width="154" height="36" rx="8" fill="#181511" stroke="#d4af6a" stroke-width="1"/>
+                  <text x="12" y="-5" fill="#f8f2e8" font-size="12" font-weight="700" font-family="sans-serif">Барбершоп «Свои»</text>
+                  <text x="12" y="8" fill="#d4af6a" font-size="10.5" font-family="sans-serif">10:00–21:00 · ★ 5.0</text>
+                </g>
+              </svg>
+
+              <div class="map-controls">
+                <button type="button" class="map-btn" id="map-zoom-in" aria-label="Приблизить схему">+</button>
+                <button type="button" class="map-btn" id="map-zoom-out" aria-label="Отдалить схему">−</button>
+                <button type="button" class="map-btn" id="map-reset">Сброс</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>демо-версия, сделано для «Барбершоп Свои»</span>
+      <span>г. Тамбов, ул. Бориса Фёдорова, 1Б · +7 (993) 569-80-08</span>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky action bar -->
+  <div class="mobile-bar" aria-label="Быстрая связь">
+    <a href="tel:+79935698008" class="btn btn--secondary">Позвонить</a>
+    <a href="https://wa.me/79935698008" target="_blank" rel="noopener" class="btn btn--primary">WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Адрес скопирован</div>
+
+  <script>
+    (function () {
+      const PHONE = '79935698008';
+      const serviceInputs = Array.from(document.querySelectorAll('#service-list input[type="checkbox"]'));
+      const masterButtons = Array.from(document.querySelectorAll('#master-chips .chip'));
+      const dayButtons = Array.from(document.querySelectorAll('#day-chips .chip'));
+      const timeButtons = Array.from(document.querySelectorAll('#time-chips .chip'));
+
+      const summaryList = document.getElementById('summary-list');
+      const summaryMaster = document.getElementById('summary-master');
+      const summaryWhen = document.getElementById('summary-when');
+      const summaryTotal = document.getElementById('summary-total');
+      const waBtn = document.getElementById('wa-booking-btn');
+
+      let selectedMaster = 'Любой мастер';
+      let selectedDay = 'Сегодня';
+      let selectedTime = '14:00';
+
+      function formatRub(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function updateBooking() {
+        const chosen = [];
+        let minSum = 0;
+        let maxSum = 0;
+        let hasFromOnly = false;
+
+        serviceInputs.forEach((input) => {
+          const label = input.closest('.service-option');
+          if (input.checked) {
+            label.classList.add('is-selected');
+            const name = input.dataset.name;
+            const min = Number(input.dataset.min || 0);
+            const max = Number(input.dataset.max || 0);
+            const isFrom = input.dataset.from === 'true';
+
+            minSum += min;
+            if (isFrom || max === 0) {
+              hasFromOnly = true;
+              maxSum += min;
+            } else {
+              maxSum += max;
+            }
+
+            const priceText = isFrom
+              ? 'от ' + formatRub(min) + ' ₽'
+              : formatRub(min) + '–' + formatRub(max) + ' ₽';
+
+            chosen.push({ name, priceText });
+          } else {
+            label.classList.remove('is-selected');
+          }
+        });
+
+        summaryList.innerHTML = '';
+        if (chosen.length === 0) {
+          const li = document.createElement('li');
+          li.innerHTML = '<span>Услуги не выбраны</span><span>0 ₽</span>';
+          summaryList.appendChild(li);
+        } else {
+          chosen.forEach((item) => {
+            const li = document.createElement('li');
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = item.name;
+            const priceSpan = document.createElement('span');
+            priceSpan.textContent = item.priceText;
+            priceSpan.style.color = 'var(--brass-bright)';
+            priceSpan.style.whiteSpace = 'nowrap';
+            li.appendChild(nameSpan);
+            li.appendChild(priceSpan);
+            summaryList.appendChild(li);
+          });
+        }
+
+        let totalStr = '0 ₽';
+        if (chosen.length > 0) {
+          if (hasFromOnly) {
+            totalStr = 'от ' + formatRub(minSum) + ' ₽';
+          } else if (minSum === maxSum) {
+            totalStr = formatRub(minSum) + ' ₽';
+          } else {
+            totalStr = formatRub(minSum) + '–' + formatRub(maxSum) + ' ₽';
+          }
+        }
+
+        summaryMaster.textContent = selectedMaster;
+        summaryWhen.textContent = selectedDay + ', около ' + selectedTime;
+        summaryTotal.textContent = totalStr;
+
+        const serviceNames = chosen.length
+          ? chosen.map((c) => c.name).join(', ')
+          : 'консультация по стрижке';
+
+        const msgLines = [
+          'Здравствуйте! Хочу записаться в барбершоп «Свои».',
+          'Услуги: ' + serviceNames,
+          'Мастер: ' + selectedMaster,
+          'Удобное время: ' + selectedDay + ', около ' + selectedTime
+        ];
+        if (chosen.length > 0) {
+          msgLines.push('Ориентировочный расчёт с сайта: ' + totalStr);
+        }
+
+        waBtn.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msgLines.join('\n'));
+      }
+
+      serviceInputs.forEach((input) => {
+        input.addEventListener('change', updateBooking);
+      });
+
+      function bindChipGroup(buttons, onSelect) {
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            onSelect(btn);
+            updateBooking();
+          });
+        });
+      }
+
+      bindChipGroup(masterButtons, (btn) => {
+        selectedMaster = btn.dataset.master;
+      });
+      bindChipGroup(dayButtons, (btn) => {
+        selectedDay = btn.dataset.day;
+      });
+      bindChipGroup(timeButtons, (btn) => {
+        selectedTime = btn.dataset.time;
+      });
+
+      // Map zoom controls
+      const mapSvg = document.getElementById('map-svg');
+      let mapScale = 1;
+      function applyMapScale() {
+        mapSvg.style.transform = 'scale(' + mapScale.toFixed(2) + ')';
+      }
+      document.getElementById('map-zoom-in').addEventListener('click', () => {
+        mapScale = Math.min(1.6, mapScale + 0.2);
+        applyMapScale();
+      });
+      document.getElementById('map-zoom-out').addEventListener('click', () => {
+        mapScale = Math.max(1, mapScale - 0.2);
+        applyMapScale();
+      });
+      document.getElementById('map-reset').addEventListener('click', () => {
+        mapScale = 1;
+        applyMapScale();
+      });
+
+      // Copy address
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      document.getElementById('copy-address-btn').addEventListener('click', () => {
+        const addr = 'г. Тамбов, ул. Бориса Фёдорова, 1Б';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).catch(() => {});
+        }
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2200);
+      });
+
+      updateBooking();
+    })();
+  </script>
+</body>
+</html>
