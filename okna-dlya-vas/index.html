@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Окна для Вас — пластиковые и алюминиевые окна, остекление балконов и веранд в Тамбове</title>
+  <meta name="description" content="Окна для Вас в Тамбове (Октябрьская, 35). Пластиковые и алюминиевые окна от завода, остекление балконов, балконных блоков и веранд. Оплата после монтажа. Рейтинг 4.9 на 2ГИС.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --bg-warm: #F3EFE8;
+      --surface: #FFFFFF;
+      --surface-soft: #FCFBF9;
+      --teal: #115E59;
+      --teal-dark: #0D4A46;
+      --teal-soft: #E8F3F1;
+      --copper: #C2410C;
+      --copper-dark: #9A3412;
+      --copper-soft: #FFF3EB;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --ink-light: #78716C;
+      --border: #E7E1D8;
+      --border-strong: #D6CEC2;
+      --star: #D97706;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 10px 30px rgba(17, 94, 89, 0.08);
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+      padding-bottom: 84px;
+    }
+
+    @media (min-width: 769px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Golos Text', sans-serif;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--teal);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(17, 94, 89, 0.22);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Golos Text', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .header-nav a:hover {
+      color: var(--teal);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-phone {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--teal);
+      white-space: nowrap;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .header-phone:hover {
+      background: var(--teal-soft);
+    }
+
+    .header-cta {
+      display: none;
+    }
+
+    @media (min-width: 769px) {
+      .header-cta {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .header-nav {
+        display: flex;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(17, 94, 89, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-copper {
+      background: var(--copper);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.22);
+    }
+
+    .btn-copper:hover {
+      background: var(--copper-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    @media (min-width: 769px) {
+      section {
+        padding: 64px 0;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 769px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 32px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--copper);
+    }
+
+    .section-title {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-note {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 460px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 24px 0 36px;
+    }
+
+    @media (min-width: 769px) {
+      .hero {
+        padding: 44px 0 56px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 40px;
+      }
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .rating-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .rating-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.12;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: var(--teal);
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+      max-width: 580px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-lead {
+        font-size: 17px;
+      }
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .highlight-chip--accent {
+      background: var(--copper-soft);
+      border-color: #FCD9C2;
+      color: var(--copper-dark);
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .hero-ctas {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--copper));
+    }
+
+    .hero-svg-wrap {
+      background: linear-gradient(180deg, #F4F7F6 0%, #FAF8F5 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meta-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .meta-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .meta-box span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Promo Strip */
+    .promo-banner {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 769px) {
+      .promo-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 28px;
+      }
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FEF3C7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .promo-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .promo-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .promo-btn {
+      background: #FFFFFF;
+      color: var(--teal-dark);
+      flex-shrink: 0;
+    }
+
+    .promo-btn:hover {
+      background: #F0FDFA;
+    }
+
+    /* Services & Prices */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .service-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+    }
+
+    .service-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .service-bottom {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-price {
+      font-family: 'Plus Jakarta Sans', 'Golos Text', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--copper);
+    }
+
+    .service-price--muted {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .service-pick {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-pick:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* Interactive Builder */
+    .builder-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .builder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .builder-card {
+        grid-template-columns: 1.25fr 0.75fr;
+        padding: 32px;
+        gap: 32px;
+      }
+    }
+
+    .builder-step {
+      margin-bottom: 20px;
+    }
+
+    .builder-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 12px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .choice-chip:hover {
+      border-color: var(--teal);
+    }
+
+    .choice-chip.is-active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(17, 94, 89, 0.2);
+    }
+
+    .builder-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .builder-input:focus {
+      border-color: var(--teal);
+      background: #FFFFFF;
+    }
+
+    .builder-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-light);
+      margin-bottom: 8px;
+    }
+
+    .message-preview {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .builder-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    /* Trust / Facts Grid */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .facts-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fact-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .fact-text {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 769px) {
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .review-date {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .stars {
+      color: var(--star);
+      font-size: 14px;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .review-reply {
+      background: var(--bg);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .review-reply strong {
+      display: block;
+      font-size: 12px;
+      color: var(--teal);
+      margin-bottom: 2px;
+    }
+
+    /* Contacts & Map */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .contacts-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .contact-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .contact-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .phone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phone-link {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .phone-link:hover {
+      text-decoration: underline;
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .map-canvas {
+      display: block;
+      background: #F4F1EA;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .map-canvas:hover {
+      border-color: var(--teal);
+    }
+
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      background: var(--bg-warm);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 769px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Mobile Sticky Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      box-shadow: 0 -6px 20px rgba(28, 25, 23, 0.08);
+    }
+
+    @media (min-width: 769px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .mb-call {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .mb-wa {
+      background: #E8F7EE;
+      color: #166534;
+      border: 1px solid #BBF7D0;
+    }
+
+    .mb-tg {
+      background: #E8F2FC;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Окна для Вас</span>
+          <span class="brand-sub">Тамбов · Октябрьская, 35</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#prices">Цены и услуги</a>
+        <a href="#builder">Заявка на замер</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79027343311" class="header-phone">+7 (902) 734-33-11</a>
+        <a href="#builder" class="btn btn-primary btn-sm header-cta">Вызвать замерщика</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <a href="#reviews" class="rating-pill">
+            <span class="rating-score">★ 4.9</span>
+            <span>на 2ГИС (10 оценок)</span>
+            <span class="rating-dot" aria-hidden="true"></span>
+            <span>Октябрьская ул., 35</span>
+          </a>
+
+          <h1 class="hero-title">
+            Окна, балконы и веранды <span>напрямую от завода</span> в Тамбове
+          </h1>
+
+          <p class="hero-lead">
+            Пластиковые и алюминиевые окна под ваш проём, остекление и отделка балконов, входные группы. Заказываете сейчас — оплачиваете после монтажа.
+          </p>
+
+          <div class="hero-highlights">
+            <span class="highlight-chip highlight-chip--accent">Оплата после монтажа</span>
+            <span class="highlight-chip">Окна от 8 000 ₽</span>
+            <span class="highlight-chip">Доставка и монтаж</span>
+            <span class="highlight-chip">Акции 30% и 40%</span>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#builder" class="btn btn-copper">Рассчитать и вызвать замерщика</a>
+            <a href="tel:+79027343311" class="btn btn-primary">Позвонить</a>
+            <a href="https://wa.me/79027343311" target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Схематичный профиль окна">
+          <div class="hero-svg-wrap">
+            <svg viewBox="0 0 360 220" width="100%" height="auto" role="img" aria-label="Иллюстрация тёплого трёхкамерного окна и балкона">
+              <!-- Daylight backdrop -->
+              <rect x="0" y="0" width="360" height="220" rx="10" fill="#F7F4EE"/>
+              <!-- Soft sunlight rays -->
+              <polygon points="40,20 190,20 260,200 100,200" fill="#FEF3C7" opacity="0.45"/>
+              <!-- Outer wall / reveal -->
+              <rect x="34" y="20" width="292" height="176" rx="6" fill="#E7E1D8"/>
+              <!-- Window frame outer -->
+              <rect x="44" y="28" width="272" height="160" rx="4" fill="#FFFFFF" stroke="#115E59" stroke-width="3"/>
+              <!-- Left fixed sash -->
+              <rect x="54" y="38" width="118" height="140" rx="2" fill="#E0F2FE" stroke="#115E59" stroke-width="2"/>
+              <!-- Glass reflections -->
+              <line x1="68" y1="54" x2="108" y2="94" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+              <line x1="74" y1="74" x2="96" y2="96" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <!-- Spross / decorative bars (8 mm) -->
+              <line x1="113" y1="38" x2="113" y2="178" stroke="#FFFFFF" stroke-width="2.5"/>
+              <line x1="54" y1="108" x2="172" y2="108" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- Right tilt-turn sash -->
+              <rect x="184" y="38" width="122" height="140" rx="2" fill="#E0F2FE" stroke="#115E59" stroke-width="2"/>
+              <!-- Dashed opening lines -->
+              <polyline points="184,38 306,108 184,178" fill="none" stroke="#115E59" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>
+              <polyline points="184,178 245,38 306,178" fill="none" stroke="#115E59" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.35"/>
+              <!-- Window handle -->
+              <rect x="188" y="96" width="5" height="24" rx="2.5" fill="#C2410C"/>
+              <!-- Sill -->
+              <rect x="26" y="186" width="308" height="12" rx="3" fill="#D6CEC2"/>
+              <!-- Dimension badge -->
+              <rect x="196" y="146" width="102" height="24" rx="6" fill="#115E59"/>
+              <text x="247" y="162" text-anchor="middle" fill="#FFFFFF" font-family="Golos Text, sans-serif" font-size="11" font-weight="600">70 мм · 3 стекла</text>
+            </svg>
+          </div>
+
+          <div class="hero-card-meta">
+            <div class="meta-box">
+              <strong>От 8 000 ₽</strong>
+              <span>Окна на заказ напрямую с завода</span>
+            </div>
+            <div class="meta-box">
+              <strong>4.9 ★ в 2ГИС</strong>
+              <span>Подтверждённые отзывы тамбовчан</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Prices -->
+    <section id="prices">
+      <div class="container">
+        <div class="promo-banner">
+          <div>
+            <span class="promo-badge">Условия из прайса 2ГИС</span>
+            <h2 class="promo-title">Заказывай сейчас — плати после монтажа!</h2>
+            <p class="promo-sub">Доступны акции 30% и 40%. Точную сумму и действие скидки на ваш объём назовёт мастер после замера.</p>
+          </div>
+          <a href="#builder" class="btn promo-btn">Узнать цену под свой размер</a>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Услуги и ориентиры по стоимости</span>
+            <h2 class="section-title">Реальные цены и виды работ</h2>
+          </div>
+          <p class="section-note">
+            Позиции и цены взяты из прайса «Окна для Вас» в 2ГИС (обновлён 30 октября 2026). Информация о ценах не является публичной офертой.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Item 1 -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <line x1="12" y1="4" x2="12" y2="20"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Окна на заказ напрямую от завода</h3>
+              <p class="service-desc">Пластиковые окна и алюминиевые конструкции под размеры вашего проёма — без посредников.</p>
+            </div>
+            <div class="service-bottom">
+              <span class="service-price">от 8 000 ₽</span>
+              <button type="button" class="service-pick" data-task="Новые пластиковые окна">Выбрать</button>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                  <rect x="9" y="10" width="6" height="6"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Окна, балконы, двери, веранды</h3>
+              <p class="service-desc">Комплексное изготовление конструкций для квартир, частных домов и дач.</p>
+            </div>
+            <div class="service-bottom">
+              <span class="service-price">от 10 000 ₽</span>
+              <button type="button" class="service-pick" data-task="Окна, балкон или дверь под ключ">Выбрать</button>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="9" y1="3" x2="9" y2="21"/>
+                  <line x1="15" y1="3" x2="15" y2="21"/>
+                  <line x1="3" y1="12" x2="21" y2="12"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Окно (70 профиль в 3 стекла) со шпросами</h3>
+              <p class="service-desc">Внутренние шпросы 8 мм, профессиональный монтаж, внутренняя и внешняя отделка.</p>
+            </div>
+            <div class="service-bottom">
+              <span class="service-price">23 000 – 28 000 ₽</span>
+              <button type="button" class="service-pick" data-task="Окно (70 профиль, 3 стекла) со шпросами и отделкой">Выбрать</button>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="9" height="16" rx="1"/>
+                  <rect x="12" y="4" width="9" height="11" rx="1"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Балконный блок с монтажом</h3>
+              <p class="service-desc">Окно и балконная дверь с установкой, регулировкой фурнитуры и аккуратной отделкой.</p>
+            </div>
+            <div class="service-bottom">
+              <span class="service-price">30 000 – 45 000 ₽</span>
+              <button type="button" class="service-pick" data-task="Балконный блок с монтажом">Выбрать</button>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 10l10-6 10 6"/>
+                  <path d="M4 10v10h16V10"/>
+                  <line x1="9" y1="10" x2="9" y2="20"/>
+                  <line x1="15" y1="10" x2="15" y2="20"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Остекление веранды любой сложности</h3>
+              <p class="service-desc">Тёплое или холодное остекление для веранды, террасы или загородного дома.</p>
+            </div>
+            <div class="service-bottom">
+              <span class="service-price">30 000 – 100 000 ₽</span>
+              <button type="button" class="service-pick" data-task="Остекление веранды">Выбрать</button>
+            </div>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="3" width="16" height="18" rx="2"/>
+                  <circle cx="16" cy="12" r="1.2" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Балконы, алюминиевые окна и входные группы</h3>
+              <p class="service-desc">Остекление и отделка балконов, алюминиевые окна со стеклопакетом и без, входные двери.</p>
+            </div>
+            <div class="service-bottom">
+              <span class="service-price service-price--muted">Расчёт после замера</span>
+              <button type="button" class="service-pick" data-task="Остекление балкона / входная группа">Выбрать</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Measurement Builder -->
+    <section id="builder" class="builder-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Быстрая заявка</span>
+            <h2 class="section-title">Соберите заявку на замер за 20 секунд</h2>
+          </div>
+          <p class="section-note">
+            Выберите объект и задачу — сообщение соберётся само и откроется сразу в WhatsApp или Telegram.
+          </p>
+        </div>
+
+        <div class="builder-card">
+          <div>
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">1</span>
+                <span>Куда нужно остекление?</span>
+              </div>
+              <div class="chip-group" id="objectChips">
+                <button type="button" class="choice-chip is-active" data-object="Квартира">Квартира</button>
+                <button type="button" class="choice-chip" data-object="Частный дом / дача">Частный дом / дача</button>
+                <button type="button" class="choice-chip" data-object="Балкон или лоджия">Балкон / лоджия</button>
+                <button type="button" class="choice-chip" data-object="Веранда / терраса">Веранда / терраса</button>
+                <button type="button" class="choice-chip" data-object="Входная группа / помещение">Входная группа</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">2</span>
+                <span>Что интересует?</span>
+              </div>
+              <div class="chip-group" id="taskChips">
+                <button type="button" class="choice-chip is-active" data-task="Новые пластиковые окна">Пластиковые окна</button>
+                <button type="button" class="choice-chip" data-task="Окно (70 профиль, 3 стекла) со шпросами и отделкой">70 профиль, 3 стекла</button>
+                <button type="button" class="choice-chip" data-task="Балконный блок с монтажом">Балконный блок</button>
+                <button type="button" class="choice-chip" data-task="Остекление балкона / входная группа">Балкон / входная группа</button>
+                <button type="button" class="choice-chip" data-task="Остекление веранды">Веранда</button>
+                <button type="button" class="choice-chip" data-task="Алюминиевые окна">Алюминиевые окна</button>
+                <button type="button" class="choice-chip" data-task="Окна, балкон или дверь под ключ">Под ключ (с отделкой)</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">3</span>
+                <span>Район, количество или комментарий (по желанию)</span>
+              </div>
+              <input
+                type="text"
+                id="commentInput"
+                class="builder-input"
+                placeholder="Например: ул. Советская, 2 окна, удобно вечером после 17:00"
+                maxlength="140"
+              >
+            </div>
+          </div>
+
+          <div class="builder-summary">
+            <div>
+              <div class="summary-label">Готовый текст сообщения</div>
+              <div class="message-preview" id="messagePreview"></div>
+            </div>
+
+            <div class="builder-actions">
+              <a id="waSendBtn" href="https://wa.me/79027343311" target="_blank" rel="noopener" class="btn btn-copper">
+                Отправить в WhatsApp
+              </a>
+              <a id="tgSendBtn" href="https://t.me/+79027343311" target="_blank" rel="noopener" class="btn btn-primary">
+                Написать в Telegram
+              </a>
+              <button type="button" id="copyMsgBtn" class="btn btn-outline btn-sm">
+                Скопировать текст заявки
+              </button>
+              <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facts -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Условия работы</span>
+            <h2 class="section-title">Понятно по срокам, оплате и адресу</h2>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <article class="fact-card">
+            <h3 class="fact-title">Оплата после монтажа</h3>
+            <p class="fact-text">Заказываете конструкцию — расплачиваетесь уже после установки, когда всё проверено.</p>
+          </article>
+
+          <article class="fact-card">
+            <h3 class="fact-title">Любой удобный расчёт</h3>
+            <p class="fact-text">Картой, наличными, по QR-коду, переводом с карты, через банк или через приложение.</p>
+          </article>
+
+          <article class="fact-card">
+            <h3 class="fact-title">Быстрое изготовление</h3>
+            <p class="fact-text">В отзывах на 2ГИС покупатели отмечают изготовление за неделю и аккуратный монтаж за пару часов.</p>
+          </article>
+
+          <article class="fact-card">
+            <h3 class="fact-title">Центр Тамбова, 1 этаж</h3>
+            <p class="fact-text">Октябрьская, 35 — 200 м от Центрального рынка. Есть пандус, автоматическая дверь и 18 парковок рядом.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" style="background: var(--bg-warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Отзывы с 2ГИС · Рейтинг 4.9</span>
+            <h2 class="section-title">Что пишут реальные заказчики</h2>
+          </div>
+          <a href="https://2gis.ru/tambov/firm/70000001059216811/tab/reviews" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Все 7 отзывов на 2ГИС ↗
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-head">
+              <div class="reviewer">
+                <div class="avatar">А</div>
+                <div>
+                  <div class="reviewer-name">Алексей</div>
+                  <div class="review-date">4 ноября 2026 · 2ГИС</div>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p class="review-text">Спасибо за работу, качественно работает начиная от консультации и заканчивая монтажными работами. Буду рекомендовать Вас 👍</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="reviewer">
+                <div class="avatar">МК</div>
+                <div>
+                  <div class="reviewer-name">Мария Куприянова</div>
+                  <div class="review-date">3 декабря 2024 · 2ГИС</div>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p class="review-text">Заказывала окна, сделали очень быстро, установили буквально за пару часов. Компанию рекомендую. Спасибо и удачи вам!!!</p>
+            <div class="review-reply">
+              <strong>Ответ «Окна для Вас»</strong>
+              Мария! Спасибо большое за ваш отзыв и оценку 🙏 Приезжайте ещё!
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="reviewer">
+                <div class="avatar">АП</div>
+                <div>
+                  <div class="reviewer-name">Алиса Петрова</div>
+                  <div class="review-date">25 августа 2024 · 2ГИС</div>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p class="review-text">Заказывала окна в прошлом году, все очень понравилось! В этом году потребовались окна на дачу моей бабушке, я порекомендовала ей эту организацию, и все тоже было супер 👍🏻😁 Спасибо за хорошо выполненную работу</p>
+            <div class="review-reply">
+              <strong>Ответ «Окна для Вас»</strong>
+              спасибо) обращайтесь ещё, всегда рады вас видеть
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="reviewer">
+                <div class="avatar">ГП</div>
+                <div>
+                  <div class="reviewer-name">Галина Плакидина</div>
+                  <div class="review-date">24 августа 2024 · 2ГИС</div>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p class="review-text">Спасибо огромное за качественную работу и доброе и уважительное отношение к покупателю. Рекомендую, останетесь довольны)</p>
+            <div class="review-reply">
+              <strong>Ответ «Окна для Вас»</strong>
+              Спасибо! Рады, что Вам всё понравилось )
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="reviewer">
+                <div class="avatar">НВ</div>
+                <div>
+                  <div class="reviewer-name">Нина Волкова</div>
+                  <div class="review-date">15 июля 2023 · 2ГИС</div>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p class="review-text">Заказывала окно в июне. Сделали за неделю, поставили за 2 часа. Быстро, аккуратно. Всем довольна. Спасибо</p>
+            <div class="review-reply">
+              <strong>Ответ «Окна для Вас»</strong>
+              Спасибо за отзыв) Обращайтесь ещё.
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="reviewer">
+                <div class="avatar">SO</div>
+                <div>
+                  <div class="reviewer-name">s o y a</div>
+                  <div class="review-date">2 мая 2023 · 2ГИС</div>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p class="review-text">Спасибо! Очень понравилось всё!</p>
+            <div class="review-reply">
+              <strong>Ответ «Окна для Вас»</strong>
+              спасибо)
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Офис и связь</span>
+            <h2 class="section-title">Где мы находимся и как связаться</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Адрес офиса</div>
+                <div class="contact-val">Тамбов, Октябрьская улица, 35, 1 этаж</div>
+                <div class="contact-sub">Октябрьский округ, 392000 · 2 мин (200 м) от Центрального рынка · рядом 18 парковок</div>
+                <div class="contact-sub">Доступный вход с коляской: пандус, автоматическая дверь</div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Режим работы</div>
+                <div class="contact-val">Открытие с 09:30</div>
+                <div class="contact-sub">Точный график на сегодня и выходные уточняйте перед визитом по телефону</div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Телефоны и мессенджеры</div>
+                <div class="phone-list">
+                  <a href="tel:+79027343311" class="phone-link">+7 (902) 734-33-11</a>
+                  <a href="tel:+79084686112" class="phone-link">+7 (908) 468-61-12</a>
+                </div>
+                <div class="contact-sub" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <a href="https://wa.me/79027343311" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+                  <a href="https://t.me/+79027343311" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Telegram</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <a href="https://yandex.ru/maps/?text=Тамбов,+Октябрьская+улица,+35" target="_blank" rel="noopener" class="map-canvas" aria-label="Открыть адрес Октябрьская улица, 35 в Яндекс Картах">
+              <svg viewBox="0 0 460 250" width="100%" height="auto" role="img" aria-label="Схема расположения: Октябрьская улица, 35 рядом с Центральным рынком">
+                <rect width="460" height="250" fill="#F3EFE6"/>
+                <!-- City blocks -->
+                <rect x="24" y="20" width="120" height="78" rx="8" fill="#E7E1D8"/>
+                <rect x="176" y="20" width="130" height="78" rx="8" fill="#E7E1D8"/>
+                <rect x="336" y="20" width="100" height="78" rx="8" fill="#E7E1D8"/>
+                <rect x="24" y="138" width="120" height="90" rx="8" fill="#DFD7CA"/>
+                <rect x="176" y="138" width="130" height="90" rx="8" fill="#E7E1D8"/>
+                <rect x="336" y="138" width="100" height="90" rx="8" fill="#E7E1D8"/>
+
+                <!-- Streets -->
+                <rect x="0" y="106" width="460" height="24" fill="#FFFFFF"/>
+                <rect x="148" y="0" width="22" height="250" fill="#FFFFFF"/>
+                <rect x="310" y="0" width="20" height="250" fill="#FFFFFF"/>
+
+                <!-- Street label -->
+                <text x="235" y="122" text-anchor="middle" fill="#57534E" font-family="Golos Text, sans-serif" font-size="11" font-weight="600">Октябрьская улица</text>
+
+                <!-- Central Market marker -->
+                <rect x="36" y="160" width="96" height="44" rx="8" fill="#FAF8F5" stroke="#C6BEB0"/>
+                <text x="84" y="179" text-anchor="middle" fill="#57534E" font-family="Golos Text, sans-serif" font-size="10" font-weight="700">Центральный</text>
+                <text x="84" y="193" text-anchor="middle" fill="#57534E" font-family="Golos Text, sans-serif" font-size="10" font-weight="600">рынок (200 м)</text>
+
+                <!-- Office Pin -->
+                <circle cx="240" cy="100" r="24" fill="#115E59" opacity="0.14"/>
+                <path d="M240 52c-12.15 0-22 9.85-22 22 0 16.5 22 36 22 36s22-19.5 22-36c0-12.15-9.85-22-22-22z" fill="#C2410C"/>
+                <circle cx="240" cy="74" r="8" fill="#FFFFFF"/>
+
+                <!-- Callout badge -->
+                <rect x="270" y="54" width="154" height="40" rx="10" fill="#115E59"/>
+                <text x="282" y="71" fill="#FFFFFF" font-family="Golos Text, sans-serif" font-size="11" font-weight="700">Окна для Вас</text>
+                <text x="282" y="85" fill="#D1FAE5" font-family="Golos Text, sans-serif" font-size="10">Октябрьская, 35 · 1 этаж</text>
+              </svg>
+            </a>
+
+            <div class="map-actions">
+              <a href="https://yandex.ru/maps/?text=Тамбов,+Октябрьская+улица,+35" target="_blank" rel="noopener" class="btn btn-primary" style="flex: 1 1 200px;">
+                Открыть в Яндекс Картах ↗
+              </a>
+              <a href="https://2gis.ru/tambov/firm/70000001059216811" target="_blank" rel="noopener" class="btn btn-outline" style="flex: 1 1 160px;">
+                Профиль в 2ГИС ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Демо-версия сайта, подготовлена для «Окна для Вас» (Тамбов)</strong></div>
+      <div>Контакты, цены и отзывы приведены по открытой карточке компании в 2ГИС</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a href="tel:+79027343311" class="mobile-bar-btn mb-call">Позвонить</a>
+    <a href="https://wa.me/79027343311" target="_blank" rel="noopener" class="mobile-bar-btn mb-wa">WhatsApp</a>
+    <a href="https://t.me/+79027343311" target="_blank" rel="noopener" class="mobile-bar-btn mb-tg">Telegram</a>
+  </div>
+
+  <script>
+    (function () {
+      const objectChips = document.querySelectorAll('#objectChips .choice-chip');
+      const taskChips = document.querySelectorAll('#taskChips .choice-chip');
+      const servicePickButtons = document.querySelectorAll('.service-pick');
+      const commentInput = document.getElementById('commentInput');
+      const messagePreview = document.getElementById('messagePreview');
+      const waSendBtn = document.getElementById('waSendBtn');
+      const tgSendBtn = document.getElementById('tgSendBtn');
+      const copyMsgBtn = document.getElementById('copyMsgBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      let selectedObject = 'Квартира';
+      let selectedTask = 'Новые пластиковые окна';
+
+      function buildMessage() {
+        const comment = commentInput.value.trim();
+        const lines = [
+          'Здравствуйте! Хочу записаться на замер и расчёт стоимости.',
+          'Объект: ' + selectedObject,
+          'Задача: ' + selectedTask
+        ];
+        if (comment) {
+          lines.push('Комментарий: ' + comment);
+        }
+        return lines.join('\n');
+      }
+
+      function updateBuilder() {
+        const text = buildMessage();
+        messagePreview.textContent = text;
+        waSendBtn.href = 'https://wa.me/79027343311?text=' + encodeURIComponent(text);
+      }
+
+      function setActiveChip(group, attr, value) {
+        group.forEach(function (chip) {
+          chip.classList.toggle('is-active', chip.getAttribute(attr) === value);
+        });
+      }
+
+      objectChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedObject = btn.getAttribute('data-object');
+          setActiveChip(objectChips, 'data-object', selectedObject);
+          updateBuilder();
+        });
+      });
+
+      taskChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTask = btn.getAttribute('data-task');
+          setActiveChip(taskChips, 'data-task', selectedTask);
+          updateBuilder();
+        });
+      });
+
+      servicePickButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTask = btn.getAttribute('data-task');
+          setActiveChip(taskChips, 'data-task', selectedTask);
+          updateBuilder();
+          document.getElementById('builder').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      commentInput.addEventListener('input', updateBuilder);
+
+      function copyCurrentMessage(note) {
+        const text = buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyFeedback.textContent = note;
+          }).catch(function () {
+            copyFeedback.textContent = '';
+          });
+        }
+      }
+
+      copyMsgBtn.addEventListener('click', function () {
+        copyCurrentMessage('Текст заявки скопирован в буфер обмена.');
+      });
+
+      tgSendBtn.addEventListener('click', function () {
+        copyCurrentMessage('Текст скопирован — можно сразу вставить в чат Telegram.');
+      });
+
+      updateBuilder();
+    })();
+  </script>
+</body>
+</html>

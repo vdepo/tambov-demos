@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ООО «Пластит» — окна и остекление балконов в Тамбове</title>
+  <meta name="description" content="Пластиковые и алюминиевые окна, остекление и отделка балконов, входные двери, комплектующие и ремонт окон в Тамбове. ООО «Пластит», Авиационная, 153.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --slate: #0F172A;
+      --slate-800: #1E293B;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --surface: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --blue: #0284C7;
+      --blue-dark: #0369A1;
+      --blue-soft: #E0F2FE;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: #FEF3C7;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--slate);
+      background-color: var(--surface);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--slate);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--slate);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate-600);
+    }
+
+    .nav a:hover {
+      color: var(--blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-phone {
+      display: none;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--blue);
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+      }
+      .header-phone {
+        display: inline-flex;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--slate);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-dark);
+      color: var(--white);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-outline-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: var(--white);
+    }
+
+    .btn-outline-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-outline-light {
+      background: var(--white);
+      border-color: var(--border);
+      color: var(--slate);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--slate);
+      color: var(--white);
+      padding: 28px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(600px 320px at 85% 15%, rgba(2, 132, 199, 0.25), transparent 70%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.4) 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 56px 0 64px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge-2gis {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badge-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #CBD5E1;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .hero h1 {
+        font-size: 44px;
+      }
+    }
+
+    .hero-lead {
+      color: #CBD5E1;
+      font-size: 16px;
+      margin: 0 0 24px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .hero-cta {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .hero-meta {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    @media (min-width: 520px) {
+      .hero-meta {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: var(--white);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-visual-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .hero-visual-tag {
+      color: #38BDF8;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 68px 0;
+      }
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 32px;
+      }
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      color: var(--slate-600);
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .service-card:hover {
+      border-color: #BAE6FD;
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate-600);
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--slate-600);
+    }
+
+    .service-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .price-note {
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .price-accent {
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+
+    .service-link {
+      font-weight: 600;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    /* Quick Estimate Widget */
+    .calc-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .calc-wrap {
+        padding: 32px;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+      }
+    }
+
+    .calc-group {
+      margin-bottom: 18px;
+    }
+
+    .calc-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-label {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--slate);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--blue);
+    }
+
+    .chip-btn.active {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .calc-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--slate);
+      background: var(--surface);
+    }
+
+    .calc-input:focus {
+      outline: 2px solid rgba(2, 132, 199, 0.25);
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    .calc-summary {
+      background: var(--slate);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .calc-summary-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+      font-weight: 700;
+    }
+
+    .calc-preview-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      color: #E2E8F0;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .calc-hint {
+      font-size: 12px;
+      color: #94A3B8;
+      margin: 0;
+    }
+
+    /* Facts & Review */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .trust-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .fact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .fact-val {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--slate);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fact-text {
+      font-size: 13px;
+      color: var(--slate-600);
+      margin: 0;
+    }
+
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .review-quote {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    .review-source {
+      font-size: 13px;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .contacts-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-bottom: 2px;
+    }
+
+    .contact-val {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--slate);
+    }
+
+    .contact-val a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .phone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .map-card {
+      background: var(--slate);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .map-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-bar .btn {
+      padding: 12px 12px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ООО Пластит">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="2.5" stroke="#F8FAFC" stroke-width="2"/>
+            <line x1="12" y1="3" x2="12" y2="21" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="3" y1="13" x2="21" y2="13" stroke="#38BDF8" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Пластит</span>
+          <span class="brand-sub">Тамбов · Авиационная, 153</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#estimate">Расчёт</a>
+        <a href="#reviews">Отзыв и факты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79531295429" class="header-phone">+7 (953) 129-54-29</a>
+        <a href="#reviews" class="rating-pill" title="Рейтинг в 2ГИС">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span>5.0 · 2ГИС</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="badge-2gis">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+              </svg>
+              5.0 на 2ГИС · 3 оценки
+            </span>
+            <span class="badge-loc">ООО «Пластит» · Советский округ</span>
+          </div>
+
+          <h1>Пластиковые и алюминиевые окна, остекление балконов в Тамбове</h1>
+          <p class="hero-lead">
+            Окна ПВХ и алюминиевые системы, остекление и отделка балконов и лоджий, входные двери, комплектующие и ремонт окон. Подбор и точный расчёт после замера.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#estimate" class="btn btn-amber">
+              Рассчитать стоимость
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/79531295429" target="_blank" rel="noopener noreferrer" class="btn btn-blue">
+              Написать в WhatsApp
+            </a>
+            <a href="tel:+79531295429" class="btn btn-outline-dark">
+              +7 (953) 129-54-29
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>Авиационная, 153</strong>
+              1 этаж, Советский округ
+            </div>
+            <div>
+              <strong>Доставка и комплектующие</strong>
+              Москитные сетки от 300 ₽
+            </div>
+            <div>
+              <strong>Удобная оплата</strong>
+              Наличные, банк, перевод
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Inline SVG Schematic -->
+        <div class="hero-visual">
+          <svg viewBox="0 0 420 290" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема оконной конструкции и остекления балкона">
+            <!-- Background grid -->
+            <rect width="420" height="290" rx="12" fill="#0B1222"/>
+            <path d="M0 72H420M0 145H420M0 218H420M105 0V290M210 0V290M315 0V290" stroke="#1E293B" stroke-width="1"/>
+
+            <!-- Outer Architectural Window / Balcony Frame -->
+            <rect x="44" y="28" width="332" height="222" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+            <rect x="54" y="38" width="312" height="202" rx="3" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+
+            <!-- Left Glazing Panel (Fixed) -->
+            <rect x="64" y="48" width="92" height="182" rx="2" fill="url(#glassGrad)" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M76 74L126 48M76 112L152 68" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Center Glazing Panel (Tilt-and-Turn) -->
+            <rect x="164" y="48" width="92" height="182" rx="2" fill="url(#glassGrad)" stroke="#38BDF8" stroke-width="1.5"/>
+            <!-- Tilt/turn architectural dashed lines -->
+            <path d="M164 48L256 139L164 230" stroke="#7DD3FC" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <path d="M164 230L210 48L256 230" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <!-- Handle -->
+            <rect x="246" y="132" width="5" height="18" rx="2" fill="#F59E0B"/>
+
+            <!-- Right Glazing Panel (Upper + Lower Sill/Panel) -->
+            <rect x="264" y="48" width="92" height="122" rx="2" fill="url(#glassGrad)" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M276 72L328 48" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="264" y="178" width="92" height="52" rx="2" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="310" y="208" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10" font-weight="600">СЭНДВИЧ / ОТДЕЛКА</text>
+
+            <!-- Sill -->
+            <rect x="34" y="248" width="352" height="10" rx="3" fill="#475569"/>
+
+            <!-- Dimension callouts -->
+            <line x1="44" y1="16" x2="376" y2="16" stroke="#38BDF8" stroke-width="1"/>
+            <circle cx="44" cy="16" r="2.5" fill="#38BDF8"/>
+            <circle cx="376" cy="16" r="2.5" fill="#38BDF8"/>
+            <rect x="150" y="7" width="120" height="18" rx="4" fill="#0F172A"/>
+            <text x="210" y="19" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-size="10" font-weight="600">ЗАМЕР ПО ПРОЁМУ</text>
+
+            <defs>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0284C7" stop-opacity="0.34"/>
+                <stop offset="55%" stop-color="#0369A1" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="hero-visual-caption">
+            <span>ПВХ и алюминиевый профиль · стеклопакеты</span>
+            <span class="hero-visual-tag">Расчёт после замера</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Направления работы</span>
+          <h2 class="section-title">Окна, балконы, двери и сервис</h2>
+          <p class="section-desc">
+            Подбираем конструкции под конкретный проём и задачи помещения. На все изделия и монтаж — точный расчёт после замера.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <line x1="12" y1="3" x2="12" y2="21"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Пластиковые и алюминиевые окна</h3>
+                  <p>Окна ПВХ, алюминиевые окна со стеклопакетом для тёплых помещений и алюминиевые конструкции без стеклопакета.</p>
+                </div>
+              </div>
+              <div class="service-tags" style="margin-top: 14px;">
+                <span class="tag">Пластиковые окна</span>
+                <span class="tag">Алюминий со стеклопакетом</span>
+                <span class="tag">Алюминий без стеклопакета</span>
+              </div>
+            </div>
+            <div class="service-foot">
+              <span class="price-note">Расчёт после замера</span>
+              <a href="#estimate" class="service-link" data-preset-type="Окно">Рассчитать →</a>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <line x1="8" y1="4" x2="8" y2="20"/>
+                    <line x1="16" y1="4" x2="16" y2="20"/>
+                    <line x1="2" y1="15" x2="22" y2="15"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Остекление и отделка балконов и лоджий</h3>
+                  <p>Холодное алюминиевое или тёплое остекление ПВХ, отделка балкона и доставка материалов на объект.</p>
+                </div>
+              </div>
+              <div class="service-tags" style="margin-top: 14px;">
+                <span class="tag">Остекление балконов</span>
+                <span class="tag">Отделка</span>
+                <span class="tag">Доставка</span>
+              </div>
+            </div>
+            <div class="service-foot">
+              <span class="price-note">Расчёт после замера</span>
+              <a href="#estimate" class="service-link" data-preset-type="Балкон">Рассчитать →</a>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+                    <line x1="2" y1="21" x2="22" y2="21"/>
+                    <circle cx="15" cy="12" r="1"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Входные двери и комплектующие</h3>
+                  <p>Подбор входных дверей и комплектующих для окон. Изготовление москитных сеток под размер проёма.</p>
+                </div>
+              </div>
+              <div class="service-tags" style="margin-top: 14px;">
+                <span class="tag">Входные двери</span>
+                <span class="tag">Комплектующие для окон</span>
+                <span class="tag">Москитные сетки</span>
+              </div>
+            </div>
+            <div class="service-foot">
+              <span class="price-note">Москитная сетка — <span class="price-accent">от 300 ₽</span></span>
+              <a href="#estimate" class="service-link" data-preset-service="Ремонт или комплектующие">Заказать →</a>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Ремонт и обслуживание окон</h3>
+                  <p>Восстановление прижима створок, замена комплектующих и фурнитуры, устранение продувания и перекосов.</p>
+                </div>
+              </div>
+              <div class="service-tags" style="margin-top: 14px;">
+                <span class="tag">Ремонт окон</span>
+                <span class="tag">Фурнитура</span>
+                <span class="tag">Регулировка</span>
+              </div>
+            </div>
+            <div class="service-foot">
+              <span class="price-note">Расчёт после замера</span>
+              <a href="#estimate" class="service-link" data-preset-service="Ремонт или комплектующие">Вызвать мастера →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Estimate Widget -->
+    <section id="estimate" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="calc-wrap">
+          <div>
+            <span class="section-kicker">Быстрая заявка</span>
+            <h2 class="section-title" style="margin-bottom: 8px;">Предварительный запрос в WhatsApp</h2>
+            <p class="section-desc" style="margin-bottom: 22px;">
+              Выберите объект и вариант остекления — текст заявки сформируется автоматически. Точная стоимость определяется после замера.
+            </p>
+
+            <div class="calc-group">
+              <span class="calc-label">1. Что нужно сделать</span>
+              <div class="chip-row" id="typeGroup">
+                <button type="button" class="chip-btn active" data-value="Окно">Окно</button>
+                <button type="button" class="chip-btn" data-value="Балкон">Балкон</button>
+                <button type="button" class="chip-btn" data-value="Лоджия">Лоджия</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">2. Вариант исполнения и утепления</span>
+              <div class="chip-row" id="optionGroup">
+                <button type="button" class="chip-btn active" data-value="Тёплое остекление (ПВХ)">Тёплое (ПВХ)</button>
+                <button type="button" class="chip-btn" data-value="Холодное остекление (алюминий)">Холодное (алюминий)</button>
+                <button type="button" class="chip-btn" data-value="С утеплением и отделкой">С утеплением и отделкой</button>
+                <button type="button" class="chip-btn" data-value="Ремонт или комплектующие">Ремонт / комплектующие</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <label for="calcComment" class="calc-label">3. Размеры или адрес (необязательно)</label>
+              <input type="text" id="calcComment" class="calc-input" placeholder="Например: 2 окна на кухню и в зал, нужна москитная сетка">
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div>
+              <div class="calc-summary-title">Готовое сообщение для «Пластит»</div>
+              <div class="calc-preview-box" id="waPreview" style="margin-top: 10px;"></div>
+            </div>
+
+            <div>
+              <a id="waSubmitBtn" href="https://wa.me/79531295429" target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="width: 100%;">
+                Отправить в WhatsApp
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </a>
+              <p class="calc-hint" style="margin-top: 10px;">
+                Расчёт после замера · Номер: +7 (953) 129-54-29
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Real Facts & 2GIS Review -->
+    <section id="reviews" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Проверено по 2ГИС</span>
+          <h2 class="section-title">Факты о компании и отзыв клиента</h2>
+        </div>
+
+        <div class="trust-grid">
+          <div class="facts-grid">
+            <div class="fact-card">
+              <div class="fact-val">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                5.0 в 2ГИС
+              </div>
+              <p class="fact-text">Максимальная оценка на основе 3 оценок. Компания следит за актуальностью данных.</p>
+            </div>
+
+            <div class="fact-card">
+              <div class="fact-val">ПВХ и алюминий</div>
+              <p class="fact-text">Пластиковые окна, алюминиевые конструкции со стеклопакетом и без него, двери и фурнитура.</p>
+            </div>
+
+            <div class="fact-card">
+              <div class="fact-val">Доставка</div>
+              <p class="fact-text">Доставка готовых изделий и комплектующих, а также остекление и отделка балконов.</p>
+            </div>
+
+            <div class="fact-card">
+              <div class="fact-val">3 способа оплаты</div>
+              <p class="fact-text">Наличный расчёт, оплата через банк или перевод с карты. Розница и работа по заказу.</p>
+            </div>
+          </div>
+
+          <article class="review-card">
+            <div>
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="avatar" aria-hidden="true">Гж</div>
+                  <div>
+                    <div style="font-weight: 700; font-size: 15px;">Городской житель</div>
+                    <div style="font-size: 12px; color: var(--slate-500);">10 отзывов в 2ГИС</div>
+                  </div>
+                </div>
+                <span class="rating-pill">5.0 ★</span>
+              </div>
+
+              <blockquote class="review-quote" style="margin-top: 16px;">
+                «Отличный сервис. Приятно иметь дело с такими ответственными ребятами.»
+              </blockquote>
+            </div>
+
+            <div class="review-source">
+              <span>Отзыв из карточки ООО «Пластит» на 2ГИС</span>
+              <a href="https://2gis.ru/tambov/firm/70000001033624424" target="_blank" rel="noopener noreferrer" style="color: var(--blue); font-weight: 600;">
+                Открыть в 2ГИС →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Контакты и проезд</span>
+          <h2 class="section-title">Где находится офис «Пластит»</h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <div class="contact-row">
+              <div class="contact-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Адрес офиса</div>
+                <div class="contact-val">Тамбов, Авиационная улица, 153, 1 этаж</div>
+                <div style="font-size: 13px; color: var(--slate-500); margin-top: 3px;">
+                  Советский округ, 392028 · 7 мин (600 м) от ост. «Бастионная», 6 парковок рядом
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Режим работы</div>
+                <div class="contact-val">Открытие с 08:00</div>
+                <div style="font-size: 13px; color: var(--slate-500); margin-top: 2px;">
+                  Точный график на сегодня уточняйте по телефону или в 2ГИС
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Телефоны</div>
+                <div class="contact-val phone-list">
+                  <a href="tel:+79531295429">+7 (953) 129-54-29</a>
+                  <a href="tel:+79027313101">+7 (902) 731-31-01</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <a href="https://wa.me/79531295429" target="_blank" rel="noopener noreferrer" class="btn btn-blue">
+                Написать в WhatsApp
+              </a>
+              <a href="https://vk.ru/id437705970" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+                Страница ВКонтакте
+              </a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div>
+              <span class="section-kicker" style="color: #38BDF8;">Маршрут и карточка</span>
+              <h3 style="font-size: 22px; margin-bottom: 8px;">Построить маршрут до Авиационной, 153</h3>
+              <p style="margin: 0; font-size: 14px; color: #CBD5E1;">
+                Откройте точку на Яндекс Картах для навигации или посмотрите 22 фотографии работ и актуальную информацию в карточке 2ГИС.
+              </p>
+            </div>
+
+            <div class="map-actions">
+              <a href="https://yandex.ru/maps/?text=Тамбов,+Авиационная+улица,+153" target="_blank" rel="noopener noreferrer" class="btn btn-amber">
+                Открыть в Яндекс Картах
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+              <a href="https://2gis.ru/tambov/firm/70000001033624424" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                Открыть карточку в 2ГИС
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>Демо-версия сайта, подготовлена для «Пластит» (Тамбов)</div>
+      <div>ООО «Пластит» · Цены и условия уточняются после замера, не является публичной офертой</div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a href="tel:+79531295429" class="btn btn-amber">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Позвонить
+    </a>
+    <a href="https://wa.me/79531295429" target="_blank" rel="noopener noreferrer" class="btn btn-blue">
+      WhatsApp
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        type: 'Окно',
+        option: 'Тёплое остекление (ПВХ)',
+        comment: ''
+      };
+
+      const typeBtns = document.querySelectorAll('#typeGroup .chip-btn');
+      const optionBtns = document.querySelectorAll('#optionGroup .chip-btn');
+      const commentInput = document.getElementById('calcComment');
+      const previewEl = document.getElementById('waPreview');
+      const submitBtn = document.getElementById('waSubmitBtn');
+
+      function setActive(group, value) {
+        group.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.value === value);
+        });
+      }
+
+      function updateMessage() {
+        var lines = [
+          'Здравствуйте! Интересует расчёт в ООО «Пластит».',
+          'Объект: ' + state.type + '.',
+          'Вариант: ' + state.option + '.'
+        ];
+        var note = state.comment.trim();
+        if (note) {
+          lines.push('Комментарий: ' + note);
+        }
+        lines.push('Подскажите, пожалуйста, когда можно договориться о замере.');
+
+        var text = lines.join('\n');
+        previewEl.textContent = text;
+        submitBtn.href = 'https://wa.me/79531295429?text=' + encodeURIComponent(text);
+      }
+
+      typeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.type = btn.dataset.value;
+          setActive(typeBtns, state.type);
+          updateMessage();
+        });
+      });
+
+      optionBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.option = btn.dataset.value;
+          setActive(optionBtns, state.option);
+          updateMessage();
+        });
+      });
+
+      commentInput.addEventListener('input', function () {
+        state.comment = commentInput.value;
+        updateMessage();
+      });
+
+      document.querySelectorAll('[data-preset-type], [data-preset-service]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (link.dataset.presetType) {
+            state.type = link.dataset.presetType;
+            setActive(typeBtns, state.type);
+          }
+          if (link.dataset.presetService) {
+            state.option = link.dataset.presetService;
+            setActive(optionBtns, state.option);
+          }
+          updateMessage();
+        });
+      });
+
+      updateMessage();
+    })();
+  </script>
+</body>
+</html>
