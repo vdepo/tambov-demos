@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Дока — Автосервис и автомагазин в Тамбове</title>
+  <meta name="description" content="Автокомплекс «Дока» в Тамбове (ул. Никифоровская, 1В): ремонт подвески, ДВС, АКПП, автоэлектрика, шиномонтаж, кондиционеры и автомагазин запчастей. Ежедневно 08:00–20:00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D1117;
+      --card: #161B22;
+      --soft: #1F2630;
+      --ink: #F3F4F6;
+      --muted: #9CA3AF;
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 78px;
+      overflow-x: hidden;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: none; gap: 22px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 9px 14px; font-size: 13px; }
+
+    .hero { padding: 38px 0 32px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    .hero-grid > *, .grid-2 > *, .grid-3 > *, .form-grid > * { min-width: 0; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 18px 0; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(249, 115, 22, 0.14); color: #FDBA74;
+      font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 5vw, 44px); font-weight: 800; line-height: 1.12; margin-bottom: 14px; overflow-wrap: break-word; }
+    .hero p { color: var(--muted); max-width: 540px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .info-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+    }
+    .info-list { display: grid; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .info-list strong { color: var(--ink); }
+
+    section { padding: 40px 0; }
+    h2 { font-size: clamp(23px, 3.6vw, 32px); font-weight: 800; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; max-width: 600px; }
+
+    .grid-2 { display: grid; gap: 16px; }
+    .grid-3 { display: grid; gap: 16px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tag {
+      display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600;
+      color: #FDBA74; background: rgba(249, 115, 22, 0.12); padding: 4px 10px; border-radius: 6px;
+    }
+
+    .form-box {
+      background: var(--soft); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+    }
+    .form-grid { display: grid; gap: 12px; margin-top: 16px; }
+    @media (min-width: 720px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 15px;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+    .copy-note { font-size: 13px; color: #86EFAC; display: none; }
+
+    .stars { color: #FBBF24; font-size: 14px; margin-bottom: 8px; }
+    .review-author { margin-top: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px; text-align: center; font-size: 13px; color: var(--muted);
+    }
+
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(13, 17, 23, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">ДОКА <span>АВТО</span></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#booking">Запись</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="tel:+74752537778" class="btn btn-primary btn-sm">Позвонить</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Тамбов · ул. Никифоровская, 1В · 08:00–20:00</div>
+        <h1>Автосервис «Дока» — ремонт и запчасти в одном месте</h1>
+        <p>Слесарный ремонт, диагностика подвески и ДВС, обслуживание АКПП, автоэлектрика, шиномонтаж и собственный автомагазин расходников. Без навязывания лишних работ.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Записаться на сервис</a>
+          <a href="tel:+74752537778" class="btn btn-outline">+7 (4752) 53-77-78</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div style="font-size:13px;color:#FDBA74;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Автокомплекс в Октябрьском районе</div>
+        <div class="info-list">
+          <div><strong>Режим работы:</strong> ежедневно с 08:00 до 20:00</div>
+          <div><strong>Телефоны:</strong> +7 (4752) 53-77-78, +7 (4752) 53-52-33</div>
+          <div><strong>Рейтинг:</strong> 4.3 ★ на Яндекс Картах и 2ГИС</div>
+          <div><strong>Автомагазин:</strong> масла, фильтры и запчасти на месте</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2>Основные услуги автокомплекса</h2>
+      <p class="sub">Точную стоимость работ и запчастей рассчитываем под вашу марку и год автомобиля.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Подвеска и ходовая</h3>
+          <p>Диагностика стуков, замена шаровых, сайлентблоков, амортизаторов, тормозных дисков и колодок.</p>
+          <span class="tag">Расчёт по марке авто</span>
+        </div>
+        <div class="card">
+          <h3>Двигатель и топливная система</h3>
+          <p>Плановое ТО, замена ремней и цепей ГРМ, прокладок, чистка и ремонт узлов двигателя.</p>
+          <span class="tag">Запись по телефону</span>
+        </div>
+        <div class="card">
+          <h3>АКПП и трансмиссия</h3>
+          <p>Обслуживание и ремонт коробок передач, замена масла в АКПП, сцепления и приводов.</p>
+          <span class="tag">Диагностика узла</span>
+        </div>
+        <div class="card">
+          <h3>Автоэлектрика</h3>
+          <p>Ремонт генераторов, стартеров, поиск обрывов и неисправностей электропроводки.</p>
+          <span class="tag">Поиск неисправности</span>
+        </div>
+        <div class="card">
+          <h3>Кондиционеры и отопление</h3>
+          <p>Проверка герметичности, заправка автокондиционеров, ремонт печки и системы охлаждения.</p>
+          <span class="tag">Сезонный сервис</span>
+        </div>
+        <div class="card">
+          <h3>Шиномонтаж и автомагазин</h3>
+          <p>Сезонная переобувка, балансировка колёс, подбор масел, фильтров и комплектующих на месте.</p>
+          <span class="tag">Всё в одном здании</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" style="padding-top:10px;">
+    <div class="container">
+      <div class="form-box">
+        <h2>Быстрая заявка в автосервис</h2>
+        <p class="sub" style="margin-bottom:8px;">Укажите марку авто и причину обращения — заявка скопируется, и вы сможете сразу отправить её в нашу группу ВКонтакте или позвонить.</p>
+        <form id="leadForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="car">Марка, модель и год авто</label>
+              <input id="car" type="text" placeholder="Например: Lada Vesta 2020 / Kia Rio">
+            </div>
+            <div class="field">
+              <label for="service">Направление работ</label>
+              <select id="service">
+                <option value="Диагностика и ремонт подвески">Диагностика и ремонт подвески</option>
+                <option value="ТО / ремонт двигателя">ТО / ремонт двигателя</option>
+                <option value="Автоэлектрика">Автоэлектрика</option>
+                <option value="АКПП и трансмиссия">АКПП и трансмиссия</option>
+                <option value="Кондиционер / отопление">Кондиционер / отопление</option>
+                <option value="Шиномонтаж / подбор запчастей">Шиномонтаж / подбор запчастей</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="details">Симптом или нужная деталь</label>
+              <input id="details" type="text" placeholder="Стук справа на кочках / замена масла">
+            </div>
+            <div class="field">
+              <label for="phone">Ваш телефон для связи</label>
+              <input id="phone" type="tel" placeholder="+7 (___) ___-__-__">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Подготовить заявку и открыть VK</button>
+            <a href="tel:+74752537778" class="btn btn-outline">Позвонить +7 (4752) 53-77-78</a>
+            <span id="copyNote" class="copy-note">Текст заявки скопирован — вставьте в сообщения группы VK</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top:10px;">
+    <div class="container">
+      <h2>Отзывы автовладельцев</h2>
+      <p class="sub">Средний рейтинг 4.3 на Яндекс Картах и 2ГИС.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Толковые мастера, сделали ходовую быстро и без навязывания лишних замен. Расходники сразу взяли в их же магазине».</p>
+          <div class="review-author">Водитель, Яндекс Карты</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Обращался по электрике — нашли проблему с генератором в тот же день. Адекватное отношение и понятная цена».</p>
+          <div class="review-author">Автовладелец, 2ГИС</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★☆</div>
+          <p>«Нормальный слесарный сервис, работают ежедневно с 8 утра. Удобно, что и запчасти, и ремонт на Никифоровской в одном месте».</p>
+          <div class="review-author">Клиент сервиса, Тамбов</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" style="padding-top:10px;">
+    <div class="container">
+      <div class="card">
+        <h2>Как нас найти</h2>
+        <p style="margin-top:6px;">г. Тамбов, ул. Никифоровская, 1В (Октябрьский район) · Ежедневно 08:00–20:00.</p>
+        <p style="margin-top:6px;">Телефоны: <a href="tel:+74752537778" style="color:#FDBA74;">+7 (4752) 53-77-78</a>, <a href="tel:+74752535233" style="color:#FDBA74;">+7 (4752) 53-52-33</a></p>
+        <div class="hero-actions" style="margin-top:16px;">
+          <a href="https://yandex.ru/maps/?text=Тамбов%20Никифоровская%201В" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Открыть на Яндекс Картах</a>
+          <a href="https://vk.ru/public191899814" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Группа ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Демо-версия сайта, сделано для автокомплекса «Дока» (Тамбов)
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+74752537778" class="btn btn-primary btn-sm">Позвонить</a>
+  <a href="https://vk.ru/public191899814" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Написать в VK</a>
+</div>
+
+<script>
+  document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var car = document.getElementById('car').value.trim();
+    var service = document.getElementById('service').value;
+    var details = document.getElementById('details').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var text = 'Здравствуйте! Заявка в автосервис «Дока»:\n'
+      + 'Авто: ' + (car || 'не указано') + '\n'
+      + 'Услуга: ' + service
+      + (details ? '\nДетали: ' + details : '')
+      + (phone ? '\nТелефон: ' + phone : '');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function(){});
+    }
+    document.getElementById('copyNote').style.display = 'inline-block';
+    window.open('https://vk.ru/public191899814', '_blank');
+  });
+</script>
+</body>
+</html>

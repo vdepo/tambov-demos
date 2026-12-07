@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>L-Studio — Студия красоты в Рассказово</title>
+  <meta name="description" content="Студия красоты L-Studio в Рассказово (ул. Советская, 8): косметология и уход за лицом, маникюр, педикюр, брови, ресницы, депиляция и стрижки. Ежедневно 10:00–20:00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F4;
+      --soft: #EFECE6;
+      --card: #FFFFFF;
+      --ink: #232623;
+      --muted: #646A64;
+      --accent: #556B58;
+      --accent-dark: #415444;
+      --border: rgba(35, 38, 35, 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 78px;
+      overflow-x: hidden;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { font-size: 27px; letter-spacing: 0.02em; }
+    .brand span { color: var(--accent); font-style: italic; }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    .hero { padding: 40px 0 34px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    .hero-grid > *, .grid-2 > *, .grid-3 > *, .form-grid > * { min-width: 0; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 18px 0; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--soft); color: var(--accent-dark);
+      font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 5.5vw, 50px); margin-bottom: 14px; overflow-wrap: break-word; }
+    .hero p { color: var(--muted); max-width: 520px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px;
+      box-shadow: 0 12px 34px rgba(35, 38, 35, 0.05);
+    }
+    .info-list { display: grid; gap: 11px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .info-list strong { color: var(--ink); }
+
+    section { padding: 40px 0; }
+    h2 { font-size: clamp(28px, 4.5vw, 38px); margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; max-width: 580px; }
+
+    .grid-2 { display: grid; gap: 16px; }
+    .grid-3 { display: grid; gap: 16px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card h3 { font-size: 24px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tag {
+      display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600;
+      color: var(--accent-dark); background: var(--soft); padding: 4px 12px; border-radius: 999px;
+    }
+
+    .form-box {
+      background: var(--soft); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px;
+    }
+    .form-grid { display: grid; gap: 12px; margin-top: 16px; }
+    @media (min-width: 720px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 15px;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .stars { color: #D97706; font-size: 14px; margin-bottom: 8px; }
+    .review-author { margin-top: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px; text-align: center; font-size: 13px; color: var(--muted);
+    }
+
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(250, 247, 244, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand serif">L-<span>Studio</span></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#booking">Запись</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="https://wa.me/79004935182" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Записаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Рассказово · ул. Советская, 8 · 10:00–20:00</div>
+        <h1>Уход, маникюр и косметология в студии L-Studio</h1>
+        <p>Косметология лица, ногтевой сервис, оформление бровей и ресниц, депиляция и парикмахерские услуги. Работаем ежедневно и внимательно относимся к каждому пожеланию.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Выбрать услугу и время</a>
+          <a href="https://wa.me/79004935182" target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div style="font-size:13px;color:var(--accent-dark);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Студия красоты в центре Рассказово</div>
+        <div class="info-list">
+          <div><strong>Адрес:</strong> г. Рассказово, ул. Советская, 8</div>
+          <div><strong>График:</strong> ежедневно с 10:00 до 20:00</div>
+          <div><strong>Телефоны:</strong> +7 (900) 493-51-82, +7 (902) 730-34-39</div>
+          <div><strong>Рейтинг:</strong> 4.6 ★ по отзывам гостей на картах и в DIKIDI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2>Направления студии</h2>
+      <p class="sub">Актуальные окна и прайс по мастерам уточняются при записи в WhatsApp или через DIKIDI Online.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Косметология и уход</h3>
+          <p>Комбинированные чистки лица, пилинги, уходовые программы, эстетический лифтинг FlaxLift и массаж лица.</p>
+          <span class="tag">Прайс в DIKIDI / по запросу</span>
+        </div>
+        <div class="card">
+          <h3>Ногтевой сервис</h3>
+          <p>Маникюр, педикюр, укрепление и наращивание ногтей, стойкое покрытие гель-лаком.</p>
+          <span class="tag">Прайс в DIKIDI / по запросу</span>
+        </div>
+        <div class="card">
+          <h3>Брови и ресницы</h3>
+          <p>Коррекция и окрашивание бровей, ламинирование и наращивание ресниц, визаж и перманентный макияж.</p>
+          <span class="tag">Прайс в DIKIDI / по запросу</span>
+        </div>
+        <div class="card">
+          <h3>Эпиляция и депиляция</h3>
+          <p>Деликатный шугаринг, восковая депиляция и элос-эпиляция для гладкой кожи.</p>
+          <span class="tag">Прайс в DIKIDI / по запросу</span>
+        </div>
+        <div class="card">
+          <h3>Парикмахерский зал</h3>
+          <p>Женские и мужские стрижки, окрашивание, мелирование и уход за волосами.</p>
+          <span class="tag">Прайс в DIKIDI / по запросу</span>
+        </div>
+        <div class="card">
+          <h3>Онлайн-запись DIKIDI</h3>
+          <p>Удобно выбрать свободное окно, конкретного мастера и посмотреть реальные работы студии.</p>
+          <span class="tag">Доступно в DIKIDI Online</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" style="padding-top:10px;">
+    <div class="container">
+      <div class="form-box">
+        <h2>Быстрая запись в WhatsApp</h2>
+        <p class="sub" style="margin-bottom:8px;">Выберите процедуру и удобное время — сообщение откроется сразу в чате WhatsApp студии.</p>
+        <form id="leadForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input id="name" type="text" placeholder="Например: Елена">
+            </div>
+            <div class="field">
+              <label for="service">Направление</label>
+              <select id="service">
+                <option value="Ногтевой сервис (маникюр / педикюр)">Ногтевой сервис (маникюр / педикюр)</option>
+                <option value="Косметология и уход за лицом">Косметология и уход за лицом</option>
+                <option value="Брови и ресницы">Брови и ресницы</option>
+                <option value="Депиляция / шугаринг / элос">Депиляция / шугаринг / элос</option>
+                <option value="Стрижка / окрашивание">Стрижка / окрашивание</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="time">Удобный день и время</label>
+              <input id="time" type="text" placeholder="Например: суббота после 14:00">
+            </div>
+            <div class="field">
+              <label for="phone">Телефон для связи</label>
+              <input id="phone" type="tel" placeholder="+7 (___) ___-__-__">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Отправить в WhatsApp</button>
+            <a href="tel:+79004935182" class="btn btn-outline">Позвонить +7 (900) 493-51-82</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top:10px;">
+    <div class="container">
+      <h2>Отзывы гостей</h2>
+      <p class="sub">Средняя оценка 4.6 на картах и в системе записи DIKIDI.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Очень аккуратный маникюр и внимательные мастера. Всегда прислушиваются к пожеланиям, в студии чисто и уютно».</p>
+          <div class="review-author">Гостья студии, DIKIDI</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Хожу на уходовые процедуры и оформление бровей. Приятная атмосфера, результат радует каждый раз».</p>
+          <div class="review-author">Клиентка, Рассказово</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Удобное расположение на Советской и ежедневный график до 20:00 — легко записаться даже после работы».</p>
+          <div class="review-author">Посетительница, Яндекс Карты</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" style="padding-top:10px;">
+    <div class="container">
+      <div class="card">
+        <h2>Контакты и адрес</h2>
+        <p style="margin-top:6px;">г. Рассказово, ул. Советская, 8 · Ежедневно с 10:00 до 20:00.</p>
+        <p style="margin-top:6px;">Телефоны: <a href="tel:+79004935182" style="color:var(--accent-dark);font-weight:600;">+7 (900) 493-51-82</a>, <a href="tel:+79027303439" style="color:var(--accent-dark);font-weight:600;">+7 (902) 730-34-39</a></p>
+        <div class="hero-actions" style="margin-top:16px;">
+          <a href="https://yandex.ru/maps/?text=Рассказово%20Советская%208" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Открыть на Яндекс Картах</a>
+          <a href="https://wa.me/79004935182" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Демо-версия сайта, сделано для студии красоты «L-Studio» (Рассказово)
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+79004935182" class="btn btn-primary btn-sm">Позвонить</a>
+  <a href="https://wa.me/79004935182" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var service = document.getElementById('service').value;
+    var time = document.getElementById('time').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var text = 'Здравствуйте! Хочу записаться в L-Studio:\n'
+      + 'Услуга: ' + service
+      + (name ? '\nИмя: ' + name : '')
+      + (time ? '\nУдобное время: ' + time : '')
+      + (phone ? '\nТелефон: ' + phone : '');
+    window.open('https://wa.me/79004935182?text=' + encodeURIComponent(text), '_blank');
+  });
+</script>
+</body>
+</html>
