@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mary.J — Салон красоты в Тамбове</title>
+  <meta name="description" content="Салон красоты Mary.J в Тамбове: 2 филиала (Советская 99А, ТРЦ «Рио» и Пахотная 16). Маникюр, ресницы, брови, парикмахерские услуги. Онлайн-запись в YCLIENTS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF8F6;
+      --bg-soft: #F3EAE4;
+      --card: #FFFFFF;
+      --ink: #221B1D;
+      --muted: #6A5D60;
+      --accent: #A25864;
+      --accent-dark: #833F4B;
+      --border: rgba(34, 27, 29, 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.55; font-size: 15px; padding-bottom: 78px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 248, 246, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { font-size: 26px; letter-spacing: 0.03em; }
+    .brand span { color: var(--accent); font-style: italic; }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero { padding: 38px 0 46px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 40px; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      background: var(--bg-soft); border-radius: 999px; font-size: 13px;
+      font-weight: 600; color: var(--accent-dark); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 54px); margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 16px; max-width: 520px; margin-bottom: 22px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+    .facts strong { color: var(--ink); font-weight: 600; }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 24px; box-shadow: 0 12px 32px rgba(34,27,29,0.05);
+    }
+    .hero-card h3 { font-size: 24px; margin-bottom: 12px; }
+    .branch { padding: 12px 14px; background: var(--bg); border-radius: 12px; margin-bottom: 10px; }
+    .branch:last-of-type { margin-bottom: 0; }
+    .branch strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .branch span { font-size: 13px; color: var(--muted); }
+    section { padding: 44px 0; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .price-grid { display: grid; gap: 12px; }
+    @media (min-width: 720px) { .price-grid { grid-template-columns: 1fr 1fr; } }
+    .price-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    }
+    .price-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .price-item small { font-size: 12px; color: var(--muted); }
+    .price-val { font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
+    .cards-3 { display: grid; gap: 14px; }
+    @media (min-width: 768px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .stars { color: #D49A3A; font-size: 14px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .card .author { font-size: 13px; font-weight: 600; }
+    .contacts-box {
+      background: var(--bg-soft); border-radius: 22px; padding: 28px 24px;
+      display: grid; gap: 20px;
+    }
+    @media (min-width: 768px) { .contacts-box { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
+    .contact-list { display: grid; gap: 10px; font-size: 14px; }
+    .contact-list a { color: var(--accent-dark); font-weight: 600; }
+    footer { padding: 26px 0 36px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(251, 248, 246, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    @media (min-width: 768px) { .sticky-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Mary<span>.J</span></a>
+      <nav class="nav-links">
+        <a href="#services">Услуги и цены</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Филиалы</a>
+      </nav>
+      <a class="btn btn-primary" href="https://n1006727.yclients.com/" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">★ 4.9 на картах · 2 филиала в Тамбове</div>
+          <h1>Ногти, брови, ресницы и уход за волосами</h1>
+          <p class="lead">Уютные студии в центре и на севере Тамбова. Аккуратная работа, стерильный инструмент и онлайн-запись за 30 секунд без звонков.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://n1006727.yclients.com/" target="_blank" rel="noopener">Выбрать время в YCLIENTS</a>
+            <a class="btn btn-outline" href="https://wa.me/79537009222" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+          <div class="facts">
+            <span><strong>График:</strong> ежедневно 09:00–21:00</span>
+            <span><strong>Тел.:</strong> <a href="tel:+79537009222">+7 (953) 700-92-22</a></span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Выберите удобный филиал</h3>
+          <div class="branch">
+            <strong>ул. Советская, 99А (ТРЦ «Рио», 3 этаж)</strong>
+            <span>Ногтевая студия, оформление бровей и наращивание ресниц</span>
+          </div>
+          <div class="branch">
+            <strong>ул. Пахотная, 16 (Северная часть)</strong>
+            <span>Парикмахерский зал, маникюр, педикюр и депиляция</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Услуги и ориентир по ценам</h2>
+          <p>Актуальные окошки и точная стоимость у выбранного мастера видны при онлайн-записи.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" data-cat="all">Все услуги</button>
+          <button class="tab-btn" data-cat="nails">Ногти</button>
+          <button class="tab-btn" data-cat="lashes">Брови и ресницы</button>
+          <button class="tab-btn" data-cat="hair">Волосы и уход</button>
+        </div>
+        <div class="price-grid">
+          <div class="price-item" data-cat="nails">
+            <div><h4>Маникюр с покрытием гель-лак</h4><small>Снятие, укрепление и аккуратное покрытие</small></div>
+            <div class="price-val">от 2 300 ₽</div>
+          </div>
+          <div class="price-item" data-cat="nails">
+            <div><h4>Женский гигиенический маникюр</h4><small>Комбинированная или аппаратная обработка</small></div>
+            <div class="price-val">1 300 ₽</div>
+          </div>
+          <div class="price-item" data-cat="nails">
+            <div><h4>Наращивание ногтей</h4><small>Моделирование длины и формы</small></div>
+            <div class="price-val">от 3 700 ₽</div>
+          </div>
+          <div class="price-item" data-cat="nails">
+            <div><h4>Мужской маникюр</h4><small>Чистая обработка кутикулы и ногтей</small></div>
+            <div class="price-val">2 000 ₽</div>
+          </div>
+          <div class="price-item" data-cat="lashes">
+            <div><h4>Классика / ламинирование ресниц</h4><small>Естественный изгиб и выразительный взгляд</small></div>
+            <div class="price-val">от 2 500 ₽</div>
+          </div>
+          <div class="price-item" data-cat="lashes">
+            <div><h4>Объёмное наращивание (2D–3D)</h4><small>Лёгкие ресницы без утяжеления</small></div>
+            <div class="price-val">2 700–3 000 ₽</div>
+          </div>
+          <div class="price-item" data-cat="lashes">
+            <div><h4>Окрашивание ресниц краской</h4><small>Стойкий насыщенный пигмент</small></div>
+            <div class="price-val">450 ₽</div>
+          </div>
+          <div class="price-item" data-cat="lashes">
+            <div><h4>Архитектура и окрашивание бровей</h4><small>Подбор формы и оттенка под типаж</small></div>
+            <div class="price-val">по прайсу</div>
+          </div>
+          <div class="price-item" data-cat="hair">
+            <div><h4>Женские и мужские стрижки</h4><small>Филиал на Пахотной, 16</small></div>
+            <div class="price-val">по прайсу</div>
+          </div>
+          <div class="price-item" data-cat="hair">
+            <div><h4>Сложное окрашивание и уходы</h4><small>Восстановление и защита структуры волос</small></div>
+            <div class="price-val">по прайсу</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Отзывы гостей</h2>
+          <p>Оценки с Яндекс Карт и 2ГИС.</p>
+        </div>
+        <div class="cards-3">
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Хожу на маникюр в РИО — всегда чисто, аккуратно, покрытие держится отлично. Приятная атмосфера и вкусный кофе.</p>
+            <div class="author">Анна · Яндекс Карты</div>
+          </div>
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Очень внимательные мастера по бровям и ресницам. Удобно, что можно спокойно записаться онлайн на нужное время.</p>
+            <div class="author">Екатерина · 2ГИС</div>
+          </div>
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Была на Пахотной на стрижке и уходе за волосами. Вежливый персонал, уютно, результат полностью совпал с ожиданиями.</p>
+            <div class="author">Марина · Яндекс Карты</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="contacts-box">
+          <div>
+            <h2 class="serif" style="font-size: 32px; margin-bottom: 10px;">Контакты и запись</h2>
+            <div class="contact-list">
+              <div><strong>Филиал 1:</strong> г. Тамбов, ул. Советская, 99А (ТРЦ «Рио», 3 этаж)</div>
+              <div><strong>Филиал 2:</strong> г. Тамбов, ул. Пахотная, 16</div>
+              <div><strong>График:</strong> ежедневно с 09:00 до 21:00</div>
+              <div><strong>Телефон:</strong> <a href="tel:+79537009222">+7 (953) 700-92-22</a></div>
+              <div><strong>Соцсети:</strong> <a href="https://vk.com/mary.j_studio" target="_blank" rel="noopener">ВКонтакте</a> · <a href="https://t.me/maryjsalon" target="_blank" rel="noopener">Telegram</a></div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a class="btn btn-primary" href="https://n1006727.yclients.com/" target="_blank" rel="noopener">Онлайн-запись в YCLIENTS</a>
+            <a class="btn btn-outline" href="https://wa.me/79537009222" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a class="btn btn-outline" href="https://yandex.ru/maps/?text=Тамбов%20Mary.J%20Советская%2099А" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Демо-версия сайта, подготовлена для салона красоты Mary.J (Тамбов).</div>
+  </footer>
+
+  <div class="sticky-bar">
+    <a class="btn btn-outline" href="tel:+79537009222">Позвонить</a>
+    <a class="btn btn-primary" href="https://n1006727.yclients.com/" target="_blank" rel="noopener">Записаться</a>
+  </div>
+
+  <script>
+    const btns = document.querySelectorAll('.tab-btn');
+    const items = document.querySelectorAll('.price-item');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const cat = b.dataset.cat;
+      items.forEach(i => {
+        i.style.display = (cat === 'all' || i.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }));
+  </script>
+</body>
+</html>
