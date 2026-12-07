@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Автосервис «Навигатор» — Шиномонтаж и 3D сход-развал в Мичуринске</title>
+  <meta name="description" content="Автотехцентр Навигатор в Мичуринске (ул. Лаврова, 161): шиномонтаж от 190 ₽, 3D сход-развал Техно Вектор, правка дисков, продажа шин и дисков R12–R24.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111317;
+      --bg-card: #1A1D24;
+      --bg-soft: #222630;
+      --ink: #F3F4F6;
+      --muted: #9CA3AF;
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 78px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(17, 19, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .nav-links { display: none; gap: 22px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #111317; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 9px 14px; font-size: 13px; }
+
+    .hero { padding: 40px 0 32px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.2fr 0.8fr; padding: 20px 0; } }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 8px;
+      background: rgba(249, 115, 22, 0.14); color: #FDBA74;
+      font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 540px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .info-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+    }
+    .info-list { display: grid; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .info-list strong { color: var(--ink); }
+
+    section { padding: 44px 0; }
+    h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+    .grid-2 { display: grid; gap: 12px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .service {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .service h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .service small { font-size: 13px; color: var(--muted); display: block; }
+    .price { font-weight: 800; color: var(--accent); white-space: nowrap; font-size: 15px; }
+
+    .promo {
+      background: linear-gradient(135deg, #271A12, #1A1D24);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .promo h3 { font-size: 20px; margin-bottom: 6px; }
+    .promo p { color: #D1D5DB; font-size: 14px; max-width: 580px; }
+
+    .booking-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; display: grid; gap: 24px;
+    }
+    @media (min-width: 800px) { .booking-box { grid-template-columns: 1fr 1fr; padding: 32px; } }
+    .form-col { display: grid; gap: 10px; }
+    input, select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--ink); font-family: inherit; font-size: 14px;
+    }
+    .contact-links { display: grid; gap: 10px; font-size: 14px; margin-top: 12px; }
+    .contact-links a { color: #FDBA74; font-weight: 600; }
+
+    footer {
+      padding: 26px 0 34px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(17, 19, 23, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    }
+    @media (min-width: 768px) { .sticky-bar { display: none; } }
+    .sticky-bar a { text-align: center; padding: 10px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+    .sb-call { background: var(--bg-soft); color: var(--ink); }
+    .sb-wa { background: #14532D; color: #DCFCE7; }
+    .sb-tg { background: var(--accent); color: #111317; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-dot"></span> НАВИГАТОР</a>
+      <nav class="nav-links">
+        <a href="#services">Услуги и цены</a>
+        <a href="#promo">Шины и акции</a>
+        <a href="#booking">Запись</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary btn-sm">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Мичуринск · ул. Лаврова, 161 · Ежедневно 09:00–20:00</span>
+          <h1>Шиномонтаж, 3D сход-развал и подбор шин</h1>
+          <p>Профессиональный шиномонтаж, регулировка развал-схождения на 3D-стенде «Техно Вектор», правка дисков и продажа резины R12–R24. Работаем без выходных.</p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Записаться на сервис</a>
+            <a href="tel:+79158838985" class="btn btn-outline">+7 915 883-89-85</a>
+          </div>
+        </div>
+        <div class="info-card">
+          <strong style="font-size:17px;">Почему водители выбирают «Навигатор»</strong>
+          <div class="info-list">
+            <div>✓ <strong>3D сход-развал</strong> на стенде «Техно Вектор» + бесплатная диагностика</div>
+            <div>✓ <strong>Полный шиномонтаж</strong>: балансировка, вулканизация, ремонт порезов</div>
+            <div>✓ <strong>Правка и ремонт дисков</strong> любой сложности</div>
+            <div>✓ <strong>Шины и диски R12–R24</strong> в наличии и под заказ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Услуги и ориентировочные цены</h2>
+        <p class="sub">Итоговая стоимость зависит от диаметра колёс и типа автомобиля</p>
+        <div class="grid-2">
+          <div class="service"><div><h3>Шиномонтаж</h3><small>Сезонная переобувка, монтаж и демонтаж</small></div><div class="price">от 190 ₽</div></div>
+          <div class="service"><div><h3>Балансировка колёс</h3><small>Точная настройка без биения руля</small></div><div class="price">от 150 ₽</div></div>
+          <div class="service"><div><h3>3D сход-развал «Техно Вектор»</h3><small>Диагностика углов установки бесплатно</small></div><div class="price">от 1 300 ₽</div></div>
+          <div class="service"><div><h3>Правка и ремонт дисков</h3><small>Прокатка и восстановление геометрии</small></div><div class="price">от 990 ₽</div></div>
+          <div class="service"><div><h3>Ремонт проколов и боковых порезов</h3><small>Жгуты, латки, горячая вулканизация</small></div><div class="price">по оценке</div></div>
+          <div class="service"><div><h3>Диагностика подвески и ходовой</h3><small>Проверка перед сход-развалом или поездкой</small></div><div class="price">от 500 ₽</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="promo">
+      <div class="container">
+        <div class="promo">
+          <div>
+            <h3>Акция по кодовому слову «НАВИГАТОР»</h3>
+            <p>При покупке комплекта шин или дисков (от R12 до R24) через группу ВКонтакте или по записи — скидка или шиномонтаж в подарок.</p>
+          </div>
+          <a href="https://vk.ru/68navigator" target="_blank" rel="noopener" class="btn btn-primary">Подобрать шины в VK</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container booking-box">
+        <div>
+          <h2>Запись и контакты</h2>
+          <p class="sub" style="margin-bottom:12px;">Выберите удобный способ — перезвоним или запишем через мессенджер</p>
+          <div class="contact-links">
+            <div>📍 г. Мичуринск, ул. Лаврова, 161</div>
+            <div>🕒 Ежедневно с 09:00 до 20:00</div>
+            <div>📞 <a href="tel:+79158838985">+7 915 883-89-85</a> / <a href="tel:+79092313125">+7 909 231-31-25</a></div>
+            <div>💬 <a href="https://wa.me/79092313125" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/navigator_mich" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.ru/68navigator" target="_blank" rel="noopener">ВКонтакте</a></div>
+            <div>🗺 <a href="https://yandex.ru/maps/?text=Мичуринск%20улица%20Лаврова%20161" target="_blank" rel="noopener">Построить маршрут в Яндекс Картах →</a></div>
+          </div>
+        </div>
+        <form class="form-col" id="navForm">
+          <strong>Онлайн-запись на сервис</strong>
+          <input type="text" id="carModel" placeholder="Авто и радиус колёс (например, Kia Rio R16)" required>
+          <select id="navService">
+            <option value="Шиномонтаж / переобувка">Шиномонтаж / переобувка</option>
+            <option value="3D сход-развал">3D сход-развал</option>
+            <option value="Правка / ремонт дисков">Правка / ремонт дисков</option>
+            <option value="Подбор шин / дисков (акция НАВИГАТОР)">Подбор шин / дисков</option>
+            <option value="Диагностика подвески">Диагностика подвески</option>
+          </select>
+          <input type="text" id="navTime" placeholder="Желаемый день и время">
+          <button type="submit" class="btn btn-primary">Записаться через WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Демо-версия сайта, сделано для автосервиса «Навигатор» (Мичуринск).</div>
+  </footer>
+
+  <div class="sticky-bar">
+    <a href="tel:+79158838985" class="sb-call">Позвонить</a>
+    <a href="https://wa.me/79092313125" target="_blank" rel="noopener" class="sb-wa">WhatsApp</a>
+    <a href="https://t.me/navigator_mich" target="_blank" rel="noopener" class="sb-tg">Telegram</a>
+  </div>
+
+  <script>
+    document.getElementById('navForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const car = document.getElementById('carModel').value.trim();
+      const srv = document.getElementById('navService').value;
+      const time = document.getElementById('navTime').value.trim();
+      const msg = `Здравствуйте! Хочу записаться в «Навигатор» на: ${srv}. Авто: ${car}${time ? '. Время: ' + time : ''}.`;
+      window.open('https://wa.me/79092313125?text=' + encodeURIComponent(msg), '_blank');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Love Studio — Салон красоты в центре Тамбова</title>
+  <meta name="description" content="Салон красоты Love Studio в Тамбове (пер. Степана Разина, 1А): стрижки, сложное окрашивание, маникюр, брови и ресницы. Онлайн-запись, рейтинг 5.0.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F7;
+      --bg-soft: #F5EDE8;
+      --card: #FFFFFF;
+      --ink: #231D1E;
+      --muted: #6C5F61;
+      --accent: #9E5A63;
+      --accent-dark: #7F424A;
+      --gold: #C2996B;
+      --border: rgba(35, 29, 30, 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 78px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(252, 249, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { font-size: 26px; letter-spacing: 0.02em; color: var(--ink); }
+    .brand span { color: var(--accent); font-style: italic; }
+    .nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+      transition: 0.2s ease; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    .hero { padding: 44px 0 36px; }
+    .hero-grid { display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 24px 0; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--accent-dark);
+      font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(36px, 6vw, 56px); margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 520px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card {
+      background: linear-gradient(145deg, #2D2224, #4A3236);
+      color: #FFF9F7; border-radius: 24px; padding: 28px;
+      box-shadow: 0 20px 44px rgba(35, 29, 30, 0.14);
+    }
+    .hero-card .stat-row {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .stat-val { font-size: 28px; font-family: 'Cormorant Garamond', serif; color: #F0D2B4; }
+    .stat-lbl { font-size: 12px; color: rgba(255,255,255,0.75); }
+
+    section { padding: 48px 0; }
+    .sec-head { margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .sec-head h2 { font-size: clamp(28px, 4vw, 38px); }
+    .sec-head p { color: var(--muted); font-size: 14px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab {
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--bg-soft); color: var(--muted); cursor: pointer; border: none;
+    }
+    .tab.active { background: var(--ink); color: #fff; }
+    .price-grid { display: grid; gap: 12px; }
+    @media (min-width: 768px) { .price-grid { grid-template-columns: repeat(2, 1fr); } }
+    .price-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .price-item h3 { font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .price-item small { color: var(--muted); font-size: 13px; }
+    .price-val { font-weight: 700; color: var(--accent-dark); white-space: nowrap; font-size: 15px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 768px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+    .work-card {
+      background: var(--bg-soft); border-radius: var(--radius); padding: 22px 16px;
+      border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; min-height: 150px;
+    }
+    .work-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+    .work-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-top: 8px; }
+    .work-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .reviews { display: grid; gap: 14px; }
+    @media (min-width: 768px) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+    .review {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .stars { color: #D99B26; font-size: 14px; margin-bottom: 8px; }
+    .review p { font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+    .review span { font-size: 12px; color: var(--muted); }
+
+    .booking-box {
+      background: var(--bg-soft); border-radius: 24px; padding: 28px;
+      border: 1px solid var(--border); display: grid; gap: 24px;
+    }
+    @media (min-width: 800px) { .booking-box { grid-template-columns: 1fr 1fr; padding: 36px; } }
+    .form-row { display: grid; gap: 12px; }
+    input, select {
+      width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border);
+      background: #fff; font-family: inherit; font-size: 14px; color: var(--ink);
+    }
+    .contacts-list { display: grid; gap: 10px; font-size: 15px; margin-top: 14px; }
+    .contacts-list a { color: var(--accent-dark); font-weight: 600; }
+
+    footer {
+      padding: 28px 0 36px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    }
+    @media (min-width: 768px) { .sticky-bar { display: none; } }
+    .sticky-bar a {
+      text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    }
+    .sb-call { background: var(--bg-soft); color: var(--ink); }
+    .sb-wa { background: #E7F6EC; color: #196C3B; }
+    .sb-book { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand serif">Love <span>Studio</span></a>
+      <nav class="nav-links">
+        <a href="#prices">Прайс</a>
+        <a href="#works">Направления</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="https://b464989.yclients.com/company/440402/menu" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Онлайн-запись</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">★ 5.0 на Яндекс Картах · Центр Тамбова</div>
+          <h1>Уютный салон красоты в самом сердце города</h1>
+          <p>Сложные окрашивания, бережные стрижки, маникюр, брови и ресницы. Угостим ароматным кофе и подберём образ, который держит форму каждый день.</p>
+          <div class="hero-actions">
+            <a href="https://b464989.yclients.com/company/440402/menu" target="_blank" rel="noopener" class="btn btn-primary">Записаться в YCLIENTS</a>
+            <a href="https://wa.me/79005170310" target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div style="font-size:13px;opacity:.8;letter-spacing:.06em;text-transform:uppercase;">Адрес и режим работы</div>
+          <div class="serif" style="font-size:26px;margin:8px 0 4px;">пер. Степана Разина, 1А</div>
+          <div style="font-size:14px;opacity:.85;">1 этаж · рядом с Вечным огнём · ежедневно 10:00–19:00</div>
+          <div class="stat-row">
+            <div><div class="stat-val">5.0</div><div class="stat-lbl">Рейтинг Яндекс Карт</div></div>
+            <div><div class="stat-val">от 1 200 ₽</div><div class="stat-lbl">Стрижки и уходы</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Ключевые услуги и цены</h2>
+            <p>Актуальное меню и свободные окна — в онлайн-записи YCLIENTS</p>
+          </div>
+        </div>
+        <div class="tabs" id="priceTabs">
+          <button class="tab active" data-cat="all">Все услуги</button>
+          <button class="tab" data-cat="hair">Волосы</button>
+          <button class="tab" data-cat="nails">Ногти</button>
+          <button class="tab" data-cat="brows">Брови и ресницы</button>
+        </div>
+        <div class="price-grid" id="priceList">
+          <div class="price-item" data-cat="hair"><div><h3>Женская стрижка</h3><small>Мытьё, стрижка, укладка</small></div><div class="price-val">от 1 500 ₽</div></div>
+          <div class="price-item" data-cat="hair"><div><h3>Мужская стрижка</h3><small>Классика и современные формы</small></div><div class="price-val">от 1 200 ₽</div></div>
+          <div class="price-item" data-cat="hair"><div><h3>Сложное окрашивание</h3><small>AirFlow, мелирование, скрытое окрашивание</small></div><div class="price-val">от 5 000 ₽</div></div>
+          <div class="price-item" data-cat="hair"><div><h3>Мужская химическая завивка</h3><small>Стойкая текстура и объём</small></div><div class="price-val">от 4 000 ₽</div></div>
+          <div class="price-item" data-cat="hair"><div><h3>Восстановление и ботокс волос</h3><small>Глубокое питание и блеск</small></div><div class="price-val">по длине</div></div>
+          <div class="price-item" data-cat="nails"><div><h3>Маникюр с покрытием</h3><small>Аппаратный маникюр, укрепление, гель-лак</small></div><div class="price-val">по прайсу</div></div>
+          <div class="price-item" data-cat="nails"><div><h3>Педикюр</h3><small>Аппаратный уход и покрытие</small></div><div class="price-val">по прайсу</div></div>
+          <div class="price-item" data-cat="brows"><div><h3>Брови и ресницы</h3><small>Наращивание, ламинирование, коррекция и окрашивание</small></div><div class="price-val">по прайсу</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Портфолио и направления</h2>
+            <p>Живые работы и обучение мастеров — в группе ВКонтакте</p>
+          </div>
+          <a href="https://vk.ru/love_studio_tmb" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Смотреть работы в VK →</a>
+        </div>
+        <div class="gallery">
+          <div class="work-card"><span class="work-tag">Окрашивание</span><div class="work-title">AirFlow &amp; Мелирование</div><div class="work-note">Мягкие переходы без вреда для качества волос</div></div>
+          <div class="work-card"><span class="work-tag">Стрижки</span><div class="work-title">Бережная форма</div><div class="work-note">Лёгкая укладка дома за 10 минут</div></div>
+          <div class="work-card"><span class="work-tag">Ногтевой сервис</span><div class="work-title">Чистый маникюр</div><div class="work-note">Стерильный инструмент и аккуратная архитектура</div></div>
+          <div class="work-card"><span class="work-tag">Обучение</span><div class="work-title">Курсы и МК</div><div class="work-note">Маникюр, парикмахерское дело, бровистика</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="sec-head"><h2>Что говорят гости</h2></div>
+        <div class="reviews">
+          <div class="review"><div class="stars">★★★★★</div><p>«Очень уютная студия в центре! Всегда предложат чай или кофе, мастера бережно относятся к длине и отлично подбирают оттенок.»</p><span>Яндекс Карты · гость студии</span></div>
+          <div class="review"><div class="stars">★★★★★</div><p>«Хожу на сложное окрашивание и стрижку уже не первый раз. В салоне чисто, администратор внимательный, атмосфера расслабляющая.»</p><span>2ГИС · постоянный клиент</span></div>
+          <div class="review"><div class="stars">★★★★★</div><p>«Удобная запись через YCLIENTS, не нужно долго переписываться. Всё чётко по времени и без навязывания лишних процедур.»</p><span>Яндекс Карты · гость студии</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container booking-box">
+        <div>
+          <h2 class="serif" style="font-size:34px;margin-bottom:10px;">Ждём вас в Love Studio</h2>
+          <p style="color:var(--muted);font-size:14px;">Запишитесь онлайн за минуту или напишите администратору в мессенджер.</p>
+          <div class="contacts-list">
+            <div>📍 г. Тамбов, пер. Степана Разина, 1А (1 этаж)</div>
+            <div>🕒 Ежедневно: 10:00 – 19:00</div>
+            <div>📞 <a href="tel:+79005170310">+7 900 517-03-10</a></div>
+            <div>💬 <a href="https://wa.me/79005170310" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/9005170310" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.ru/love_studio_tmb" target="_blank" rel="noopener">ВКонтакте</a></div>
+            <div>🗺 <a href="https://yandex.ru/maps/?text=Тамбов%20переулок%20Степана%20Разина%201а" target="_blank" rel="noopener">Открыть в Яндекс Картах →</a></div>
+          </div>
+        </div>
+        <form class="form-row" id="quickForm">
+          <strong style="font-size:16px;">Быстрая заявка в WhatsApp</strong>
+          <input type="text" id="clientName" placeholder="Ваше имя" required>
+          <select id="servicePick">
+            <option value="Женская стрижка">Женская стрижка</option>
+            <option value="Сложное окрашивание">Сложное окрашивание</option>
+            <option value="Мужская стрижка / завивка">Мужская стрижка / завивка</option>
+            <option value="Маникюр / педикюр">Маникюр / педикюр</option>
+            <option value="Брови / ресницы">Брови / ресницы</option>
+          </select>
+          <input type="text" id="wishTime" placeholder="Удобный день и время (например, суббота 14:00)">
+          <button type="submit" class="btn btn-primary">Отправить в WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Демо-версия сайта, сделано для салона красоты «Love Studio» (Тамбов).</div>
+  </footer>
+
+  <div class="sticky-bar">
+    <a href="tel:+79005170310" class="sb-call">Позвонить</a>
+    <a href="https://wa.me/79005170310" target="_blank" rel="noopener" class="sb-wa">WhatsApp</a>
+    <a href="https://b464989.yclients.com/company/440402/menu" target="_blank" rel="noopener" class="sb-book">Запись</a>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('#priceTabs .tab');
+    const items = document.querySelectorAll('#priceList .price-item');
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      items.forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }));
+
+    document.getElementById('quickForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const service = document.getElementById('servicePick').value;
+      const time = document.getElementById('wishTime').value.trim();
+      const msg = `Здравствуйте! Меня зовут ${name}. Хочу записаться в Love Studio на: ${service}${time ? ' (' + time + ')' : ''}.`;
+      window.open('https://wa.me/79005170310?text=' + encodeURIComponent(msg), '_blank');
+    });
+  </script>
+</body>
+</html>

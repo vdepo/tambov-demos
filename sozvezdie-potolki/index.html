@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Созвездие — Натяжные потолки в Тамбове</title>
+  <meta name="description" content="Натяжные потолки «Созвездие» в Тамбове (ул. Маяковского, 14): матовые, глянцевые, сатиновые, световые линии, парящие. Бесплатный замер, рейтинг 5.0 на Яндексе.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F9FC;
+      --card: #FFFFFF;
+      --navy: #14213D;
+      --navy-soft: #1E3158;
+      --ink: #111827;
+      --muted: #5B6475;
+      --amber: #E5A93C;
+      --amber-dark: #C88B21;
+      --border: rgba(20, 33, 61, 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 78px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(247, 249, 252, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 19px; color: var(--navy); }
+    .logo span { color: var(--amber-dark); }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--navy); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-soft); }
+    .btn-amber { background: var(--amber); color: #14213D; }
+    .btn-amber:hover { background: var(--amber-dark); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--navy); }
+    .btn-sm { padding: 9px 14px; font-size: 13px; }
+
+    .hero { padding: 40px 0 32px; }
+    .hero-grid { display: grid; gap: 26px; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 20px 0; } }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(229, 169, 60, 0.18); color: #8A5B0B;
+      font-size: 13px; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; color: var(--navy); margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 530px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-panel {
+      background: var(--navy); color: #fff; border-radius: 20px; padding: 26px;
+      box-shadow: 0 18px 36px rgba(20, 33, 61, 0.16);
+    }
+    .hero-panel ul { list-style: none; display: grid; gap: 12px; margin-top: 16px; font-size: 14px; color: #E5E7EB; }
+
+    section { padding: 44px 0; }
+    h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+    .calc-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; display: grid; gap: 24px;
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.05);
+    }
+    @media (min-width: 820px) { .calc-box { grid-template-columns: 1.15fr 0.85fr; padding: 32px; } }
+    .calc-controls { display: grid; gap: 16px; }
+    .field label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--navy); }
+    select, input[type="text"], input[type="tel"] {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); font-family: inherit; font-size: 14px;
+    }
+    .calc-result {
+      background: var(--navy); color: #fff; border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .total-price { font-size: 36px; font-weight: 800; color: var(--amber); }
+
+    .grid-3 { display: grid; gap: 14px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .contacts-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px; display: grid; gap: 20px;
+    }
+    @media (min-width: 768px) { .contacts-box { grid-template-columns: 1fr 1fr; padding: 32px; } }
+    .contact-list { display: grid; gap: 10px; font-size: 15px; margin-top: 12px; }
+    .contact-list a { color: var(--navy); font-weight: 700; }
+
+    footer {
+      padding: 26px 0 34px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    }
+    @media (min-width: 768px) { .sticky-bar { display: none; } }
+    .sticky-bar a { text-align: center; padding: 10px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+    .sb-call { background: var(--bg); color: var(--navy); border: 1px solid var(--border); }
+    .sb-wa { background: #E7F6EC; color: #196C3B; }
+    .sb-calc { background: var(--navy); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">СОЗВЕЗДИЕ<span> · 68</span></a>
+      <nav class="nav-links">
+        <a href="#calc">Калькулятор</a>
+        <a href="#types">Виды потолков</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#calc" class="btn btn-amber btn-sm">Рассчитать цену</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">★ 5.0 на Яндекс Картах (60+ отзывов) · Тамбов</span>
+          <h1>Натяжные потолки и современное освещение под ключ</h1>
+          <p>Матовые, глянцевые, сатиновые, парящие и световые линии. Бесплатный выезд замерщика, расчёт на месте и договор на дому без поездки в офис.</p>
+          <div class="hero-actions">
+            <a href="#calc" class="btn btn-primary">Рассчитать стоимость</a>
+            <a href="https://wa.me/79537075858" target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div style="font-size:13px;color:var(--amber);font-weight:700;text-transform:uppercase;">Условия работы</div>
+          <div style="font-size:22px;font-weight:800;margin-top:6px;">Замер и смета — 0 ₽</div>
+          <ul>
+            <li>✓ Работаем ежедневно с 08:00 до 22:00</li>
+            <li>✓ Монтаж люстр, треков и точечного света</li>
+            <li>✓ Бесплатный слив воды при затоплении по акции</li>
+            <li>✓ Подарки при заказе на всю квартиру</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="container">
+        <h2>Калькулятор стоимости</h2>
+        <p class="sub">Предварительный расчёт за 10 секунд — точную смету зафиксирует мастер на бесплатном замере</p>
+        <div class="calc-box">
+          <div class="calc-controls">
+            <div class="field">
+              <label><span>Площадь помещения</span><span id="areaVal">18 м²</span></label>
+              <input type="range" id="area" min="4" max="80" value="18">
+            </div>
+            <div class="field">
+              <label><span>Тип полотна / системы</span></label>
+              <select id="canvasType">
+                <option value="320">Матовый / Глянцевый / Сатиновый ПВХ (от 320 ₽/м²)</option>
+                <option value="550">Парящий потолок с подсветкой (от 550 ₽/м²)</option>
+                <option value="790">Световые линии / трек-системы (от 790 ₽/м²)</option>
+                <option value="890">Двухуровневый или с фотопечатью (от 890 ₽/м²)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><span>Точечных светильников / люстр</span><span id="lightsVal">6 шт.</span></label>
+              <input type="range" id="lights" min="0" max="24" value="6">
+            </div>
+          </div>
+          <div class="calc-result">
+            <div>
+              <div style="font-size:13px;opacity:.8;">Ориентировочная стоимость</div>
+              <div class="total-price" id="totalOut">9 060 ₽</div>
+              <div style="font-size:13px;opacity:.8;margin-top:6px;" id="calcSummary">18 м² · ПВХ · 6 светильников</div>
+            </div>
+            <div style="display:grid;gap:10px;">
+              <input type="text" id="addrInput" placeholder="Район или улица в Тамбове (необязательно)">
+              <button type="button" id="sendCalc" class="btn btn-amber">Вызвать на бесплатный замер</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="types">
+      <div class="container">
+        <h2>Популярные решения</h2>
+        <p class="sub">Полотна от проверенных производителей + аккуратный монтаж света и карнизов</p>
+        <div class="grid-3">
+          <div class="card"><h3>Классика ПВХ</h3><p>Матовые, сатиновые и глянцевые потолки для спальни, кухни, гостиной и санузла.</p></div>
+          <div class="card"><h3>Световые линии и треки</h3><p>Современное зонирование светом, встроенные трек-системы и парящие профили.</p></div>
+          <div class="card"><h3>Люстры и карнизы</h3><p>Установка любых световых приборов, скрытых потолочных карнизов и ниш под шторы.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <h2>Отзывы клиентов</h2>
+        <p class="sub">Рейтинг 5.0 на Яндекс Картах на основе более чем 60 оценок</p>
+        <div class="grid-3">
+          <div class="card"><div style="color:#D99B26;margin-bottom:6px;">★★★★★</div><p>«Сделали всё аккуратно и быстро, помогли подобрать светильники и скрытый карниз. Цена после замера не выросла.»</p></div>
+          <div class="card"><div style="color:#D99B26;margin-bottom:6px;">★★★★★</div><p>«Заказывали потолки со световыми линиями во всю квартиру. Мастера вежливые, после себя оставили порядок.»</p></div>
+          <div class="card"><div style="color:#D99B26;margin-bottom:6px;">★★★★★</div><p>«Удобно, что договор оформили прямо дома на замере. По срокам и качеству претензий нет.»</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container contacts-box">
+        <div>
+          <h2>Контакты в Тамбове</h2>
+          <div class="contact-list">
+            <div>📍 ул. Маяковского, 14 (также офис на ул. Астраханская, 189А)</div>
+            <div>🕒 Ежедневно: 08:00 – 22:00 (по предварительному звонку)</div>
+            <div>📞 <a href="tel:+79537075858">+7 953 707-58-58</a> · <a href="tel:+79204841906">+7 920 484-19-06</a></div>
+            <div>💬 <a href="https://wa.me/79537075858" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://vk.ru/potolok_tambov" target="_blank" rel="noopener">Группа ВКонтакте</a></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
+          <p style="color:var(--muted);font-size:14px;">Посмотрите реальные фото готовых объектов в группе ВКонтакте или откройте точку на карте.</p>
+          <a href="https://vk.ru/potolok_tambov" target="_blank" rel="noopener" class="btn btn-outline">Примеры работ в VK →</a>
+          <a href="https://yandex.ru/maps/?text=Тамбов%20улица%20Маяковского%2014" target="_blank" rel="noopener" class="btn btn-primary">Открыть на Яндекс Картах</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Демо-версия сайта, сделано для компании «Созвездие» (Тамбов).</div>
+  </footer>
+
+  <div class="sticky-bar">
+    <a href="tel:+79537075858" class="sb-call">Позвонить</a>
+    <a href="https://wa.me/79537075858" target="_blank" rel="noopener" class="sb-wa">WhatsApp</a>
+    <a href="#calc" class="sb-calc">Калькулятор</a>
+  </div>
+
+  <script>
+    const areaEl = document.getElementById('area');
+    const typeEl = document.getElementById('canvasType');
+    const lightsEl = document.getElementById('lights');
+    const areaVal = document.getElementById('areaVal');
+    const lightsVal = document.getElementById('lightsVal');
+    const totalOut = document.getElementById('totalOut');
+    const summaryEl = document.getElementById('calcSummary');
+
+    function recalc() {
+      const area = Number(areaEl.value);
+      const rate = Number(typeEl.value);
+      const lights = Number(lightsEl.value);
+      const total = area * rate + lights * 550;
+      areaVal.textContent = area + ' м²';
+      lightsVal.textContent = lights + ' шт.';
+      totalOut.textContent = total.toLocaleString('ru-RU') + ' ₽';
+      const label = typeEl.options[typeEl.selectedIndex].text.split(' (')[0];
+      summaryEl.textContent = `${area} м² · ${label} · ${lights} свет.`;
+    }
+    [areaEl, typeEl, lightsEl].forEach(el => el.addEventListener('input', recalc));
+    recalc();
+
+    document.getElementById('sendCalc').addEventListener('click', () => {
+      const addr = document.getElementById('addrInput').value.trim();
+      const msg = `Здравствуйте! Хочу вызвать замерщика «Созвездие». Предварительный расчёт: ${summaryEl.textContent} (~${totalOut.textContent})${addr ? ', адрес: ' + addr : ''}.`;
+      window.open('https://wa.me/79537075858?text=' + encodeURIComponent(msg), '_blank');
+    });
+  </script>
+</body>
+</html>
