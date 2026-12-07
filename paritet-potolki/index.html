@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Паритет — Натяжные потолки в Тамбове</title>
+  <meta name="description" content="Торгово-монтажная фирма «Паритет» в Тамбове (ул. Кавалерийская, 17, стр. 10): натяжные потолки с чистым монтажом. Замер и консультация: +7 (4752) 33-20-30.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F6F3;
+      --card: #FFFFFF;
+      --dark: #1E242B;
+      --ink: #171B20;
+      --muted: #5C646E;
+      --accent: #B45309;
+      --accent-dark: #92400E;
+      --soft: #FEF3C7;
+      --border: rgba(30, 36, 43, 0.11);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.55; font-size: 15px; padding-bottom: 78px;
+      overflow-x: clip;
+    }
+    .hero-grid > *, .cards-3 > *, .contacts-box > * { min-width: 0; }
+    @media (max-width: 420px) { header .btn { padding: 9px 14px; font-size: 13px; } }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(247, 246, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.01em; color: var(--dark); }
+    .logo span { color: var(--accent); }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--dark); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease; font-family: inherit;
+    }
+    .btn-primary { background: var(--dark); color: #fff; }
+    .btn-primary:hover { background: #2D3540; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--dark); }
+    .hero { padding: 34px 0 44px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 36px; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--soft); color: var(--accent-dark);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.6vw, 44px); line-height: 1.12;
+      font-weight: 800; letter-spacing: -0.02em; color: var(--dark); margin-bottom: 14px;
+    }
+    .hero-sub { font-size: 16px; color: var(--muted); margin-bottom: 22px; max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .trust-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .trust-item strong { display: block; font-size: 17px; color: var(--dark); }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+    .calc-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px;
+      box-shadow: 0 14px 36px rgba(30, 36, 43, 0.08);
+    }
+    .calc-card h3 { font-size: 18px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font: inherit; background: var(--bg);
+    }
+    .calc-total {
+      background: var(--bg); border-radius: 12px; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+    }
+    .calc-total span { font-size: 13px; color: var(--muted); }
+    .calc-total strong { font-size: 22px; color: var(--dark); font-weight: 800; }
+    section { padding: 40px 0; }
+    .sec-title { font-size: clamp(22px, 3.2vw, 30px); font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 22px; }
+    .cards-3 { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; color: var(--dark); }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tag {
+      margin-top: auto; display: inline-block; align-self: flex-start;
+      background: var(--soft); color: var(--accent-dark);
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+    }
+    .contacts-box {
+      background: var(--dark); color: #fff; border-radius: 18px;
+      padding: 26px 22px; display: grid; gap: 20px; align-items: center;
+    }
+    @media (min-width: 768px) { .contacts-box { grid-template-columns: 1.2fr 0.8fr; padding: 34px; } }
+    .contacts-box p { color: rgba(255, 255, 255, 0.84); margin-bottom: 6px; font-size: 15px; }
+    .contacts-box a.link { color: #FCD34D; font-weight: 700; }
+    footer { padding: 26px 0; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .sticky-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">Паритет<span>68</span></a>
+      <nav class="nav-links">
+        <a href="#catalog">Решения</a>
+        <a href="#steps">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn-primary" href="tel:+74752332030">+7 (4752) 33-20-30</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Тамбов · ул. Кавалерийская, 17, стр. 10</div>
+          <h1>Натяжные потолки в Тамбове с быстрым и чистым монтажом</h1>
+          <p class="hero-sub">Торгово-монтажная фирма «Паритет»: подбираем полотна под ваш бюджет, приезжаем на замер и устанавливаем потолки аккуратно — без строительного мусора.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="tel:+74752332030">Позвонить на замер</a>
+            <a class="btn btn-outline" href="#calc">Рассчитать ориентир</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><strong>4.5 ★</strong><span>Оценка на картах</span></div>
+            <div class="trust-item"><strong>Пн–Сб</strong><span>Работаем 6 дней в неделю</span></div>
+            <div class="trust-item"><strong>Без мусора</strong><span>Чистый монтаж</span></div>
+          </div>
+        </div>
+
+        <div class="calc-card" id="calc">
+          <h3>Предварительный расчёт</h3>
+          <div class="field">
+            <label>Площадь помещения <strong id="areaVal">18 м²</strong></label>
+            <input type="range" id="area" min="6" max="80" value="18">
+          </div>
+          <div class="field">
+            <label>Тип потолка</label>
+            <select id="type">
+              <option value="450">Матовый / сатиновый / глянцевый</option>
+              <option value="690">Теневой профиль</option>
+              <option value="890">Парящий с подсветкой</option>
+              <option value="1100">Световые линии / треки</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Точечные светильники <strong id="lightsVal">6 шт</strong></label>
+            <input type="range" id="lights" min="0" max="24" value="6">
+          </div>
+          <div class="calc-total">
+            <span>Ориентир (уточняется на замере):</span>
+            <strong id="totalPrice">10 800 ₽</strong>
+          </div>
+          <a class="btn btn-primary" style="width:100%" href="tel:+74752332030">Позвонить и записаться на замер</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="container">
+        <h2 class="sec-title">Потолочные системы под любую комнату</h2>
+        <p class="sec-sub">Помогаем выбрать практичное решение для квартиры, дома или офиса.</p>
+        <div class="cards-3">
+          <div class="card">
+            <h3>Классические полотна</h3>
+            <p>Матовые, сатиновые и глянцевые потолки. Ровная поверхность, быстрая установка и лёгкий уход.</p>
+            <span class="tag">Под ключ</span>
+          </div>
+          <div class="card">
+            <h3>Свет и профили</h3>
+            <p>Ниши под шторы, парящие потолки, световые линии и точечное освещение под планировку комнаты.</p>
+            <span class="tag">Проект на замере</span>
+          </div>
+          <div class="card">
+            <h3>Аккуратный монтаж</h3>
+            <p>Опытные мастера работают быстро и оставляют после себя чистое помещение — отмечают в отзывах.</p>
+            <span class="tag">Оценка 4.5 ★</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="container">
+        <h2 class="sec-title">Как мы работаем</h2>
+        <p class="sec-sub">Простой и понятный процесс от звонка до готового потолка.</p>
+        <div class="cards-3">
+          <div class="card">
+            <h3>1. Консультация и замер</h3>
+            <p>Выезжаем по Тамбову, делаем точные замеры, показываем образцы и согласуем смету.</p>
+          </div>
+          <div class="card">
+            <h3>2. Комплектация</h3>
+            <p>Подбираем полотно, профиль, светильники и карнизы без лишних переплат.</p>
+          </div>
+          <div class="card">
+            <h3>3. Быстрый монтаж</h3>
+            <p>Устанавливаем в согласованный день аккуратно и без строительного мусора.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="contacts-box">
+          <div>
+            <h2 style="font-size:28px; font-weight:800; margin-bottom:10px;">Закажите замер в «Паритет»</h2>
+            <p><strong>Адрес:</strong> г. Тамбов, ул. Кавалерийская, 17 (строение 10)</p>
+            <p><strong>Телефон:</strong> <a class="link" href="tel:+74752332030">+7 (4752) 33-20-30</a></p>
+            <p><strong>График:</strong> Пн–Пт 10:00–18:00, Сб 10:00–15:00, Вс — выходной</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a class="btn btn-accent" href="tel:+74752332030">Позвонить +7 (4752) 33-20-30</a>
+            <a class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.28);" href="https://yandex.ru/maps/?text=Тамбов%20Кавалерийская%2017" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Демо-версия сайта, подготовлена для компании «Паритет» (Тамбов).</div>
+  </footer>
+
+  <div class="sticky-bar">
+    <a class="btn btn-accent" href="tel:+74752332030">Позвонить</a>
+    <a class="btn btn-outline" href="https://yandex.ru/maps/?text=Тамбов%20Кавалерийская%2017" target="_blank" rel="noopener">На карте</a>
+  </div>
+
+  <script>
+    const area = document.getElementById('area');
+    const type = document.getElementById('type');
+    const lights = document.getElementById('lights');
+    const areaVal = document.getElementById('areaVal');
+    const lightsVal = document.getElementById('lightsVal');
+    const totalPrice = document.getElementById('totalPrice');
+    function updateCalc() {
+      const a = +area.value, l = +lights.value, p = +type.value;
+      const sum = a * p + l * 450;
+      areaVal.textContent = a + ' м²';
+      lightsVal.textContent = l + ' шт';
+      totalPrice.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+    }
+    [area, type, lights].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+  </script>
+</body>
+</html>

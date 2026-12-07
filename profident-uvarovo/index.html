@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ПрофиДент — Стоматология в Уварово</title>
+  <meta name="description" content="Стоматологическая клиника «ПрофиДент» в Уварово (2-й микрорайон, 8): терапия, хирургия, протезирование. Запись по телефону +7 (920) 477-37-77 и в WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F8FB;
+      --card: #FFFFFF;
+      --dark: #0F2D3C;
+      --ink: #13232C;
+      --muted: #586B76;
+      --accent: #0D9488;
+      --accent-dark: #0A766C;
+      --soft: #E6F5F3;
+      --border: rgba(15, 45, 60, 0.11);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.55; font-size: 15px; padding-bottom: 78px;
+      overflow-x: clip;
+    }
+    .hero-grid > *, .cards-3 > *, .reviews-grid > *, .contacts-box > * { min-width: 0; }
+    @media (max-width: 420px) { header .btn { padding: 9px 14px; font-size: 13px; } }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(244, 248, 251, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.01em; color: var(--dark); }
+    .logo span { color: var(--accent); }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--dark); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease; font-family: inherit;
+    }
+    .btn-primary { background: var(--dark); color: #fff; }
+    .btn-primary:hover { background: #184256; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--dark); }
+    .hero { padding: 34px 0 44px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 36px; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--soft); color: var(--accent-dark);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.6vw, 44px); line-height: 1.12;
+      font-weight: 800; letter-spacing: -0.02em; color: var(--dark); margin-bottom: 14px;
+    }
+    .hero-sub { font-size: 16px; color: var(--muted); margin-bottom: 22px; max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .trust-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .trust-item strong { display: block; font-size: 17px; color: var(--dark); }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+    .book-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px;
+      box-shadow: 0 14px 36px rgba(15, 45, 60, 0.08);
+    }
+    .book-card h3 { font-size: 18px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+    .book-card p.hint { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--dark); }
+    .field select, .field input[type="text"] {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font: inherit; background: var(--bg); color: var(--ink);
+    }
+    section { padding: 40px 0; }
+    .sec-title { font-size: clamp(22px, 3.2vw, 30px); font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 22px; }
+    .cards-3 { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; color: var(--dark); }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tag {
+      margin-top: auto; display: inline-block; align-self: flex-start;
+      background: var(--soft); color: var(--accent-dark);
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+    }
+    .reviews-grid { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .stars { color: #D97706; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+    .review p { font-size: 14px; color: var(--ink); margin-bottom: 8px; }
+    .review span { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .contacts-box {
+      background: var(--dark); color: #fff; border-radius: 18px;
+      padding: 26px 22px; display: grid; gap: 20px; align-items: center;
+    }
+    @media (min-width: 768px) { .contacts-box { grid-template-columns: 1.2fr 0.8fr; padding: 34px; } }
+    .contacts-box p { color: rgba(255, 255, 255, 0.84); margin-bottom: 6px; font-size: 15px; }
+    .contacts-box a.link { color: #5EEAD4; font-weight: 700; }
+    footer { padding: 26px 0; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .sticky-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">Профи<span>Дент</span></a>
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#why">Подход</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn-primary" href="tel:+79204773777">+7 (920) 477-37-77</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Уварово · 2-й микрорайон, д. 8</div>
+          <h1>Бережная стоматология для всей семьи в Уварово</h1>
+          <p class="hero-sub">Лечение зубов, хирургия и протезирование без лишнего стресса. Объясняем план лечения до начала процедур и подбираем удобное время приёма.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="https://wa.me/79204773777" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+            <a class="btn btn-outline" href="tel:+79204773777">Позвонить в регистратуру</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><strong>4.9 ★</strong><span>Рейтинг на Яндекс Картах</span></div>
+            <div class="trust-item"><strong>Пн–Пт</strong><span>08:30 — 17:00</span></div>
+            <div class="trust-item"><strong>Парковка</strong><span>Удобный вход у клиники</span></div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <h3>Быстрая запись на приём</h3>
+          <p class="hint">Выберите направление — заявка сразу откроется в WhatsApp клиники.</p>
+          <div class="field">
+            <label for="serviceSel">Что вас беспокоит / услуга</label>
+            <select id="serviceSel">
+              <option value="Консультация и осмотр">Консультация и осмотр</option>
+              <option value="Лечение кариеса / терапия">Лечение кариеса / терапия</option>
+              <option value="Удаление зуба / хирургия">Удаление зуба / хирургия</option>
+              <option value="Протезирование / ортопедия">Протезирование / ортопедия</option>
+              <option value="Профессиональная гигиена">Профессиональная гигиена</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="daySel">Удобный день</label>
+            <select id="daySel">
+              <option value="В ближайшее время">В ближайшее время</option>
+              <option value="Утро (08:30–12:00)">Утро (08:30–12:00)</option>
+              <option value="День (12:00–17:00)">День (12:00–17:00)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="patientName">Ваше имя (необязательно)</label>
+            <input type="text" id="patientName" placeholder="Например, Анна">
+          </div>
+          <a class="btn btn-primary" id="waBook" style="width:100%" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="sec-title">Основные направления</h2>
+        <p class="sec-sub">Точную стоимость врач называет после осмотра — без навязанных процедур.</p>
+        <div class="cards-3">
+          <div class="card">
+            <h3>Терапевтическое лечение</h3>
+            <p>Лечение кариеса и корневых каналов с современными пломбировочными материалами и качественной анестезией.</p>
+            <span class="tag">Запись по телефону и WA</span>
+          </div>
+          <div class="card">
+            <h3>Хирургия</h3>
+            <p>Аккуратное удаление зубов любой сложности и амбулаторная хирургическая помощь с понятными рекомендациями.</p>
+            <span class="tag">Бережный подход</span>
+          </div>
+          <div class="card">
+            <h3>Ортопедия и протезирование</h3>
+            <p>Восстановление зубов коронками и протезами с подбором конструкции под вашу клиническую ситуацию и бюджет.</p>
+            <span class="tag">Индивидуальный план</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <h2 class="sec-title">Почему пациенты выбирают «ПрофиДент»</h2>
+        <p class="sec-sub">Спокойная атмосфера, чистота и понятное общение с врачом.</p>
+        <div class="cards-3">
+          <div class="card">
+            <h3>Аккуратность и комфорт</h3>
+            <p>Внимательное отношение на каждом этапе приёма, чтобы визит к стоматологу проходил спокойно.</p>
+          </div>
+          <div class="card">
+            <h3>Прозрачный расчёт</h3>
+            <p>Стоимость лечения и варианты материалов обсуждаются до начала работ — без неожиданных доплат.</p>
+          </div>
+          <div class="card">
+            <h3>Удобно добраться</h3>
+            <p>Клиника находится во 2-м микрорайоне, д. 8 — рядом есть парковка и удобный доступный вход.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <h2 class="sec-title">Что отмечают пациенты</h2>
+        <p class="sec-sub">Оценка 4.9 на Яндекс Картах по отзывам жителей Уварово.</p>
+        <div class="reviews-grid">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>«Очень вежливый персонал и аккуратные врачи. Всё объяснили перед лечением, прошло спокойно и без боли».</p>
+            <span>Яндекс Карты · Уварово</span>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>«Чистая клиника, приятная обстановка, принимают по времени. Теперь ходим всей семьёй».</p>
+            <span>Отзывы пациентов</span>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>«Грамотный подход и внимательное отношение. После приёма дали подробные рекомендации».</p>
+            <span>Яндекс Карты · Уварово</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="contacts-box">
+          <div>
+            <h2 style="font-size:28px; font-weight:800; margin-bottom:10px;">Запишитесь на удобное время</h2>
+            <p><strong>Адрес:</strong> г. Уварово, 2-й микрорайон, д. 8</p>
+            <p><strong>Телефон:</strong> <a class="link" href="tel:+79204773777">+7 (920) 477-37-77</a></p>
+            <p><strong>График:</strong> Пн–Пт 08:30–17:00; Сб, Вс — выходной (режим уточняйте по телефону)</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a class="btn btn-accent" href="https://wa.me/79204773777" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.28);" href="https://vk.com/profident_uvarovo" target="_blank" rel="noopener">Группа ВКонтакте</a>
+            <a class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.28);" href="https://yandex.ru/maps/?text=Уварово%202-й%20микрорайон%208" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Демо-версия сайта, подготовлена для стоматологии «ПрофиДент» (Уварово).</div>
+  </footer>
+
+  <div class="sticky-bar">
+    <a class="btn btn-outline" href="tel:+79204773777">Позвонить</a>
+    <a class="btn btn-accent" href="https://wa.me/79204773777" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    const serviceSel = document.getElementById('serviceSel');
+    const daySel = document.getElementById('daySel');
+    const patientName = document.getElementById('patientName');
+    const waBook = document.getElementById('waBook');
+    function updateBookLink() {
+      const s = serviceSel.value;
+      const d = daySel.value;
+      const n = patientName.value.trim();
+      const who = n ? ` Меня зовут ${n}.` : '';
+      const msg = `Здравствуйте! Хочу записаться в стоматологию «ПрофиДент»: ${s}, время: ${d}.${who}`;
+      waBook.href = 'https://wa.me/79204773777?text=' + encodeURIComponent(msg);
+    }
+    [serviceSel, daySel, patientName].forEach(el => el.addEventListener('input', updateBookLink));
+    updateBookLink();
+  </script>
+</body>
+</html>
