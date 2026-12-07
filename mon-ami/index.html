@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mon Ami — Студия красоты в Мичуринске</title>
+  <meta name="description" content="Студия красоты Mon Ami в Мичуринске (ул. Советская, 285): стрижки, сложное окрашивание, маникюр, педикюр, брови и ресницы. Запись в WhatsApp и Telegram.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF8F6;
+      --soft: #F3EAE5;
+      --card: #FFFFFF;
+      --ink: #241E20;
+      --muted: #6C5F62;
+      --accent: #A55D67;
+      --accent-dark: #87464F;
+      --border: rgba(36, 30, 32, 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 78px;
+      overflow-x: hidden;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 248, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { font-size: 27px; letter-spacing: 0.02em; }
+    .brand span { color: var(--accent); font-style: italic; }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    .hero { padding: 40px 0 34px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    .hero-grid > *, .grid-2 > *, .grid-3 > *, .form-grid > * { min-width: 0; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 18px 0; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--soft); color: var(--accent-dark);
+      font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 5.5vw, 52px); margin-bottom: 14px; overflow-wrap: break-word; }
+    .hero p { color: var(--muted); max-width: 520px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px;
+      box-shadow: 0 12px 34px rgba(36, 30, 32, 0.05);
+    }
+    .info-list { display: grid; gap: 11px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .info-list strong { color: var(--ink); }
+
+    section { padding: 42px 0; }
+    h2 { font-size: clamp(30px, 4.5vw, 40px); margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; max-width: 580px; }
+
+    .grid-2 { display: grid; gap: 16px; }
+    .grid-3 { display: grid; gap: 16px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card h3 { font-size: 24px; margin-bottom: 10px; }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px; gap: 12px;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-val { color: var(--accent-dark); font-weight: 700; white-space: nowrap; }
+
+    .booking-box {
+      background: var(--soft); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px;
+    }
+    .form-grid { display: grid; gap: 12px; margin-top: 16px; }
+    @media (min-width: 768px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .field input, .field select {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; color: var(--ink);
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .stars { color: #C58B4E; font-size: 14px; margin-bottom: 8px; }
+    .review-author { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 36px;
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(251, 248, 246, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand serif">Mon <span>Ami</span></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги и цены</a>
+      <a href="#booking">Запись</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#booking" class="btn btn-primary btn-sm">Записаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">★ Рейтинг 4.4 на Яндекс Картах · Мичуринск</div>
+        <h1>Студия красоты <span style="color:var(--accent);font-style:italic;">Mon Ami</span> — забота о вашем образе</h1>
+        <p>Женские, мужские и детские стрижки, сложные окрашивания, маникюр с покрытием, педикюр, брови и ресницы. Уютная атмосфера в центре Мичуринска без выходных.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Выбрать услугу и время</a>
+          <a href="https://wa.me/79290156333" target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="serif" style="font-size:24px;">Всегда рады гостям</div>
+        <div class="info-list">
+          <div><strong>Адрес:</strong> г. Мичуринск, ул. Советская, 285</div>
+          <div><strong>График:</strong> ежедневно, с 09:00 до 19:00</div>
+          <div><strong>Телефон:</strong> <a href="tel:+79290156333" style="color:var(--accent-dark);font-weight:700;">+7 (929) 015-63-33</a></div>
+          <div><strong>Связь:</strong> WhatsApp, Telegram (@monami_68), ВКонтакте</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2>Услуги и прайс-ориентиры</h2>
+      <p class="sub">Точную стоимость сложного окрашивания или наращивания мастер подскажет до начала процедуры.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Парикмахерский зал</h3>
+          <div class="price-row"><span>Женская стрижка</span><span class="price-val">от 400 ₽</span></div>
+          <div class="price-row"><span>Мужская стрижка</span><span class="price-val">от 350 ₽</span></div>
+          <div class="price-row"><span>Детская стрижка</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Сложное окрашивание (AirTouch, мелирование)</span><span class="price-val">по расчёту</span></div>
+          <div class="price-row"><span>Тотал-блонд и уход за волосами</span><span class="price-val">по расчёту</span></div>
+        </div>
+        <div class="card">
+          <h3>Ногтевой сервис</h3>
+          <div class="price-row"><span>Классический / аппаратный маникюр</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Покрытие гель-лак / шеллак</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Наращивание и укрепление ногтей</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Педикюр с обработкой</span><span class="price-val">по записи</span></div>
+        </div>
+        <div class="card">
+          <h3>Взгляд и уход</h3>
+          <div class="price-row"><span>Оформление и окрашивание бровей</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Уход и наращивание ресниц</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Уходовые процедуры и массаж</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Эпиляция</span><span class="price-val">по записи</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="container">
+      <div class="booking-box">
+        <h2>Быстрая запись онлайн</h2>
+        <p class="sub" style="margin-bottom:0;">Выберите направление и удобный день — сообщение с заявкой откроется в WhatsApp или Telegram администратора.</p>
+        <form id="bookForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="service">Направление</label>
+              <select id="service">
+                <option value="Стрижка / окрашивание">Стрижка / окрашивание волос</option>
+                <option value="Маникюр / педикюр">Маникюр / педикюр</option>
+                <option value="Брови / ресницы">Брови / ресницы</option>
+                <option value="Массаж / эпиляция">Уход / массаж / эпиляция</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="when">Удобный день и время</label>
+              <input id="when" type="text" placeholder="Например: суббота, около 14:00">
+            </div>
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input id="name" type="text" placeholder="Как к вам обращаться">
+            </div>
+            <div class="field">
+              <label for="comment">Пожелания (по желанию)</label>
+              <input id="comment" type="text" placeholder="Мастер или детали процедуры">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Записаться в WhatsApp</button>
+            <a href="https://t.me/monami_68" target="_blank" rel="noopener" class="btn btn-outline">Написать в Telegram</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top:10px;">
+    <div class="container">
+      <h2>Отзывы гостей</h2>
+      <p class="sub">Клиенты отмечают уютную обстановку, аккуратные стрижки и внимательность мастеров.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Очень уютный салон на Советской. Мастер внимательно выслушала пожелания по стрижке и укладке, результат понравился с первого раза».</p>
+          <div class="review-author">Гостья салона, Яндекс Карты</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Хожу на маникюр и покрытие гель-лаком — всегда аккуратно, держится долго. Удобно, что работают без выходных».</p>
+          <div class="review-author">Постоянная клиентка</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Приятная атмосфера, вежливые мастера и адекватные цены. Удобное расположение в Мичуринске».</p>
+          <div class="review-author">Отзыв на картах</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" style="padding-top:10px;">
+    <div class="container">
+      <div class="card">
+        <h3>Ждём вас в студии Mon Ami</h3>
+        <p style="color:var(--muted);margin-top:6px;">г. Мичуринск, ул. Советская, 285 · Ежедневно 09:00–19:00</p>
+        <div class="hero-actions" style="margin-top:16px;">
+          <a href="https://yandex.ru/maps/?text=Мичуринск%20Советская%20285" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Показать на Яндекс Картах</a>
+          <a href="https://vk.ru/club155577998" target="_blank" rel="noopener" class="btn btn-outline btn-sm">ВКонтакте</a>
+          <a href="https://t.me/monami_68" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Демо-версия сайта, сделано для студии красоты «Mon Ami» (Мичуринск)
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+79290156333" class="btn btn-primary btn-sm">Позвонить</a>
+  <a href="https://wa.me/79290156333" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('bookForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var service = document.getElementById('service').value;
+    var when = document.getElementById('when').value.trim();
+    var name = document.getElementById('name').value.trim();
+    var comment = document.getElementById('comment').value.trim();
+    var text = 'Здравствуйте! Хочу записаться в Mon Ami:\n'
+      + 'Услуга: ' + service
+      + (when ? '\nВремя: ' + when : '')
+      + (name ? '\nИмя: ' + name : '')
+      + (comment ? '\nКомментарий: ' + comment : '');
+    window.open('https://wa.me/79290156333?text=' + encodeURIComponent(text), '_blank');
+  });
+</script>
+</body>
+</html>

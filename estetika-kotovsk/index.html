@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Эстетика — Студия перманентного макияжа и тату в Котовске</title>
+  <meta name="description" content="Студия красоты и тату «Эстетика» в Котовске (ул. Пионерская, 12): перманентный макияж губ, бровей и век, удаление тату и ПМ, художественная татуировка, косметология.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F4;
+      --dark: #1A1716;
+      --card: #FFFFFF;
+      --soft: #F1ECE6;
+      --ink: #1E1A19;
+      --muted: #6A615D;
+      --gold: #B88B58;
+      --border: rgba(30, 26, 25, 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 78px;
+      overflow-x: hidden;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; font-size: 16px; } }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.12; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { font-size: 26px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-dark:hover { background: #312B29; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #9F7444; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    .hero { padding: 40px 0 34px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    .hero-grid > *, .grid-2 > *, .grid-3 > *, .form-grid > * { min-width: 0; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 18px 0; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--soft); color: #7E5B34;
+      font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(30px, 5.5vw, 52px); margin-bottom: 14px; overflow-wrap: break-word; }
+    .hero p { color: var(--muted); max-width: 530px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .dark-card {
+      background: var(--dark); color: #F5F1EC;
+      border-radius: 20px; padding: 26px;
+    }
+    .info-list { display: grid; gap: 11px; margin-top: 14px; font-size: 14px; color: #C7BEB8; }
+    .info-list strong { color: #fff; }
+
+    section { padding: 42px 0; }
+    h2 { font-size: clamp(30px, 4.4vw, 40px); margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; max-width: 600px; }
+
+    .grid-2 { display: grid; gap: 16px; }
+    .grid-3 { display: grid; gap: 16px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card h3 { font-size: 24px; margin-bottom: 10px; }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px; gap: 12px;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-val { color: #8D6538; font-weight: 700; white-space: nowrap; }
+
+    .booking-box {
+      background: var(--dark); color: #FAF7F4;
+      border-radius: 20px; padding: 28px;
+    }
+    .booking-box .sub { color: #C7BEB8; margin-bottom: 0; }
+    .form-grid { display: grid; gap: 12px; margin-top: 16px; }
+    @media (min-width: 768px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: #C7BEB8; font-weight: 500; }
+    .field input, .field select {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px; padding: 12px 14px; color: #fff;
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    .field select option { color: #1E1A19; background: #fff; }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .stars { color: var(--gold); font-size: 14px; margin-bottom: 8px; }
+    .review-author { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 36px;
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(250, 247, 244, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand serif">Эсте<span>тика</span></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#booking">Запись</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#booking" class="btn btn-dark btn-sm">Записаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">★ Рейтинг 4.9 на картах · Котовск</div>
+        <h1>Студия перманентного макияжа и тату <span style="color:var(--gold);font-style:italic;">«Эстетика»</span></h1>
+        <p>Естественный перманент губ, бровей и век, аккуратное удаление старого татуажа, художественная татуировка и эстетическая косметология под руководством Валерии Крупкиной.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-dark">Записаться на консультацию</a>
+          <a href="https://wa.me/79531212597" target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div class="dark-card">
+        <div class="serif" style="font-size:25px;color:#E7C8A0;">Студия Валерии Крупкиной</div>
+        <div class="info-list">
+          <div><strong>Адрес:</strong> г. Котовск, ул. Пионерская, 12 (рядом Казначейство и поликлиника)</div>
+          <div><strong>График:</strong> ежедневно, с 10:00 до 19:00</div>
+          <div><strong>Формат:</strong> строго по предварительной записи</div>
+          <div><strong>Телефон:</strong> <a href="tel:+79531212597" style="color:#E7C8A0;font-weight:700;">+7 (953) 121-25-97</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2>Направления и услуги</h2>
+      <p class="sub">Индивидуальный подбор эскиза и оттенка под ваш типаж. Точную стоимость мастер называет на консультации.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Перманентный макияж и камуфляж</h3>
+          <div class="price-row"><span>Перманентный макияж губ (первичный / обновление)</span><span class="price-val">от 10 000 ₽</span></div>
+          <div class="price-row"><span>Перманент бровей (натуральные техники)</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Перманент век (межресничка, стрелки)</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Камуфляж шрамов, рубцов, растяжек</span><span class="price-val">по консультации</span></div>
+          <div class="price-row"><span>Реконструкция ареол и трихопигментация</span><span class="price-val">по консультации</span></div>
+        </div>
+        <div class="card">
+          <h3>Тату, удаление и косметология</h3>
+          <div class="price-row"><span>Удаление / осветление некачественного ПМ</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Удаление татуировок</span><span class="price-val">по размеру</span></div>
+          <div class="price-row"><span>Художественная татуировка</span><span class="price-val">по эскизу</span></div>
+          <div class="price-row"><span>Эстетическая косметология и уход за лицом</span><span class="price-val">по записи</span></div>
+          <div class="price-row"><span>Оформление и ламинирование бровей/ресниц</span><span class="price-val">по записи</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="container">
+      <div class="booking-box">
+        <h2>Предварительная запись в студию</h2>
+        <p class="sub">Выберите услугу и оставьте пожелание — откроется чат в WhatsApp с готовой заявкой для подбора свободного окна.</p>
+        <form id="estForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="service">Направление</label>
+              <select id="service">
+                <option value="Перманентный макияж">Перманентный макияж (губы / брови / веки)</option>
+                <option value="Удаление ПМ / тату">Удаление некачественного ПМ или тату</option>
+                <option value="Художественная татуировка">Художественная татуировка</option>
+                <option value="Косметология / брови и ресницы">Косметология / брови и ресницы</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="when">Удобные дни / время</label>
+              <input id="when" type="text" placeholder="Например: будни после 16:00">
+            </div>
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input id="name" type="text" placeholder="Как к вам обращаться">
+            </div>
+            <div class="field">
+              <label for="note">Комментарий</label>
+              <input id="note" type="text" placeholder="Зона, наличие старого татуажа">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold">Отправить в WhatsApp</button>
+            <a href="tel:+79531212597" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.25);">Позвонить +7 (953) 121-25-97</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top:10px;">
+    <div class="container">
+      <h2>Отзывы клиентов</h2>
+      <p class="sub">Оценка 4.8–4.9 на Яндекс Картах, 2ГИС и DIKIDI.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Очень уютная, чистая и стильная студия. Валерия всё подробно объясняет до процедуры, результат максимально естественный».</p>
+          <div class="review-author">Клиентка, 2ГИС</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Делала перманентный макияж и коррекцию — всё прошло спокойно и без боли. Рекомендую записываться заранее, запись плотная».</p>
+          <div class="review-author">Отзыв, DIKIDI</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Обращалась за удалением старого татуажа и новым оформлением бровей. Аккуратная работа и внимательное отношение».</p>
+          <div class="review-author">Гостья студии, Котовск</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" style="padding-top:10px;">
+    <div class="container">
+      <div class="card">
+        <h3>Контакты студии «Эстетика»</h3>
+        <p style="color:var(--muted);margin-top:6px;">г. Котовск, ул. Пионерская, 12 · Ежедневно 10:00–19:00 (по записи)</p>
+        <div class="hero-actions" style="margin-top:16px;">
+          <a href="https://yandex.ru/maps/?text=Котовск%20Пионерская%2012" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Открыть на Яндекс Картах</a>
+          <a href="https://vk.ru/estetikabeauty68" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Группа ВКонтакте</a>
+          <a href="https://wa.me/79531212597" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Демо-версия сайта, сделано для студии красоты и тату «Эстетика» (Котовск)
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+79531212597" class="btn btn-dark btn-sm">Позвонить</a>
+  <a href="https://wa.me/79531212597" target="_blank" rel="noopener" class="btn btn-gold btn-sm">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('estForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var service = document.getElementById('service').value;
+    var when = document.getElementById('when').value.trim();
+    var name = document.getElementById('name').value.trim();
+    var note = document.getElementById('note').value.trim();
+    var text = 'Здравствуйте! Хочу записаться в студию «Эстетика»:\n'
+      + 'Услуга: ' + service
+      + (when ? '\nУдобное время: ' + when : '')
+      + (name ? '\nИмя: ' + name : '')
+      + (note ? '\nКомментарий: ' + note : '');
+    window.open('https://wa.me/79531212597?text=' + encodeURIComponent(text), '_blank');
+  });
+</script>
+</body>
+</html>
